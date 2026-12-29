@@ -8,6 +8,7 @@ import {
     History,
     Layers,
     Scissors,
+    Ruler,
 } from 'lucide-react';
 import Header from './common/Header';
 import Footer from './common/Footer';
@@ -49,6 +50,14 @@ function Home() {
             description:
                 'Peso de perfis dobrados: UDC, Enrijecido, Cartola e Cantoneira',
             color: 'from-indigo-500 to-violet-500',
+        },
+        {
+            to: '/calculator-perfil-w',
+            icon: Ruler,
+            title: 'Corte de Perfil W',
+            description:
+                'Barras de 6 m e 12 m, sobras, aproveitamento e pesos',
+            color: 'from-sky-500 to-blue-600',
         },
         {
             to: '/calculator-cortes-especiais',
