@@ -4,6 +4,7 @@ import CalculatorBobininhas from './components/calculators/calculatorBobininhas/
 import CalculatorEstribos from './components/calculators/calculatorEstribos/CalculatorEstribos';
 import CalculatorColunas from './components/calculators/calculatorColunas/CalculatorColunas';
 import CalculatorDobrasEspeciais from './components/calculators/calculatorDobrasEspeciais/CalculatorDobrasEspeciais';
+import CalculatorSpecialCuts from './components/calculators/calculatorSpecialCuts/CalculatorSpecialCuts';
 import RoutesPage from './components/routes/RoutesPage';
 import Home from './components/Home';
 
@@ -31,6 +32,10 @@ function App() {
                 <Route
                     path="/calculator-dobras-especiais"
                     element={<CalculatorDobrasEspeciais />}
+                />
+                <Route
+                    path="/calculator-cortes-especiais"
+                    element={<CalculatorSpecialCuts />}
                 />
                 <Route path="/routes" element={<RoutesPage />} />
             </Routes>

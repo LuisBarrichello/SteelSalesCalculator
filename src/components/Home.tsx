@@ -7,6 +7,7 @@ import {
     SquaresExclude,
     History,
     Layers,
+    Scissors,
 } from 'lucide-react';
 import Header from './common/Header';
 import Footer from './common/Footer';
@@ -48,6 +49,14 @@ function Home() {
             description:
                 'Peso de perfis dobrados: UDC, Enrijecido, Cartola e Cantoneira',
             color: 'from-indigo-500 to-violet-500',
+        },
+        {
+            to: '/calculator-cortes-especiais',
+            icon: Scissors,
+            title: 'Cortes Especiais',
+            description:
+                'Chapas, aproveitamento, sobras e plano de corte de placas',
+            color: 'from-rose-500 to-red-500',
         },
     ];
 
