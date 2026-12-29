@@ -12,6 +12,7 @@ function Header() {
         { to: '/calculator-colunas', label: 'Colunas' },
         { to: '/calculator-bobininhas', label: 'Bobininhas' },
         { to: '/calculator-dobras-especiais', label: 'Dobras Especiais' },
+        { to: '/calculator-perfil-w', label: 'Perfil W' },
         { to: '/calculator-cortes-especiais', label: 'Cortes Especiais' },
         { to: '/routes', label: 'Rotas' },
     ];
