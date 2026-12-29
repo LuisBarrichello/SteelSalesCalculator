@@ -12,7 +12,7 @@ export interface CalculationHistoryItem {
     id: string;
     date: string;
     timestamp: number;
-    type: 'bobininhas' | 'sapatas' | 'estribos' | 'colunas' | 'dobras';
+    type: 'bobininhas' | 'sapatas' | 'estribos' | 'colunas' | 'dobras' | 'cortes-especiais';
     data: CalculationData;
     result: CalculationResult;
     summary: string;
@@ -21,7 +21,7 @@ export interface CalculationHistoryItem {
 const MAX_HISTORY_ITEMS = 20;
 
 export function useCalculationHistory(
-    calculatorType: 'bobininhas' | 'sapatas' | 'estribos' | 'colunas' | 'dobras',
+    calculatorType: 'bobininhas' | 'sapatas' | 'estribos' | 'colunas' | 'dobras' | 'cortes-especiais',
 ) {
     const storageKey = `ssc_history_${calculatorType}`;
 

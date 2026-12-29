@@ -46,3 +46,23 @@ Este projeto consiste em uma aplicação web desenvolvida utilizando React, type
 ## Autor
 - Luís Gabriel V. Barrichello
 - [ Linkedin - Luís Gabriel Barrichello ](https://www.linkedin.com/in/luisgabrielbarrichello/)
+
+## Special cuts calculator (Cortes Especiais)
+
+Rectangular 2D nesting for special plate cuts: sheet count, piece layout
+per sheet, utilization, waste, reusable remnants, visual cutting plan and a
+printable production report. Sheets are 1200x2000, 1200x3000 and
+1200x6000 mm. Pieces with holes go to plasma; without holes, the guillotine
+range confirmed by production is 2.00 to 19.00 mm. The layout uses guillotine
+bin packing, so it is compatible with straight edge-to-edge cuts; holes and
+irregular outlines are not drawn.
+
+Assumptions still to confirm with PCP/production (editable in the UI under
+advanced options and printed in the report): kerf, edge margin, whether
+90-degree rotation is allowed, minimum reusable remnant size, sheet-size
+priority, remnant stock reuse and pricing. Weight uses the company
+thickness tables for black/thick plate; checker plate and off-table
+thicknesses use a labeled steel-density estimate.
+
+Run the nesting tests with `npm test` (Node's built-in test runner with
+type stripping; no extra dependency).
