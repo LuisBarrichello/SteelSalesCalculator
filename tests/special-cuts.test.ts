@@ -3,8 +3,11 @@ import { describe, it } from 'node:test';
 import {
     calculateNesting,
     DEFAULT_NESTING_OPTIONS,
+    findThicknessPreset,
+    resolveThicknessSelection,
     SHEET_SIZES,
     suggestProcess,
+    thicknessPresetsForMaterial,
     weightPerM2,
 } from '../src/components/calculators/calculatorSpecialCuts/nesting.ts';
 import type {
@@ -313,5 +316,56 @@ describe('process and weight', () => {
         assert.equal(xadrez.source, 'estimativa');
         assert.ok(Math.abs(xadrez.kgPerM2 - 23.55) < 1e-9);
         assert.equal(weightPerM2('preta', 10).source, 'estimativa');
+    });
+});
+
+
+describe('thickness dropdown presets', () => {
+    it('exposes designations with the existing table values', () => {
+        assert.deepEqual(findThicknessPreset('preta', 9.5), {
+            designation: '3/8"',
+            thicknessMm: 9.5,
+            kgPerM2: 76,
+        });
+        assert.deepEqual(findThicknessPreset('grossa', 19), {
+            designation: '3/4"',
+            thicknessMm: 19,
+            kgPerM2: 152,
+        });
+        assert.equal(thicknessPresetsForMaterial('preta').length, 11);
+        assert.equal(thicknessPresetsForMaterial('grossa').length, 10);
+    });
+
+    it('does not invent presets for checker plate', () => {
+        assert.deepEqual(thicknessPresetsForMaterial('xadrez'), []);
+        assert.equal(resolveThicknessSelection('xadrez', 3), 'custom');
+    });
+
+    it('infers legacy history without snapping nearby custom values', () => {
+        assert.equal(resolveThicknessSelection('preta', 9.5), 'preset');
+        assert.equal(resolveThicknessSelection('preta', 9.525), 'custom');
+        assert.equal(resolveThicknessSelection('preta', 10), 'custom');
+    });
+
+    it('keeps an explicit custom choice custom', () => {
+        assert.equal(
+            resolveThicknessSelection('preta', 9.5, 'custom'),
+            'custom',
+        );
+    });
+
+    it('preserves preset state only when the new material has it', () => {
+        assert.equal(
+            resolveThicknessSelection('grossa', 9.5, 'preset'),
+            'preset',
+        );
+        assert.equal(
+            resolveThicknessSelection('grossa', 2, 'preset'),
+            'custom',
+        );
+        assert.equal(
+            resolveThicknessSelection('xadrez', 9.5, 'preset'),
+            'custom',
+        );
     });
 });

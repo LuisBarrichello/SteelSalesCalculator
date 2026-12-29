@@ -22,6 +22,8 @@ export const MATERIAL_LABELS: Record<MaterialType, string> = {
 };
 
 export interface ThicknessWeight {
+    /** Company table designation, such as a gauge or fractional inch. */
+    designation: string;
     thicknessMm: number;
     kgPerM2: number;
 }
@@ -29,31 +31,70 @@ export interface ThicknessWeight {
 /** Company-provided weight tables (kg/m2 by thickness). */
 export const THICKNESS_TABLES: Record<'preta' | 'grossa', ThicknessWeight[]> = {
     preta: [
-        { thicknessMm: 2.0, kgPerM2: 16.0 },
-        { thicknessMm: 2.25, kgPerM2: 18.0 },
-        { thicknessMm: 2.65, kgPerM2: 21.2 },
-        { thicknessMm: 3.0, kgPerM2: 24.0 },
-        { thicknessMm: 3.75, kgPerM2: 30.0 },
-        { thicknessMm: 4.25, kgPerM2: 34.0 },
-        { thicknessMm: 4.76, kgPerM2: 38.0 },
-        { thicknessMm: 6.35, kgPerM2: 50.8 },
-        { thicknessMm: 7.94, kgPerM2: 64.0 },
-        { thicknessMm: 9.5, kgPerM2: 76.0 },
-        { thicknessMm: 12.5, kgPerM2: 101.6 },
+        { designation: '#14', thicknessMm: 2.0, kgPerM2: 16.0 },
+        { designation: '#13', thicknessMm: 2.25, kgPerM2: 18.0 },
+        { designation: '#12', thicknessMm: 2.65, kgPerM2: 21.2 },
+        { designation: '1/8"', thicknessMm: 3.0, kgPerM2: 24.0 },
+        { designation: '#09', thicknessMm: 3.75, kgPerM2: 30.0 },
+        { designation: '#08', thicknessMm: 4.25, kgPerM2: 34.0 },
+        { designation: '3/16"', thicknessMm: 4.76, kgPerM2: 38.0 },
+        { designation: '1/4"', thicknessMm: 6.35, kgPerM2: 50.8 },
+        { designation: '5/16"', thicknessMm: 7.94, kgPerM2: 64.0 },
+        { designation: '3/8"', thicknessMm: 9.5, kgPerM2: 76.0 },
+        { designation: '1/2"', thicknessMm: 12.5, kgPerM2: 101.6 },
     ],
     grossa: [
-        { thicknessMm: 7.94, kgPerM2: 64.0 },
-        { thicknessMm: 9.5, kgPerM2: 76.0 },
-        { thicknessMm: 12.5, kgPerM2: 101.6 },
-        { thicknessMm: 16.0, kgPerM2: 128.0 },
-        { thicknessMm: 19.0, kgPerM2: 152.0 },
-        { thicknessMm: 22.22, kgPerM2: 175.84 },
-        { thicknessMm: 25.0, kgPerM2: 203.2 },
-        { thicknessMm: 31.5, kgPerM2: 254.0 },
-        { thicknessMm: 37.5, kgPerM2: 299.0 },
-        { thicknessMm: 50.0, kgPerM2: 406.4 },
+        { designation: '5/16"', thicknessMm: 7.94, kgPerM2: 64.0 },
+        { designation: '3/8"', thicknessMm: 9.5, kgPerM2: 76.0 },
+        { designation: '1/2"', thicknessMm: 12.5, kgPerM2: 101.6 },
+        { designation: '5/8"', thicknessMm: 16.0, kgPerM2: 128.0 },
+        { designation: '3/4"', thicknessMm: 19.0, kgPerM2: 152.0 },
+        { designation: '7/8"', thicknessMm: 22.22, kgPerM2: 175.84 },
+        { designation: '1"', thicknessMm: 25.0, kgPerM2: 203.2 },
+        { designation: '1.1/4"', thicknessMm: 31.5, kgPerM2: 254.0 },
+        { designation: '1.1/2"', thicknessMm: 37.5, kgPerM2: 299.0 },
+        { designation: '2"', thicknessMm: 50.0, kgPerM2: 406.4 },
     ],
 };
+
+export type ThicknessSelection = 'preset' | 'custom';
+
+/**
+ * Thickness presets confirmed in the company tables. Checker plate has no
+ * confirmed table yet, so it intentionally returns no presets instead of
+ * borrowing values from another material.
+ */
+export function thicknessPresetsForMaterial(
+    material: MaterialType,
+): readonly ThicknessWeight[] {
+    return material === 'xadrez' ? [] : THICKNESS_TABLES[material];
+}
+
+/** Finds an exact table preset without snapping nearby custom values. */
+export function findThicknessPreset(
+    material: MaterialType,
+    thicknessMm: number,
+): ThicknessWeight | undefined {
+    return thicknessPresetsForMaterial(material).find(
+        (entry) => Math.abs(entry.thicknessMm - thicknessMm) <= 1e-9,
+    );
+}
+
+/**
+ * Resolves how the thickness control should present a value. An explicit
+ * custom choice stays custom even if it equals a preset; legacy history
+ * without a stored choice is inferred from an exact preset match.
+ */
+export function resolveThicknessSelection(
+    material: MaterialType,
+    thicknessMm: number,
+    selection?: ThicknessSelection,
+): ThicknessSelection {
+    if (selection === 'custom') {
+        return 'custom';
+    }
+    return findThicknessPreset(material, thicknessMm) ? 'preset' : 'custom';
+}
 
 export interface WeightPerM2 {
     kgPerM2: number;

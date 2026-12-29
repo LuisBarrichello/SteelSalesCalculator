@@ -23,9 +23,11 @@ import {
     NestingResult,
     PieceInput,
     ProcessSuggestion,
+    resolveThicknessSelection,
     SHEET_SIZES,
     suggestProcess,
-    THICKNESS_TABLES,
+    thicknessPresetsForMaterial,
+    ThicknessSelection,
     WeightPerM2,
     weightPerM2,
 } from './nesting';
@@ -36,6 +38,7 @@ type SheetChoice = 'auto' | number;
 interface SpecialCutsForm {
     material: MaterialType;
     thicknessMm: number;
+    thicknessSelection: ThicknessSelection;
     sheetChoice: SheetChoice;
     pieces: PieceInput[];
     options: NestingOptions;
@@ -66,6 +69,7 @@ function newPiece(partial: Partial<PieceInput> = {}): PieceInput {
 const INITIAL_FORM: SpecialCutsForm = {
     material: 'preta',
     thicknessMm: 9.5,
+    thicknessSelection: 'preset',
     sheetChoice: 'auto',
     pieces: [newPiece({ quantity: 8 })],
     options: { ...DEFAULT_NESTING_OPTIONS },
@@ -155,6 +159,35 @@ function CalculatorSpecialCuts() {
         }));
     };
 
+    const updateMaterial = (material: MaterialType) => {
+        setForm((current) => ({
+            ...current,
+            material,
+            // Preserve the numeric thickness; it only remains a preset when
+            // the new material has that exact table value.
+            thicknessSelection: resolveThicknessSelection(
+                material,
+                current.thicknessMm,
+                current.thicknessSelection,
+            ),
+        }));
+    };
+
+    const updateThicknessSelection = (value: string) => {
+        if (value === 'custom') {
+            setForm((current) => ({
+                ...current,
+                thicknessSelection: 'custom',
+            }));
+            return;
+        }
+        setForm((current) => ({
+            ...current,
+            thicknessMm: Number(value),
+            thicknessSelection: 'preset',
+        }));
+    };
+
     const handleCalculate = () => {
         const validationErrors: string[] = [];
         if (!(form.thicknessMm > 0)) {
@@ -219,15 +252,26 @@ function CalculatorSpecialCuts() {
     };
 
     const loadCalculation = (item: CalculationHistoryItem) => {
-        setForm(item.data as unknown as SpecialCutsForm);
-        setResultForm(item.data as unknown as SpecialCutsForm);
+        const savedForm = item.data as unknown as SpecialCutsForm;
+        const normalizedForm: SpecialCutsForm = {
+            ...savedForm,
+            // History saved before the dropdown has no selection field.
+            // Infer it without changing the saved numeric thickness.
+            thicknessSelection: resolveThicknessSelection(
+                savedForm.material,
+                savedForm.thicknessMm,
+                savedForm.thicknessSelection,
+            ),
+        };
+        setForm(normalizedForm);
+        setResultForm(normalizedForm);
         setResult(item.result as unknown as SpecialCutsResult);
         setErrors([]);
         setIsHistoryOpen(false);
     };
 
-    const thicknessPresets =
-        form.material === 'xadrez' ? [] : THICKNESS_TABLES[form.material];
+    const thicknessPresets = thicknessPresetsForMaterial(form.material);
+    const isCustomThickness = form.thicknessSelection === 'custom';
 
     return (
         <div className="min-h-screen flex flex-col">
@@ -280,11 +324,9 @@ function CalculatorSpecialCuts() {
                                     className={inputClass}
                                     value={form.material}
                                     onChange={(event) =>
-                                        setForm((current) => ({
-                                            ...current,
-                                            material: event.target
-                                                .value as MaterialType,
-                                        }))
+                                        updateMaterial(
+                                            event.target.value as MaterialType,
+                                        )
                                     }
                                 >
                                     {(
@@ -303,37 +345,61 @@ function CalculatorSpecialCuts() {
                                     htmlFor="thickness"
                                     className={labelClass}
                                 >
-                                    Espessura (mm)
+                                    Espessura
                                 </label>
-                                <input
+                                <select
                                     id="thickness"
-                                    type="number"
-                                    inputMode="decimal"
                                     className={inputClass}
                                     value={
-                                        Number.isFinite(form.thicknessMm)
-                                            ? form.thicknessMm
-                                            : ''
+                                        isCustomThickness
+                                            ? 'custom'
+                                            : String(form.thicknessMm)
                                     }
-                                    step="any"
-                                    min="0"
-                                    list="thickness-presets"
                                     onChange={(event) =>
-                                        setForm((current) => ({
-                                            ...current,
-                                            thicknessMm:
-                                                event.target.valueAsNumber,
-                                        }))
+                                        updateThicknessSelection(
+                                            event.target.value,
+                                        )
                                     }
-                                />
-                                <datalist id="thickness-presets">
+                                >
                                     {thicknessPresets.map((entry) => (
                                         <option
                                             key={entry.thicknessMm}
                                             value={entry.thicknessMm}
-                                        />
+                                        >
+                                            {entry.designation} —{' '}
+                                            {formatNumber(entry.thicknessMm)}{' '}
+                                            mm
+                                        </option>
                                     ))}
-                                </datalist>
+                                    <option value="custom">
+                                        Outra espessura
+                                    </option>
+                                </select>
+                                {isCustomThickness && (
+                                    <div className="mt-3">
+                                        <NumberField
+                                            id="custom-thickness"
+                                            label="Outra espessura (mm)"
+                                            value={form.thicknessMm}
+                                            onChange={(thicknessMm) =>
+                                                setForm((current) => ({
+                                                    ...current,
+                                                    thicknessMm,
+                                                    thicknessSelection:
+                                                        'custom',
+                                                }))
+                                            }
+                                        />
+                                        {form.material === 'xadrez' && (
+                                            <p className="mt-1 text-xs text-steel-500">
+                                                Sem tabela de espessuras
+                                                confirmada para chapa xadrez;
+                                                informe a espessura
+                                                manualmente.
+                                            </p>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                             <div>
                                 <label
