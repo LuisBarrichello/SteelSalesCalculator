@@ -10,7 +10,7 @@
 export type StockMode = 'automatic' | 'sixMetersOnly' | 'twelveMetersOnly';
 
 export interface WProfile {
-    code: string;
+    id: string;
     shape: 'I' | 'H';
     designation: string;
     weightKgPerMeter: number;
@@ -19,7 +19,7 @@ export interface WProfile {
 
 export interface WProfileOrderLine {
     id: string;
-    profileCode: string;
+    profileId: string;
     quantity: number;
     lengthMeters: number;
 }
@@ -36,7 +36,7 @@ export interface RemnantGroup {
 }
 
 export interface UnplacedLine {
-    profileCode: string;
+    profileId: string;
     quantity: number;
     lengthMeters: number;
     reason: string;
@@ -79,84 +79,85 @@ const SIX_METERS_MM = 6000;
 const TWELVE_METERS_MM = 12000;
 
 /**
- * Catalog transcribed from the company system screenshots supplied by
- * Luís on 2026-12-29. The second designation number is kg/m.
+ * W-profile catalog supplied by Luís on 2026-12-29. Only the public
+ * description is kept: shape, designation and kg/m. Internal company
+ * codes are intentionally not stored or shown.
  */
-const CATALOG_ROWS: Array<[string, 'I' | 'H', string, number]> = [
-    ['11290', 'I', 'W150', 9.2],
-    ['11291', 'I', 'W150', 10.4],
-    ['10194', 'I', 'W150', 13.0],
-    ['10242', 'I', 'W150', 18.0],
-    ['10332', 'I', 'W150', 22.5],
-    ['11018', 'H', 'W150', 24.0],
-    ['10243', 'I', 'W150', 29.8],
-    ['10777', 'H', 'W150', 37.1],
-    ['10513', 'I', 'W200', 15.0],
-    ['10244', 'I', 'W200', 19.3],
-    ['10184', 'I', 'W200', 22.5],
-    ['139', 'I', 'W200', 26.6],
-    ['10193', 'I', 'W200', 31.3],
-    ['10245', 'H', 'W200', 35.9],
-    ['10781', 'H', 'W200', 41.7],
-    ['10246', 'H', 'W200', 46.1],
-    ['10333', 'I', 'W200', 53.0],
-    ['10784', 'H', 'W200', 59.0],
-    ['10910', 'H', 'W200', 71.0],
-    ['10323', 'I', 'W250', 17.9],
-    ['10318', 'I', 'W250', 22.3],
-    ['10319', 'I', 'W250', 25.3],
-    ['10247', 'I', 'W250', 28.4],
-    ['10185', 'I', 'W250', 32.7],
-    ['387', 'I', 'W250', 38.5],
-    ['10902', 'I', 'W250', 44.8],
-    ['10320', 'H', 'W250', 62.0],
-    ['10317', 'H', 'W250', 73.0],
-    ['10382', 'H', 'W250', 85.0],
-    ['10338', 'I', 'W310', 21.0],
-    ['10866', 'I', 'W310', 23.8],
-    ['10796', 'I', 'W310', 28.3],
-    ['10917', 'I', 'W310', 32.7],
-    ['10642', 'I', 'W310', 38.7],
-    ['10186', 'I', 'W310', 44.5],
-    ['531', 'I', 'W310', 52.0],
-    ['10795', 'H', 'W310', 79.0],
-    ['10321', 'H', 'W310', 93.0],
-    ['10266', 'I', 'W310', 107.0],
-    ['10339', 'I', 'W360', 32.9],
-    ['10863', 'I', 'W360', 39.0],
-    ['10785', 'I', 'W360', 44.6],
-    ['10864', 'I', 'W360', 51.0],
-    ['11021', 'I', 'W360', 58.0],
-    ['10340', 'I', 'W360', 64.0],
-    ['10674', 'I', 'W360', 72.0],
-    ['10334', 'I', 'W360', 79.0],
-    ['10919', 'H', 'W360', 91.0],
-    ['11288', 'H', 'W360', 101.0],
-    ['10749', 'H', 'W360', 110.0],
-    ['10335', 'I', 'W410', 38.8],
-    ['10741', 'I', 'W410', 46.1],
-    ['10797', 'I', 'W410', 53.0],
-    ['10774', 'I', 'W410', 60.0],
-    ['11089', 'I', 'W410', 67.0],
-    ['10670', 'I', 'W410', 75.0],
-    ['10202', 'I', 'W460', 52.0],
-    ['10832', 'I', 'W460', 60.0],
-    ['10858', 'I', 'W460', 74.0],
-    ['10203', 'I', 'W460', 82.0],
-    ['10643', 'I', 'W460', 89.0],
-    ['10592', 'I', 'W530', 66.0],
-    ['10830', 'I', 'W530', 72.0],
-    ['10849', 'I', 'W530', 74.0],
-    ['10593', 'I', 'W530', 82.0],
-    ['10865', 'I', 'W530', 85.0],
-    ['10646', 'I', 'W610', 101.0],
-    ['10775', 'I', 'W610', 113.0],
-    ['10671', 'I', 'W610', 125.0],
+const CATALOG_ROWS: Array<['I' | 'H', string, number]> = [
+    ['I', 'W150', 9.2],
+    ['I', 'W150', 10.4],
+    ['I', 'W150', 13.0],
+    ['I', 'W150', 18.0],
+    ['I', 'W150', 22.5],
+    ['H', 'W150', 24.0],
+    ['I', 'W150', 29.8],
+    ['H', 'W150', 37.1],
+    ['I', 'W200', 15.0],
+    ['I', 'W200', 19.3],
+    ['I', 'W200', 22.5],
+    ['I', 'W200', 26.6],
+    ['I', 'W200', 31.3],
+    ['H', 'W200', 35.9],
+    ['H', 'W200', 41.7],
+    ['H', 'W200', 46.1],
+    ['I', 'W200', 53.0],
+    ['H', 'W200', 59.0],
+    ['H', 'W200', 71.0],
+    ['I', 'W250', 17.9],
+    ['I', 'W250', 22.3],
+    ['I', 'W250', 25.3],
+    ['I', 'W250', 28.4],
+    ['I', 'W250', 32.7],
+    ['I', 'W250', 38.5],
+    ['I', 'W250', 44.8],
+    ['H', 'W250', 62.0],
+    ['H', 'W250', 73.0],
+    ['H', 'W250', 85.0],
+    ['I', 'W310', 21.0],
+    ['I', 'W310', 23.8],
+    ['I', 'W310', 28.3],
+    ['I', 'W310', 32.7],
+    ['I', 'W310', 38.7],
+    ['I', 'W310', 44.5],
+    ['I', 'W310', 52.0],
+    ['H', 'W310', 79.0],
+    ['H', 'W310', 93.0],
+    ['I', 'W310', 107.0],
+    ['I', 'W360', 32.9],
+    ['I', 'W360', 39.0],
+    ['I', 'W360', 44.6],
+    ['I', 'W360', 51.0],
+    ['I', 'W360', 58.0],
+    ['I', 'W360', 64.0],
+    ['I', 'W360', 72.0],
+    ['I', 'W360', 79.0],
+    ['H', 'W360', 91.0],
+    ['H', 'W360', 101.0],
+    ['H', 'W360', 110.0],
+    ['I', 'W410', 38.8],
+    ['I', 'W410', 46.1],
+    ['I', 'W410', 53.0],
+    ['I', 'W410', 60.0],
+    ['I', 'W410', 67.0],
+    ['I', 'W410', 75.0],
+    ['I', 'W460', 52.0],
+    ['I', 'W460', 60.0],
+    ['I', 'W460', 74.0],
+    ['I', 'W460', 82.0],
+    ['I', 'W460', 89.0],
+    ['I', 'W530', 66.0],
+    ['I', 'W530', 72.0],
+    ['I', 'W530', 74.0],
+    ['I', 'W530', 82.0],
+    ['I', 'W530', 85.0],
+    ['I', 'W610', 101.0],
+    ['I', 'W610', 113.0],
+    ['I', 'W610', 125.0],
 ];
 
 export const W_PROFILE_CATALOG: WProfile[] = CATALOG_ROWS.map(
-    ([code, shape, designation, weightKgPerMeter]) => ({
-        code,
+    ([shape, designation, weightKgPerMeter]) => ({
+        id: `${shape}-${designation}-${weightKgPerMeter}`,
         shape,
         designation,
         weightKgPerMeter,
@@ -164,8 +165,8 @@ export const W_PROFILE_CATALOG: WProfile[] = CATALOG_ROWS.map(
     }),
 );
 
-export function findWProfile(code: string): WProfile | undefined {
-    return W_PROFILE_CATALOG.find((profile) => profile.code === code);
+export function findWProfile(profileId: string): WProfile | undefined {
+    return W_PROFILE_CATALOG.find((profile) => profile.id === profileId);
 }
 
 function normalizeSearch(value: string): string {
@@ -185,7 +186,7 @@ export function searchWProfiles(query: string): WProfile[] {
     if (terms.length === 0) return W_PROFILE_CATALOG;
     return W_PROFILE_CATALOG.filter((profile) => {
         const searchable = normalizeSearch(
-            `${profile.code} PF ${profile.shape} ${profile.designation} x ${profile.weightKgPerMeter} ${profile.grade}`,
+            `PF ${profile.shape} ${profile.designation} x ${profile.weightKgPerMeter} ${profile.grade}`,
         );
         return terms.every((term) => searchable.includes(term));
     });
@@ -483,14 +484,14 @@ export function calculateWProfileOrder(
     const linesByProfile = new Map<string, WProfileOrderLine[]>();
 
     for (const line of lines) {
-        const profile = findWProfile(line.profileCode);
+        const profile = findWProfile(line.profileId);
         const quantity = Math.floor(line.quantity);
         const lengthMm = Math.round(line.lengthMeters * 1000);
         if (!profile || quantity <= 0 || lengthMm <= 0) continue;
 
         if (lengthMm > TWELVE_METERS_MM) {
             unplaced.push({
-                profileCode: line.profileCode,
+                profileId: line.profileId,
                 quantity,
                 lengthMeters: line.lengthMeters,
                 reason: 'Comprimento maior que a barra de 12 m.',
@@ -499,7 +500,7 @@ export function calculateWProfileOrder(
         }
         if (stockMode === 'sixMetersOnly' && lengthMm > SIX_METERS_MM) {
             unplaced.push({
-                profileCode: line.profileCode,
+                profileId: line.profileId,
                 quantity,
                 lengthMeters: line.lengthMeters,
                 reason: 'Peça maior que 6 m no modo Só 6 m.',
@@ -508,14 +509,14 @@ export function calculateWProfileOrder(
         }
 
         const normalizedLine = { ...line, quantity };
-        const existing = linesByProfile.get(line.profileCode);
+        const existing = linesByProfile.get(line.profileId);
         if (existing) existing.push(normalizedLine);
-        else linesByProfile.set(line.profileCode, [normalizedLine]);
+        else linesByProfile.set(line.profileId, [normalizedLine]);
     }
 
     const profiles: ProfileCuttingResult[] = [];
-    for (const [profileCode, profileLines] of linesByProfile) {
-        const profile = findWProfile(profileCode);
+    for (const [profileId, profileLines] of linesByProfile) {
+        const profile = findWProfile(profileId);
         if (!profile) continue;
 
         const demandByLength = new Map<number, number>();

@@ -9,13 +9,13 @@ import type { WProfileOrderLine } from '../src/components/calculators/calculator
 
 let nextId = 1;
 function line(
-    profileCode: string,
+    profileId: string,
     quantity: number,
     lengthMeters: number,
 ): WProfileOrderLine {
     const id = `line-${nextId}`;
     nextId += 1;
-    return { id, profileCode, quantity, lengthMeters };
+    return { id, profileId, quantity, lengthMeters };
 }
 
 function closeTo(actual: number, expected: number): void {
@@ -25,13 +25,14 @@ function closeTo(actual: number, expected: number): void {
     );
 }
 
-test('catalog contains all 69 profiles from the company system', () => {
+test('catalog contains all 69 profiles by description only', () => {
     assert.equal(W_PROFILE_CATALOG.length, 69);
-    assert.equal(new Set(W_PROFILE_CATALOG.map((p) => p.code)).size, 69);
+    assert.equal(new Set(W_PROFILE_CATALOG.map((p) => p.id)).size, 69);
+    assert.ok(W_PROFILE_CATALOG.every((profile) => !('code' in profile)));
     assert.deepEqual(
-        W_PROFILE_CATALOG.find((profile) => profile.code === '139'),
+        W_PROFILE_CATALOG.find((profile) => profile.id === 'I-W200-26.6'),
         {
-            code: '139',
+            id: 'I-W200-26.6',
             shape: 'I',
             designation: 'W200',
             weightKgPerMeter: 26.6,
@@ -40,22 +41,18 @@ test('catalog contains all 69 profiles from the company system', () => {
     );
 });
 
-test('catalog search accepts code, designation and comma decimals', () => {
+test('catalog search accepts description, designation and comma decimals', () => {
     assert.deepEqual(
-        searchWProfiles('139').map((profile) => profile.code),
-        ['139'],
-    );
-    assert.ok(
-        searchWProfiles('w200 26,6').some(
-            (profile) => profile.code === '139',
-        ),
+        searchWProfiles('PF I W200 26,6').map((profile) => profile.id),
+        ['I-W200-26.6'],
     );
     assert.ok(searchWProfiles('PF H W360').length >= 3);
+    assert.ok(searchWProfiles('A572GR50').length === 69);
 });
 
 test('one 4.50 m piece in automatic mode uses one 6 m bar', () => {
     const result = calculateWProfileOrder(
-        [line('139', 1, 4.5)],
+        [line('I-W200-26.6', 1, 4.5)],
         'automatic',
     );
     assert.equal(result.sixMeterBarCount, 1);
@@ -68,7 +65,7 @@ test('one 4.50 m piece in automatic mode uses one 6 m bar', () => {
 
 test('fifteen 4.50 m pieces mix seven 12 m bars and one 6 m bar', () => {
     const result = calculateWProfileOrder(
-        [line('139', 15, 4.5)],
+        [line('I-W200-26.6', 15, 4.5)],
         'automatic',
     );
     assert.equal(result.twelveMeterBarCount, 7);
@@ -79,7 +76,7 @@ test('fifteen 4.50 m pieces mix seven 12 m bars and one 6 m bar', () => {
 
 test('fifteen 4.50 m pieces in twelve-meters-only mode bill 96 m', () => {
     const result = calculateWProfileOrder(
-        [line('139', 15, 4.5)],
+        [line('I-W200-26.6', 15, 4.5)],
         'twelveMetersOnly',
     );
     assert.equal(result.twelveMeterBarCount, 8);
@@ -89,7 +86,7 @@ test('fifteen 4.50 m pieces in twelve-meters-only mode bill 96 m', () => {
 
 test('six-meters-only mode reports pieces longer than 6 m', () => {
     const result = calculateWProfileOrder(
-        [line('10785', 5, 6.3)],
+        [line('I-W360-44.6', 5, 6.3)],
         'sixMetersOnly',
     );
     assert.equal(result.profiles.length, 0);
@@ -100,7 +97,7 @@ test('six-meters-only mode reports pieces longer than 6 m', () => {
 
 test('same profile with mixed lengths shares bars', () => {
     const result = calculateWProfileOrder(
-        [line('139', 2, 4.8), line('139', 2, 3.2), line('139', 2, 5.75)],
+        [line('I-W200-26.6', 2, 4.8), line('I-W200-26.6', 2, 3.2), line('I-W200-26.6', 2, 5.75)],
         'automatic',
     );
     assert.equal(result.profiles.length, 1);
@@ -119,7 +116,7 @@ test('same profile with mixed lengths shares bars', () => {
 
 test('mixed lengths can reach an exact fit with no remnant', () => {
     const result = calculateWProfileOrder(
-        [line('139', 1, 4.8), line('139', 1, 1.2), line('139', 2, 3)],
+        [line('I-W200-26.6', 1, 4.8), line('I-W200-26.6', 1, 1.2), line('I-W200-26.6', 2, 3)],
         'automatic',
     );
     assert.equal(result.billedMm, 12000);
@@ -129,7 +126,7 @@ test('mixed lengths can reach an exact fit with no remnant', () => {
 
 test('billed-length tie prefers fewer bars (W250 sample line)', () => {
     const result = calculateWProfileOrder(
-        [line('10185', 4, 5.75)],
+        [line('I-W250-32.7', 4, 5.75)],
         'automatic',
     );
     assert.equal(result.billedMm, 24000);
@@ -143,12 +140,12 @@ test('billed-length tie prefers fewer bars (W250 sample line)', () => {
 test('sample client order matches the expected automatic totals', () => {
     const result = calculateWProfileOrder(
         [
-            line('139', 7, 4.8),
-            line('10592', 3, 12),
-            line('10785', 5, 6.3),
-            line('10185', 4, 5.75),
-            line('10194', 9, 3.2),
-            line('10774', 2, 10.5),
+            line('I-W200-26.6', 7, 4.8),
+            line('I-W530-66', 3, 12),
+            line('I-W360-44.6', 5, 6.3),
+            line('I-W250-32.7', 4, 5.75),
+            line('I-W150-13', 9, 3.2),
+            line('I-W410-60', 2, 10.5),
         ],
         'automatic',
     );
@@ -164,23 +161,23 @@ test('sample client order matches the expected automatic totals', () => {
     closeTo(result.requestedWeightKg, 7061.16);
     closeTo(result.remnantWeightKg, 1800.84);
 
-    const byCode = new Map(
-        result.profiles.map((profile) => [profile.profile.code, profile]),
+    const byProfileId = new Map(
+        result.profiles.map((profile) => [profile.profile.id, profile]),
     );
     // 7 x 4.80 m bills 42 m either as seven 6 m bars or as
     // three 12 m bars plus one 6 m bar; fewer bars wins the tie.
-    assert.equal(byCode.get('139')?.twelveMeterBarCount, 3);
-    assert.equal(byCode.get('139')?.sixMeterBarCount, 1);
-    assert.equal(byCode.get('10592')?.twelveMeterBarCount, 3);
-    assert.equal(byCode.get('10785')?.twelveMeterBarCount, 5);
-    assert.equal(byCode.get('10185')?.twelveMeterBarCount, 2);
-    assert.equal(byCode.get('10194')?.twelveMeterBarCount, 3);
-    assert.equal(byCode.get('10774')?.twelveMeterBarCount, 2);
+    assert.equal(byProfileId.get('I-W200-26.6')?.twelveMeterBarCount, 3);
+    assert.equal(byProfileId.get('I-W200-26.6')?.sixMeterBarCount, 1);
+    assert.equal(byProfileId.get('I-W530-66')?.twelveMeterBarCount, 3);
+    assert.equal(byProfileId.get('I-W360-44.6')?.twelveMeterBarCount, 5);
+    assert.equal(byProfileId.get('I-W250-32.7')?.twelveMeterBarCount, 2);
+    assert.equal(byProfileId.get('I-W150-13')?.twelveMeterBarCount, 3);
+    assert.equal(byProfileId.get('I-W410-60')?.twelveMeterBarCount, 2);
 });
 
 test('pieces longer than 12 m are reported as unplaced', () => {
     const result = calculateWProfileOrder(
-        [line('139', 1, 12.5)],
+        [line('I-W200-26.6', 1, 12.5)],
         'automatic',
     );
     assert.equal(result.unplaced.length, 1);

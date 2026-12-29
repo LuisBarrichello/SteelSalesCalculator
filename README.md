@@ -73,9 +73,9 @@ One-dimensional cutting-stock calculation for W profiles sold in 6 m and
 12 m commercial bars. Sales chooses automatic mode (mixing 6 m and 12 m to
 minimize billed length, then bar count), six-meters-only or
 twelve-meters-only. Every remnant goes to the client and there is no kerf.
-The catalog contains the 69 PF I/H A572GR50 profiles from the company
-system, with code, designation and kg/m for requested, remnant and billed
-weights. The same profile may appear with several lengths in one order;
+The catalog contains 69 PF I/H A572GR50 profiles shown by description
+only (shape, designation and kg/m); internal company codes are not stored
+or displayed. The same profile may appear with several lengths in one order;
 different profiles are optimized separately and summarized together. The
 report shows grouped bar patterns, a proportional visual cut plan,
 remnants, utilization and weights, and can be printed.

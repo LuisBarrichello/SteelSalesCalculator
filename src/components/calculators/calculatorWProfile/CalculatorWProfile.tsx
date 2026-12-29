@@ -42,7 +42,7 @@ function newLine(partial: Partial<WProfileOrderLine> = {}): WProfileOrderLine {
     nextLineId += 1;
     return {
         id,
-        profileCode: '139',
+        profileId: 'I-W200-26.6',
         quantity: 1,
         lengthMeters: 4.5,
         ...partial,
@@ -76,7 +76,7 @@ function formatMeters(lengthMm: number): string {
 }
 
 function profileLabel(profile: WProfile): string {
-    return `${profile.code} — PF ${profile.shape} ${profile.designation} × ${formatNumber(profile.weightKgPerMeter, 1)} ${profile.grade}`;
+    return `PF ${profile.shape} ${profile.designation} × ${formatNumber(profile.weightKgPerMeter, 1)} ${profile.grade}`;
 }
 
 interface NumberFieldProps {
@@ -324,7 +324,7 @@ function CalculatorWProfile() {
     const handleCalculate = () => {
         const validationErrors: string[] = [];
         form.lines.forEach((line, index) => {
-            const profile = findWProfile(line.profileCode);
+            const profile = findWProfile(line.profileId);
             if (!profile) {
                 validationErrors.push(
                     `Linha ${index + 1}: selecione um perfil do catálogo.`,
@@ -382,7 +382,16 @@ function CalculatorWProfile() {
     };
 
     const loadCalculation = (item: CalculationHistoryItem) => {
-        const savedForm = item.data as unknown as WProfileForm;
+        const rawForm = item.data as unknown as WProfileForm;
+        const savedForm: WProfileForm = {
+            ...rawForm,
+            lines: rawForm.lines.map((line) => ({
+                ...line,
+                profileId: findWProfile(line.profileId)
+                    ? line.profileId
+                    : 'I-W200-26.6',
+            })),
+        };
         setForm(savedForm);
         setResultForm(savedForm);
         setCalculated(item.result as unknown as CalculatedOrder);
@@ -470,13 +479,13 @@ function CalculatorWProfile() {
                                 const search = searches[line.id] ?? '';
                                 const options = searchWProfiles(search);
                                 const selected = findWProfile(
-                                    line.profileCode,
+                                    line.profileId,
                                 );
                                 const visibleOptions =
                                     selected &&
                                     !options.some(
                                         (profile) =>
-                                            profile.code === selected.code,
+                                            profile.id === selected.id,
                                     )
                                         ? [selected, ...options]
                                         : options;
@@ -494,14 +503,14 @@ function CalculatorWProfile() {
                                                     htmlFor={`${line.id}-search`}
                                                     className={labelClass}
                                                 >
-                                                    Buscar perfil (código ou
+                                                    Buscar perfil (descrição ou
                                                     medida)
                                                 </label>
                                                 <input
                                                     id={`${line.id}-search`}
                                                     type="search"
                                                     className={inputClass}
-                                                    placeholder="Ex.: 139 ou W200 26,6"
+                                                    placeholder="Ex.: W200 26,6 ou PF H W360"
                                                     value={search}
                                                     onChange={(event) =>
                                                         setSearches(
@@ -523,10 +532,10 @@ function CalculatorWProfile() {
                                                 <select
                                                     id={`${line.id}-profile`}
                                                     className={inputClass}
-                                                    value={line.profileCode}
+                                                    value={line.profileId}
                                                     onChange={(event) =>
                                                         updateLine(line.id, {
-                                                            profileCode:
+                                                            profileId:
                                                                 event.target
                                                                     .value,
                                                         })
@@ -536,10 +545,10 @@ function CalculatorWProfile() {
                                                         (profile) => (
                                                             <option
                                                                 key={
-                                                                    profile.code
+                                                                    profile.id
                                                                 }
                                                                 value={
-                                                                    profile.code
+                                                                    profile.id
                                                                 }
                                                             >
                                                                 {profileLabel(
@@ -738,7 +747,7 @@ function CalculatorWProfile() {
                             <div className="space-y-4">
                                 {result.profiles.map((profile) => (
                                     <ProfileResultView
-                                        key={profile.profile.code}
+                                        key={profile.profile.id}
                                         profile={profile}
                                     />
                                 ))}
