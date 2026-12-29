@@ -5,6 +5,7 @@ import CalculatorEstribos from './components/calculators/calculatorEstribos/Calc
 import CalculatorColunas from './components/calculators/calculatorColunas/CalculatorColunas';
 import CalculatorDobrasEspeciais from './components/calculators/calculatorDobrasEspeciais/CalculatorDobrasEspeciais';
 import CalculatorSpecialCuts from './components/calculators/calculatorSpecialCuts/CalculatorSpecialCuts';
+import CalculatorWProfile from './components/calculators/calculatorWProfile/CalculatorWProfile';
 import RoutesPage from './components/routes/RoutesPage';
 import Home from './components/Home';
 
@@ -36,6 +37,10 @@ function App() {
                 <Route
                     path="/calculator-cortes-especiais"
                     element={<CalculatorSpecialCuts />}
+                />
+                <Route
+                    path="/calculator-perfil-w"
+                    element={<CalculatorWProfile />}
                 />
                 <Route path="/routes" element={<RoutesPage />} />
             </Routes>
