@@ -13,7 +13,17 @@ import {
 import type {
     NestingOptions,
     PieceInput,
+    PlacedPiece,
 } from '../src/components/calculators/calculatorSpecialCuts/nesting.ts';
+import {
+    identifiedPieceTypes,
+    PIECE_COLORS,
+    pieceLabelLayout,
+    REMNANT_FILL,
+    REMNANT_STROKE,
+    remnantIdentifier,
+    remnantShowsDimensions,
+} from '../src/components/calculators/calculatorSpecialCuts/sheetPlanPresentation.ts';
 
 let nextId = 0;
 function piece(partial: Partial<PieceInput>): PieceInput {
@@ -366,6 +376,87 @@ describe('thickness dropdown presets', () => {
         assert.equal(
             resolveThicknessSelection('xadrez', 9.5, 'preset'),
             'custom',
+        );
+    });
+});
+
+describe('sheet plan presentation', () => {
+    function placed(partial: Partial<PlacedPiece>): PlacedPiece {
+        return {
+            pieceId: 'placed-piece',
+            name: 'Placa complementar',
+            xMm: 0,
+            yMm: 0,
+            widthMm: 200,
+            lengthMm: 200,
+            rotated: false,
+            hasHoles: true,
+            ...partial,
+        };
+    }
+
+    it('reserves green exclusively for reusable remnants', () => {
+        assert.equal(PIECE_COLORS.includes(REMNANT_FILL as never), false);
+        assert.equal(PIECE_COLORS.includes(REMNANT_STROKE as never), false);
+        assert.equal(PIECE_COLORS.includes('#86efac' as never), false);
+        assert.equal(PIECE_COLORS.includes('#6ee7b7' as never), false);
+    });
+
+    it('labels a 200x200 mm piece with a wrapped name and dimensions', () => {
+        const layout = pieceLabelLayout(placed({}));
+        assert.equal(layout.useIdentifier, false);
+        assert.deepEqual(layout.lines, [
+            'Placa',
+            'complementar',
+            '(furos)',
+        ]);
+        assert.equal(layout.showDimensions, true);
+    });
+
+    it('uses a short identifier only for pieces too small to label', () => {
+        const small = placed({
+            pieceId: 'small-piece',
+            name: 'Reforço pequeno',
+            widthMm: 80,
+            lengthMm: 60,
+            hasHoles: false,
+        });
+        assert.equal(pieceLabelLayout(small).useIdentifier, true);
+        assert.deepEqual(identifiedPieceTypes([small, { ...small }]), [
+            {
+                identifier: 'P1',
+                pieceId: 'small-piece',
+                name: 'Reforço pequeno',
+                hasHoles: false,
+                widthMm: 80,
+                lengthMm: 60,
+                quantity: 2,
+            },
+        ]);
+    });
+
+    it('identifies every remnant even when dimensions do not fit inside', () => {
+        assert.equal(remnantIdentifier(0), 'S1');
+        assert.equal(remnantIdentifier(1), 'S2');
+        assert.equal(
+            remnantShowsDimensions({
+                xMm: 0,
+                yMm: 0,
+                widthMm: 120,
+                lengthMm: 90,
+                areaM2: 0.0108,
+            }),
+            false,
+        );
+        assert.equal(
+            remnantShowsDimensions({
+                xMm: 0,
+                yMm: 0,
+                widthMm: 300,
+                lengthMm: 300,
+                areaM2: 0.09,
+            }),
+            true,
         );
     });
 });

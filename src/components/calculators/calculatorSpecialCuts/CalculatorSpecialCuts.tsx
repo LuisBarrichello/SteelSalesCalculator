@@ -930,17 +930,6 @@ function CalculatorSpecialCuts() {
                                         className="break-inside-avoid"
                                     >
                                         <SheetPlanSvg plan={plan} />
-                                        {plan.remnants.length > 0 && (
-                                            <p className="mt-2 text-sm text-steel-600">
-                                                Sobras reaproveitáveis:{' '}
-                                                {plan.remnants
-                                                    .map(
-                                                        (remnant) =>
-                                                            `${formatNumber(remnant.widthMm, 0)} × ${formatNumber(remnant.lengthMm, 0)} mm`,
-                                                    )
-                                                    .join(' · ')}
-                                            </p>
-                                        )}
                                     </div>
                                 ))}
                             </div>
