@@ -1,6 +1,7 @@
 import { Layers, RefreshCw, Printer, AlertCircle } from 'lucide-react';
 import { Button } from '../../common/buttons/Button';
 import { BendingResult, PROFILE_LABELS } from './HandleCalculation';
+import BendingProfileDrawing from './BendingProfileDrawing';
 
 interface Props {
     result: BendingResult;
@@ -8,11 +9,12 @@ interface Props {
 }
 
 export default function ResultDobrasEspeciais({ result, resetForm }: Props) {
-    const profileLabel = PROFILE_LABELS[result.profileType];
+    const profileLabel =
+        PROFILE_LABELS[result.profileType] ?? 'Perfil dobrado';
 
     return (
         <div className="space-y-6">
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div className="bg-white rounded-2xl shadow-xl overflow-hidden print:shadow-none">
                 {/* Header */}
                 <div className="bg-linear-to-r from-green-600 to-emerald-700 px-6 py-8 sm:px-8">
                     <div className="flex items-center gap-3">
@@ -81,6 +83,14 @@ export default function ResultDobrasEspeciais({ result, resetForm }: Props) {
                                 />
                             )}
                         </div>
+                    </div>
+
+                    {/* Desenho da seção transversal */}
+                    <div>
+                        <h3 className="text-lg font-semibold text-steel-800 mb-3">
+                            Desenho da Dobra
+                        </h3>
+                        <BendingProfileDrawing result={result} />
                     </div>
 
                     {/* Tabela de resultado */}
@@ -152,7 +162,7 @@ export default function ResultDobrasEspeciais({ result, resetForm }: Props) {
                     </div>
 
                     {/* Botões */}
-                    <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex flex-col sm:flex-row gap-4 print:hidden">
                         <Button
                             onClick={resetForm}
                             variant="primary"
