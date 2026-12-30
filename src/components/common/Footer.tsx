@@ -9,7 +9,7 @@ function Footer() {
                         <p className="text-sm">
                             Desenvolvido por{' '}
                             <a
-                                href="https://www.linkedin.com/in/luisgabrielbarrichello/"
+                                href="https://luisbarrichello.dev.br"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="font-medium text-primary-400 hover:text-primary-300 transition-colors">
