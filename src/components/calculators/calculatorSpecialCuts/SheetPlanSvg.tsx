@@ -44,7 +44,7 @@ function SheetPlanGraphic({
             viewBox={`0 0 ${sheetWidthMm} ${sheetLengthMm}`}
             className={
                 className ??
-                'h-auto max-h-[70vh] w-full border-2 border-steel-700 bg-white'
+                'mx-auto block h-auto max-h-[70vh] w-full max-w-full border-2 border-steel-700 bg-white print:max-h-[135mm] print:w-auto print:[print-color-adjust:exact]'
             }
             role="img"
             aria-label={`Plano de corte da chapa ${plan.sheetIndex}, ${formatMm(sheetWidthMm)} por ${formatMm(sheetLengthMm)} milímetros`}
@@ -219,7 +219,7 @@ interface SheetPlanDetailsProps {
 
 function SheetPlanDetails({ plan, identifiedPieces }: SheetPlanDetailsProps) {
     return (
-        <div className="mt-3 space-y-2 text-left text-sm text-steel-700">
+        <div className="mt-3 space-y-2 text-left text-sm text-steel-700 print:mt-2 print:space-y-1 print:text-xs">
             <div
                 className="flex flex-wrap items-center gap-x-5 gap-y-2"
                 aria-label="Legenda do plano de corte"
@@ -227,7 +227,7 @@ function SheetPlanDetails({ plan, identifiedPieces }: SheetPlanDetailsProps) {
                 <span className="inline-flex items-center gap-2">
                     <span
                         aria-hidden="true"
-                        className="inline-block h-4 w-6 border border-steel-800 bg-blue-300"
+                        className="inline-block h-4 w-6 border border-steel-800 bg-steel-300"
                     />
                     Peça
                 </span>
@@ -312,7 +312,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                     ref={openButtonRef}
                     type="button"
                     onClick={openZoom}
-                    className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-lg border border-steel-300 bg-white/95 px-3 py-2 text-sm font-medium text-steel-800 shadow-sm transition hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500 print:hidden"
+                    className="cursor-pointer absolute right-3 top-3 inline-flex items-center gap-2 rounded-lg border border-steel-300 bg-white/95 px-3 py-2 text-sm font-medium text-steel-800 shadow-sm transition hover:border-steel-500 hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500 print:hidden"
                     aria-label={`Ampliar plano de corte da chapa ${plan.sheetIndex}`}
                 >
                     <Search aria-hidden="true" className="h-4 w-4" />
@@ -325,7 +325,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                 identifiedPieces={identifiedPieces}
             />
 
-            <figcaption className="mt-2 text-center text-sm text-steel-600">
+            <figcaption className="mt-2 text-center text-sm text-steel-600 print:mt-1 print:text-xs">
                 Chapa {plan.sheetIndex} — {formatMm(sheetWidthMm)} ×{' '}
                 {formatMm(sheetLengthMm)} mm · {plan.placements.length} peça(s)
                 · aproveitamento{' '}
@@ -345,7 +345,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                 onClose={() => openButtonRef.current?.focus()}
             >
                 <div className="flex max-h-[94vh] flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-steel-200 px-4 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-steel-200 bg-steel-50 px-4 py-3">
                         <h3
                             id={`sheet-plan-zoom-title-${plan.sheetIndex}`}
                             className="text-base font-semibold text-steel-900"
@@ -361,7 +361,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                                     )
                                 }
                                 disabled={zoom <= 0.75}
-                                className="rounded-lg border border-steel-300 p-2 text-steel-800 transition hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="cursor-pointer rounded-lg border border-steel-300 bg-white p-2 text-steel-800 transition hover:border-steel-500 hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40"
                                 aria-label="Diminuir zoom"
                             >
                                 <Minus aria-hidden="true" className="h-4 w-4" />
@@ -380,7 +380,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                                     )
                                 }
                                 disabled={zoom >= 3}
-                                className="rounded-lg border border-steel-300 p-2 text-steel-800 transition hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="cursor-pointer rounded-lg border border-steel-300 bg-white p-2 text-steel-800 transition hover:border-steel-500 hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40"
                                 aria-label="Aumentar zoom"
                             >
                                 <Plus aria-hidden="true" className="h-4 w-4" />
@@ -388,7 +388,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                             <button
                                 type="button"
                                 onClick={() => setZoom(1)}
-                                className="rounded-lg border border-steel-300 p-2 text-steel-800 transition hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                className="cursor-pointer rounded-lg border border-steel-300 bg-white p-2 text-steel-800 transition hover:border-steel-500 hover:bg-steel-50 focus:outline-none focus:ring-2 focus:ring-primary-500"
                                 aria-label="Redefinir zoom"
                             >
                                 <RotateCcw
@@ -400,7 +400,7 @@ function SheetPlanSvg({ plan }: SheetPlanSvgProps) {
                                 ref={closeButtonRef}
                                 type="button"
                                 onClick={closeZoom}
-                                className="inline-flex items-center gap-2 rounded-lg bg-steel-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-steel-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                className="cursor-pointer inline-flex items-center gap-2 rounded-lg bg-steel-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-steel-800 focus:outline-none focus:ring-2 focus:ring-primary-500"
                             >
                                 <X aria-hidden="true" className="h-4 w-4" />
                                 Fechar

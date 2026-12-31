@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import {
+    Calculator,
     History,
     Plus,
     Printer,
@@ -8,6 +9,7 @@ import {
     Trash2,
 } from 'lucide-react';
 import Header from '../../common/Header';
+import { Button } from '../../common/buttons/Button';
 import Footer from '../../common/Footer';
 import { CalculationHistory } from '../../common/CalculationHistory';
 import {
@@ -60,8 +62,10 @@ const STOCK_MODE_LABELS: Record<StockMode, string> = {
     twelveMetersOnly: 'Só 12 m',
 };
 
+// Same field styling as the legacy calculators' shared FormInput.
 const inputClass =
-    'w-full px-3 py-2 border border-steel-300 rounded-lg bg-white text-steel-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500';
+    'w-full px-4 py-3 rounded-lg border-2 border-steel-200 hover:border-steel-300 transition-all bg-white text-steel-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent';
+const selectClass = `${inputClass} cursor-pointer`;
 const labelClass = 'block text-sm font-medium text-steel-700 mb-1';
 
 function formatNumber(value: number, digits = 2): string {
@@ -86,6 +90,7 @@ interface NumberFieldProps {
     step?: string;
     min?: string;
     max?: string;
+    required?: boolean;
     onChange: (value: number) => void;
 }
 
@@ -96,12 +101,14 @@ function NumberField({
     step,
     min,
     max,
+    required,
     onChange,
 }: NumberFieldProps) {
     return (
         <div>
             <label htmlFor={id} className={labelClass}>
                 {label}
+                {required && <span className="text-red-500 ml-1">*</span>}
             </label>
             <input
                 id={id}
@@ -175,7 +182,7 @@ function BarPlanView({ group }: { group: BarPatternGroup }) {
                     : ' (sem sobra)'}
             </p>
             <div
-                className="flex h-9 w-full overflow-hidden rounded-md border border-steel-300"
+                className="flex h-9 w-full overflow-hidden rounded-md border border-steel-300 print:h-6"
                 role="img"
                 aria-label={`Plano de corte: ${segments
                     .map((segment) => segment.label)
@@ -208,11 +215,11 @@ function BarPlanView({ group }: { group: BarPatternGroup }) {
 
 function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
     return (
-        <article className="border border-steel-200 rounded-xl p-4 break-inside-avoid">
+        <article className="border border-steel-200 rounded-xl p-4 break-inside-avoid print:p-3">
             <h4 className="font-bold text-steel-900">
                 {profileLabel(profile.profile)}
             </h4>
-            <p className="text-sm text-steel-600 mb-3">
+            <p className="text-sm text-steel-600 mb-3 print:mb-2 print:text-xs">
                 {profile.lines
                     .map(
                         (line) =>
@@ -222,10 +229,10 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                 — {profile.pieceCount} peça(s)
             </p>
 
-            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-4">
-                <div className="bg-steel-50 rounded-lg p-3">
-                    <dt className="text-steel-500">Barras consumidas</dt>
-                    <dd className="font-semibold text-steel-900">
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-4 print:grid-cols-4 print:gap-2 print:mb-2 print:text-xs">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
+                    <dt className="text-sky-900 font-medium">Barras consumidas</dt>
+                    <dd className="font-bold text-sky-700">
                         {profile.twelveMeterBarCount > 0 &&
                             `${profile.twelveMeterBarCount}× 12 m`}
                         {profile.twelveMeterBarCount > 0 &&
@@ -235,25 +242,25 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                             `${profile.sixMeterBarCount}× 6 m`}
                     </dd>
                 </div>
-                <div className="bg-steel-50 rounded-lg p-3">
-                    <dt className="text-steel-500">Total faturado</dt>
-                    <dd className="font-semibold text-steel-900">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
+                    <dt className="text-sky-900 font-medium">Total faturado</dt>
+                    <dd className="font-bold text-sky-700">
                         {formatMeters(profile.billedMm)} ·{' '}
                         {formatNumber(profile.billedWeightKg)} kg
                     </dd>
                 </div>
-                <div className="bg-steel-50 rounded-lg p-3">
-                    <dt className="text-steel-500">Peças pedidas</dt>
-                    <dd className="font-semibold text-steel-900">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
+                    <dt className="text-sky-900 font-medium">Peças pedidas</dt>
+                    <dd className="font-bold text-sky-700">
                         {formatMeters(profile.requestedMm)} ·{' '}
                         {formatNumber(profile.requestedWeightKg)} kg
                     </dd>
                 </div>
-                <div className="bg-steel-50 rounded-lg p-3">
-                    <dt className="text-steel-500">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
+                    <dt className="text-sky-900 font-medium">
                         Sobras para o cliente
                     </dt>
-                    <dd className="font-semibold text-steel-900">
+                    <dd className="font-bold text-sky-700">
                         {formatMeters(profile.remnantMm)} ·{' '}
                         {formatNumber(profile.remnantWeightKg)} kg
                     </dd>
@@ -264,7 +271,7 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                 Aproveitamento:{' '}
                 <strong>{formatNumber(profile.utilizationPct, 1)}%</strong>
             </p>
-            <p className="text-sm text-steel-700 mb-4">
+            <p className="text-sm text-steel-700 mb-4 print:mb-2 print:text-xs">
                 Sobras:{' '}
                 {profile.remnants.length > 0
                     ? profile.remnants
@@ -276,7 +283,7 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                     : 'nenhuma'}
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-3 print:space-y-2">
                 {groupBarPatterns(profile.bars).map((group, index) => (
                     <BarPlanView
                         key={`${group.bar.stockLengthMm}-${index}`}
@@ -402,25 +409,15 @@ function CalculatorWProfile() {
     const result = calculated?.result;
 
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col print:min-h-0">
             <Header />
-            <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                            <h1 className="flex items-center gap-2 text-3xl font-bold text-steel-900">
-                                <Ruler className="w-8 h-8 text-primary-600" />
-                                Corte de Perfil W
-                            </h1>
-                            <p className="mt-2 text-steel-600">
-                                Barras de 6 m e 12 m, sobras para o cliente,
-                                aproveitamento e pesos por perfil.
-                            </p>
-                        </div>
+            <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8 print:bg-none print:py-0">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0">
+                    <div className="mb-4 flex justify-end print:hidden">
                         <button
                             type="button"
                             onClick={() => setIsHistoryOpen(true)}
-                            className="print:hidden flex items-center gap-2 px-4 py-2 bg-white border-2 border-steel-300 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all shadow-sm"
+                            className="cursor-pointer flex items-center gap-2 px-4 py-2 bg-white border-2 border-steel-300 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all shadow-sm"
                         >
                             <History className="w-5 h-5 text-steel-600" />
                             <span className="font-medium text-steel-700">
@@ -436,15 +433,35 @@ function CalculatorWProfile() {
 
                     <section
                         aria-label="Dados do pedido"
-                        className="print:hidden bg-white rounded-xl shadow-md p-6 mb-6"
+                        className="print:hidden bg-white rounded-2xl shadow-xl overflow-hidden mb-6"
                     >
-                        <div className="max-w-md mb-6">
+                        <div className="bg-linear-to-r from-sky-600 to-blue-700 px-6 py-8 sm:px-8">
+                            <div className="flex items-center gap-3">
+                                <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
+                                    <Ruler className="w-8 h-8 text-white" />
+                                </div>
+                                <div>
+                                    <h1 className="text-3xl font-bold text-white">
+                                        Corte de Perfil W
+                                    </h1>
+                                    <p className="text-sky-100 mt-1">
+                                        Barras de 6 m e 12 m, sobras para o
+                                        cliente, aproveitamento e pesos por
+                                        perfil.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="p-6 sm:p-8 space-y-6">
+                        <div className="max-w-md">
                             <label htmlFor="stock-mode" className={labelClass}>
                                 Barras utilizadas
+                                <span className="text-red-500 ml-1">*</span>
                             </label>
                             <select
                                 id="stock-mode"
-                                className={inputClass}
+                                className={selectClass}
                                 value={form.stockMode}
                                 onChange={(event) =>
                                     setForm((current) => ({
@@ -471,7 +488,9 @@ function CalculatorWProfile() {
                             </p>
                         </div>
 
-                        <h2 className="text-lg font-semibold text-steel-900 mb-3">
+                        <div>
+                        <h2 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
+                            <div className="w-1 h-6 bg-sky-500 rounded-full"></div>
                             Pedido do cliente
                         </h2>
                         <div className="space-y-4">
@@ -492,7 +511,7 @@ function CalculatorWProfile() {
                                 return (
                                     <fieldset
                                         key={line.id}
-                                        className="border border-steel-200 rounded-lg p-4"
+                                        className="bg-steel-50 border-2 border-steel-200 rounded-xl p-4"
                                     >
                                         <legend className="px-1 text-sm font-medium text-steel-700">
                                             Item {index + 1}
@@ -528,10 +547,13 @@ function CalculatorWProfile() {
                                                     className={`${labelClass} mt-3`}
                                                 >
                                                     Perfil W
+                                                    <span className="text-red-500 ml-1">
+                                                        *
+                                                    </span>
                                                 </label>
                                                 <select
                                                     id={`${line.id}-profile`}
-                                                    className={inputClass}
+                                                    className={selectClass}
                                                     value={line.profileId}
                                                     onChange={(event) =>
                                                         updateLine(line.id, {
@@ -571,6 +593,7 @@ function CalculatorWProfile() {
                                                 value={line.quantity}
                                                 step="1"
                                                 min="1"
+                                                required
                                                 onChange={(value) =>
                                                     updateLine(line.id, {
                                                         quantity: value,
@@ -588,6 +611,7 @@ function CalculatorWProfile() {
                                                         step="0.01"
                                                         min="0.01"
                                                         max="12"
+                                                        required
                                                         onChange={(value) =>
                                                             updateLine(
                                                                 line.id,
@@ -605,7 +629,7 @@ function CalculatorWProfile() {
                                                     onClick={() =>
                                                         removeLine(line.id)
                                                     }
-                                                    className="p-2 mb-0.5 text-steel-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                                    className="cursor-pointer p-2 mb-0.5 text-steel-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                                                 >
                                                     <Trash2 className="w-5 h-5" />
                                                 </button>
@@ -624,11 +648,12 @@ function CalculatorWProfile() {
                                     lines: [...current.lines, newLine()],
                                 }))
                             }
-                            className="mt-4 flex items-center gap-2 px-4 py-2 border-2 border-dashed border-steel-300 rounded-lg text-steel-700 hover:border-primary-500 hover:text-primary-700 transition-colors"
+                            className="cursor-pointer mt-4 flex items-center gap-2 px-4 py-2 border-2 border-dashed border-steel-300 rounded-lg text-steel-700 hover:border-sky-500 hover:bg-sky-50 hover:text-sky-700 transition-colors"
                         >
                             <Plus className="w-5 h-5" />
                             Adicionar item
                         </button>
+                        </div>
 
                         {errors.length > 0 && (
                             <div
@@ -643,22 +668,24 @@ function CalculatorWProfile() {
                             </div>
                         )}
 
-                        <div className="mt-6 flex flex-wrap gap-3">
-                            <button
-                                type="button"
+                        <div className="pt-4 flex flex-col sm:flex-row gap-4">
+                            <Button
                                 onClick={handleCalculate}
-                                className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors shadow-sm"
-                            >
+                                variant="primary"
+                                size="lg"
+                                className="w-full sm:flex-1"
+                                icon={<Calculator className="w-5 h-5" />}>
                                 Calcular
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 onClick={resetForm}
-                                className="flex items-center gap-2 px-4 py-3 border border-steel-300 rounded-lg text-steel-700 hover:bg-steel-100 transition-colors"
-                            >
-                                <RotateCcw className="w-5 h-5" />
+                                variant="outline"
+                                size="lg"
+                                className="w-full sm:w-auto"
+                                icon={<RotateCcw className="w-5 h-5" />}>
                                 Limpar
-                            </button>
+                            </Button>
+                        </div>
                         </div>
                     </section>
 
@@ -666,29 +693,43 @@ function CalculatorWProfile() {
                         <section
                             ref={resultRef}
                             aria-label="Resultado e relatório de corte"
-                            className="bg-white rounded-xl shadow-md p-6"
+                            className="bg-white rounded-2xl shadow-xl overflow-hidden print:rounded-none print:shadow-none"
                         >
-                            <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                                <div>
-                                    <h2 className="text-2xl font-bold text-steel-900">
-                                        Relatório de corte — Perfil W
-                                    </h2>
-                                    <p className="text-sm text-steel-500">
-                                        Calculado em {calculated.calculatedAt}{' '}
-                                        · {STOCK_MODE_LABELS[resultForm.stockMode]}
-                                    </p>
+                            <div className="bg-linear-to-r from-green-600 to-emerald-700 px-6 py-8 sm:px-8 print:px-4 print:py-3">
+                                <div className="flex flex-wrap items-center justify-between gap-4">
+                                    <div className="flex items-center gap-3">
+                                        <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm print:p-2">
+                                            <Ruler className="w-8 h-8 text-white print:h-5 print:w-5" />
+                                        </div>
+                                        <div>
+                                            <h2 className="text-2xl sm:text-3xl font-bold text-white print:text-lg">
+                                                Relatório de corte — Perfil W
+                                            </h2>
+                                            <p className="text-green-100 mt-1 print:mt-0 print:text-xs">
+                                                Calculado em{' '}
+                                                {calculated.calculatedAt} ·{' '}
+                                                {
+                                                    STOCK_MODE_LABELS[
+                                                        resultForm.stockMode
+                                                    ]
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => window.print()}
+                                        className="cursor-pointer print:hidden flex items-center gap-2 px-4 py-2 bg-white text-green-800 font-medium rounded-lg shadow-sm hover:bg-green-50 transition-colors"
+                                    >
+                                        <Printer className="w-5 h-5" />
+                                        Imprimir relatório
+                                    </button>
                                 </div>
-                                <button
-                                    type="button"
-                                    onClick={() => window.print()}
-                                    className="print:hidden flex items-center gap-2 px-4 py-2 bg-steel-800 text-white rounded-lg hover:bg-steel-900 transition-colors"
-                                >
-                                    <Printer className="w-5 h-5" />
-                                    Imprimir relatório
-                                </button>
                             </div>
 
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                            <div className="p-6 sm:p-8 print:p-4">
+
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 print:grid-cols-3 print:gap-2 print:mb-2">
                                 {[
                                     {
                                         label: 'Barras consumidas',
@@ -717,19 +758,20 @@ function CalculatorWProfile() {
                                 ].map((metric) => (
                                     <div
                                         key={metric.label}
-                                        className="border border-steel-200 rounded-lg p-3 text-center"
+                                        className="bg-sky-50 border-2 border-sky-200 rounded-xl p-4 text-center print:p-2"
                                     >
-                                        <p className="text-xs text-steel-500">
+                                        <p className="flex items-center justify-center gap-2 text-sm font-medium text-sky-900">
+                                            <span className="w-2 h-2 bg-sky-500 rounded-full"></span>
                                             {metric.label}
                                         </p>
-                                        <p className="text-lg font-bold text-primary-700">
+                                        <p className="mt-2 text-lg font-bold text-sky-700 wrap-break-word print:mt-1 print:text-base">
                                             {metric.value}
                                         </p>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-4 text-sm text-steel-700 mb-6">
+                            <div className="flex flex-wrap items-center gap-4 text-sm text-steel-700 mb-6 print:mb-3 print:text-xs">
                                 <span className="flex items-center gap-2">
                                     <span className="inline-block h-3 w-6 rounded bg-sky-500" />
                                     Peça pedida
@@ -744,13 +786,14 @@ function CalculatorWProfile() {
                                 </span>
                             </div>
 
-                            <div className="space-y-4">
+                            <div className="space-y-4 print:space-y-3">
                                 {result.profiles.map((profile) => (
                                     <ProfileResultView
                                         key={profile.profile.id}
                                         profile={profile}
                                     />
                                 ))}
+                            </div>
                             </div>
                         </section>
                     )}

@@ -31,12 +31,12 @@ export function CalculationHistory({
         <>
             {/* Overlay */}
             <div
-                className="fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in"
+                className="cursor-pointer fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in print:hidden"
                 onClick={onClose}
             />
 
             {/* Sidebar */}
-            <div className="fixed right-0 top-0 bottom-0 w-full sm:w-96 bg-white shadow-2xl z-50 animate-slide-in-right overflow-hidden flex flex-col">
+            <div className="fixed right-0 top-0 bottom-0 w-full sm:w-96 bg-white shadow-2xl z-50 animate-slide-in-right overflow-hidden flex flex-col print:hidden">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-6 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -47,7 +47,7 @@ export function CalculationHistory({
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                        className="cursor-pointer p-2 hover:bg-white/10 rounded-lg transition-colors"
                         aria-label="Fechar histórico">
                         <X className="w-5 h-5 text-white" />
                     </button>
@@ -85,13 +85,13 @@ export function CalculationHistory({
                                 <div className="flex gap-2">
                                     <button
                                         onClick={() => onLoadCalculation(item)}
-                                        className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors text-sm font-medium">
+                                        className="cursor-pointer flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors text-sm font-medium">
                                         <span>Carregar</span>
                                         <ChevronRight className="w-4 h-4" />
                                     </button>
                                     <button
                                         onClick={() => onRemoveItem(item.id)}
-                                        className="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors"
+                                        className="cursor-pointer p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors"
                                         aria-label="Remover cálculo">
                                         <Trash2 className="w-4 h-4" />
                                     </button>

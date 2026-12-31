@@ -115,7 +115,7 @@ function FormCalculatorEstribos({
                                 onClick={() =>
                                     handleInputChange('shape', shape)
                                 }
-                                className={`p-4 rounded-xl border-2 transition-all ${
+                                className={`cursor-pointer p-4 rounded-xl border-2 transition-all ${
                                     formData.shape === shape
                                         ? 'border-amber-500 bg-amber-50 shadow-md'
                                         : 'border-steel-200 hover:border-amber-300 hover:bg-steel-50'

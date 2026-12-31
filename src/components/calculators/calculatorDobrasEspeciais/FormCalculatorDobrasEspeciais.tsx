@@ -193,7 +193,7 @@ export default function FormCalculatorDobrasEspeciais({
                                                 L2: 0,
                                             }))
                                         }
-                                        className={`p-4 rounded-xl border-2 transition-all text-center ${
+                                        className={`cursor-pointer p-4 rounded-xl border-2 transition-all text-center ${
                                             active
                                                 ? 'border-indigo-500 bg-indigo-50 shadow-md'
                                                 : 'border-steel-200 hover:border-indigo-300 hover:bg-steel-50'
