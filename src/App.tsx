@@ -1,6 +1,8 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Home from './components/Home';
+import NotFound from './components/NotFound';
+import ErrorBoundary from './components/common/ErrorBoundary';
 
 // Route-level code splitting: each calculator (and Routes, which pulls in
 // Leaflet and pdf.js) loads in its own chunk, so opening one calculator no
@@ -54,8 +56,13 @@ function RouteLoadingFallback() {
 }
 
 function App() {
+    const location = useLocation();
+
     return (
         <div className="min-h-screen bg-linear-to-br from-steel-50 to-primary-50">
+            {/* Keyed by path so navigating away from a crashed calculator
+                resets the boundary instead of keeping the error screen. */}
+            <ErrorBoundary key={location.pathname}>
             <Suspense fallback={<RouteLoadingFallback />}>
                 <Routes>
                     <Route path="/" element={<Home />} />
@@ -88,8 +95,10 @@ function App() {
                         element={<CalculatorWProfile />}
                     />
                     <Route path="/routes" element={<RoutesPage />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </Suspense>
+            </ErrorBoundary>
         </div>
     );
 }
