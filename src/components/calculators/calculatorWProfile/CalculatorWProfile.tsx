@@ -16,6 +16,7 @@ import {
     CalculationHistoryItem,
     useCalculationHistory,
 } from '../../../hooks/useCalculationHistory';
+import { formatNumber } from '../../../utils/formatNumber';
 import {
     BarPlan,
     calculateWProfileOrder,
@@ -67,13 +68,6 @@ const inputClass =
     'w-full px-4 py-3 rounded-lg border-2 border-steel-200 hover:border-steel-300 transition-all bg-white text-steel-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent';
 const selectClass = `${inputClass} cursor-pointer`;
 const labelClass = 'block text-sm font-medium text-steel-700 mb-1';
-
-function formatNumber(value: number, digits = 2): string {
-    return value.toLocaleString('pt-BR', {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-    });
-}
 
 function formatMeters(lengthMm: number): string {
     return `${formatNumber(lengthMm / 1000)} m`;

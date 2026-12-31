@@ -13,6 +13,7 @@ import ResultsDisplay from './ResultsDisplay';
 import { CalculationHistoryItem, useCalculationHistory } from '../../../hooks/useCalculationHistory';
 import { CalculationHistory } from '../../common/CalculationHistory';
 import { History } from 'lucide-react';
+import { formatNumber } from '../../../utils/formatNumber';
 
 export interface DataResultColunasInterface {
     numberOfColumns?: number;
@@ -108,7 +109,7 @@ function CalculatorColunas() {
         setShowResult(true);
 
         const totalWeight = totalWeightOfBars + totalWeightOfStirrups;
-        const summary = `${data.numberOfColumns} coluna(s) - ${data.metersOfColumns}m - ${data.numberOfIronBars} barras - Ø${data.gaugeIronBars}mm - ${totalWeight.toFixed(2)} Kg`;
+        const summary = `${data.numberOfColumns} coluna(s) - ${data.metersOfColumns}m - ${data.numberOfIronBars} barras - Ø${data.gaugeIronBars}mm - ${formatNumber(totalWeight)} kg`;
 
         addToHistory(data, newResult, summary);
 

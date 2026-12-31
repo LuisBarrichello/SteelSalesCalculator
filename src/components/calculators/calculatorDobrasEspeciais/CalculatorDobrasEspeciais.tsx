@@ -15,6 +15,7 @@ import {
     CalculationHistoryItem,
 } from '../../../hooks/useCalculationHistory';
 import { CalculationHistory } from '../../common/CalculationHistory';
+import { formatNumber } from '../../../utils/formatNumber';
 
 const INITIAL_FORM: BendingFormData = {
     profileType: 'udc',
@@ -60,7 +61,7 @@ function CalculatorDobrasEspeciais() {
                   ? `B=${res.B} A=${res.A} a=${res.a}`
                   : `B=${res.B} A=${res.A}`;
 
-        const summary = `${res.quantity}× ${PROFILE_LABELS[res.profileType]} | ${dimStr} mm | esp ${res.thickness} mm | ${res.length} m — ${res.totalWeight.toFixed(2)} kg`;
+        const summary = `${res.quantity}× ${PROFILE_LABELS[res.profileType]} | ${dimStr} mm | esp ${res.thickness} mm | ${res.length} m — ${formatNumber(res.totalWeight)} kg`;
         addToHistory(formData, res, summary);
 
         window.scrollTo({ top: 0, behavior: 'smooth' });

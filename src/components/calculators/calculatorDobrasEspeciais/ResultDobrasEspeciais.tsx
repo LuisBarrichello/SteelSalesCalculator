@@ -2,6 +2,7 @@ import { Layers, RefreshCw, Printer, AlertCircle } from 'lucide-react';
 import { Button } from '../../common/buttons/Button';
 import { BendingResult, PROFILE_LABELS } from './HandleCalculation';
 import BendingProfileDrawing from './BendingProfileDrawing';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface Props {
     result: BendingResult;
@@ -122,26 +123,24 @@ export default function ResultDobrasEspeciais({ result, resetForm }: Props) {
                                 <tbody>
                                     <tr className="hover:bg-steel-50 transition-colors">
                                         <td className="py-4 px-4 text-steel-900">
-                                            {result.weightPerM2.toFixed(3)} kg/m²
+                                            {formatNumber(result.weightPerM2, 3)} kg/m²
                                         </td>
                                         <td className="py-4 px-4 text-steel-900">
-                                            {result.discount.toFixed(2)} mm
+                                            {formatNumber(result.discount)} mm
                                         </td>
                                         <td className="py-4 px-4 text-steel-900">
-                                            {result.developedWidth.toFixed(
-                                                2,
-                                            )}{' '}
+                                            {formatNumber(result.developedWidth)}{' '}
                                             mm
                                         </td>
                                         <td className="py-4 px-4 text-steel-900">
                                             <span className="px-2 py-1 bg-indigo-100 text-indigo-700 rounded-md text-sm font-medium">
-                                                {result.unitWeight.toFixed(3)}{' '}
+                                                {formatNumber(result.unitWeight, 3)}{' '}
                                                 kg
                                             </span>
                                         </td>
                                         <td className="py-4 px-4 text-right">
                                             <span className="text-2xl font-bold text-indigo-600">
-                                                {result.totalWeight.toFixed(2)} kg
+                                                {formatNumber(result.totalWeight)} kg
                                             </span>
                                         </td>
                                     </tr>
@@ -157,7 +156,7 @@ export default function ResultDobrasEspeciais({ result, resetForm }: Props) {
                             {result.quantity > 1 ? 's' : ''})
                         </span>
                         <span className="text-3xl font-bold text-indigo-700">
-                            {result.totalWeight.toFixed(2)} kg
+                            {formatNumber(result.totalWeight)} kg
                         </span>
                     </div>
 

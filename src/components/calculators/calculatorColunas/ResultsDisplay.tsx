@@ -2,6 +2,7 @@ import { DataResultColunasInterface } from './CalculatorColunas';
 import { Columns, RefreshCw, Printer, AlertCircle } from 'lucide-react';
 import { Button } from '../../common/buttons/Button';
 import ImgColuna from '../../../assets/img/coluna.png';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface Props {
     result: DataResultColunasInterface;
@@ -80,9 +81,12 @@ const ResultsDisplay = ({ result, resetForm }: Props) => {
                                     </td>
                                     <td className="py-4 px-4 text-right">
                                         <span className="font-semibold text-emerald-600">
-                                            {result.totalWeightOfBars?.toFixed(
-                                                2,
-                                            )}{' '}
+                                            {result.totalWeightOfBars !==
+                                            undefined
+                                                ? formatNumber(
+                                                      result.totalWeightOfBars,
+                                                  )
+                                                : ''}{' '}
                                             kg
                                         </span>
                                     </td>
@@ -200,9 +204,12 @@ const ResultsDisplay = ({ result, resetForm }: Props) => {
                                     </td>
                                     <td className="py-4 px-4 text-right">
                                         <span className="font-semibold text-emerald-600">
-                                            {result.totalWeightOfStirrups?.toFixed(
-                                                2,
-                                            )}{' '}
+                                            {result.totalWeightOfStirrups !==
+                                            undefined
+                                                ? formatNumber(
+                                                      result.totalWeightOfStirrups,
+                                                  )
+                                                : ''}{' '}
                                             kg
                                         </span>
                                     </td>
@@ -274,7 +281,10 @@ const ResultsDisplay = ({ result, resetForm }: Props) => {
                                 Peso Total Barras
                             </div>
                             <div className="text-2xl font-bold text-emerald-600">
-                                {result.totalWeightOfBars?.toFixed(2)} kg
+                                {result.totalWeightOfBars !== undefined
+                                    ? formatNumber(result.totalWeightOfBars)
+                                    : ''}{' '}
+                                kg
                             </div>
                         </div>
                         <div className="bg-emerald-50 rounded-xl p-4 border-2 border-emerald-200">
@@ -282,7 +292,10 @@ const ResultsDisplay = ({ result, resetForm }: Props) => {
                                 Peso Total Estribos
                             </div>
                             <div className="text-2xl font-bold text-emerald-600">
-                                {result.totalWeightOfStirrups?.toFixed(2)} kg
+                                {result.totalWeightOfStirrups !== undefined
+                                    ? formatNumber(result.totalWeightOfStirrups)
+                                    : ''}{' '}
+                                kg
                             </div>
                         </div>
                     </div>

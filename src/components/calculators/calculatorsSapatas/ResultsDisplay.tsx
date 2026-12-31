@@ -3,6 +3,7 @@ import { Button } from '../../common/buttons/Button';
 import ImgSapata from '../../../assets/img/sapataImgWithOutBG.png';
 import ImgEstribo from '../../../assets/img/estribo-quadrado.png';
 import { SapatasFormData, SapatasResult } from './CalculatorSapatas';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface ResultsDisplayProps {
     formData: SapatasFormData;
@@ -97,7 +98,7 @@ function ResultsDisplay({ formData, results, resetForm }: ResultsDisplayProps) {
                                     </td>
                                     <td className="py-4 px-4 text-right">
                                         <span className="font-semibold text-violet-600">
-                                            {weightStirrups.toFixed(2)} Kg
+                                            {formatNumber(weightStirrups)} kg
                                         </span>
                                     </td>
                                 </tr>
@@ -124,7 +125,7 @@ function ResultsDisplay({ formData, results, resetForm }: ResultsDisplayProps) {
                                     </td>
                                     <td className="py-4 px-4 text-right">
                                         <span className="font-semibold text-violet-600">
-                                            {weightStirrupsLess2.toFixed(2)} Kg
+                                            {formatNumber(weightStirrupsLess2)} kg
                                         </span>
                                     </td>
                                 </tr>
@@ -144,7 +145,7 @@ function ResultsDisplay({ formData, results, resetForm }: ResultsDisplayProps) {
                                         colSpan={2}
                                         className="py-4 px-4 text-steel-900"></td>
                                     <td className="py-4 px-4 text-right text-violet-700 text-lg">
-                                        {totalWeight.toFixed(2)} Kg
+                                        {formatNumber(totalWeight)} kg
                                     </td>
                                 </tr>
                             </tbody>

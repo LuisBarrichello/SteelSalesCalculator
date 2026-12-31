@@ -1,5 +1,6 @@
 import { Package, RefreshCw, Printer, AlertCircle } from 'lucide-react';
 import { Button } from '../../common/buttons/Button';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface Result {
     weight: number[];
@@ -98,10 +99,10 @@ function ComponentCalculationResult({ result, resetForm }: Props) {
                                             </td>
                                             <td className="py-4 px-4 text-right">
                                                 <span className="font-semibold text-primary-600">
-                                                    {result.weight[
-                                                        cutIndex
-                                                    ].toFixed(2)}{' '}
-                                                    Kg
+                                                    {formatNumber(
+                                                        result.weight[cutIndex],
+                                                    )}{' '}
+                                                    kg
                                                 </span>
                                             </td>
                                         </tr>
@@ -130,7 +131,7 @@ function ComponentCalculationResult({ result, resetForm }: Props) {
                                         </td>
                                         <td className="py-4 px-4 text-right">
                                             <span className="font-semibold text-primary-600">
-                                                {result.weight} Kg
+                                                {formatNumber(result.weight[0])} kg
                                             </span>
                                         </td>
                                     </tr>
@@ -142,7 +143,7 @@ function ComponentCalculationResult({ result, resetForm }: Props) {
                                         Peso Total
                                     </td>
                                     <td className="py-4 px-4 text-right text-primary-700 text-lg">
-                                        {totalWeight.toFixed(2)} Kg
+                                        {formatNumber(totalWeight)} kg
                                     </td>
                                 </tr>
                             </tbody>
@@ -184,7 +185,7 @@ function ComponentCalculationResult({ result, resetForm }: Props) {
                             </h4>
                             <p className="text-red-800">
                                 Peso por montagem é limitado a{' '}
-                                <strong>500 Kgs máximo</strong>, devido ao
+                                <strong>500 kg no máximo</strong>, devido ao
                                 limite do eixo de saída da máquina.
                             </p>
                         </div>

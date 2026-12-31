@@ -5,6 +5,7 @@ import ImgEstriboCircular from '../../../assets/img/estribo-circular.png';
 import ImgEstriboTriangular from '../../../assets/img/estribo-triangular.png';
 import ImgEstriboRetangular from '../../../assets/img/estribo-retangular.png';
 import ImgEstriboQuadrado from '../../../assets/img/estribo-quadrado.png';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface ResultProps {
     result: ResultInterface;
@@ -127,7 +128,7 @@ function Result({ result, resetForm }: ResultProps) {
                                     </td>
                                     <td className="py-4 px-4 text-right">
                                         <span className="text-2xl font-bold text-amber-600">
-                                            {result.weight} Kg
+                                            {formatNumber(result.weight)} kg
                                         </span>
                                     </td>
                                 </tr>
@@ -222,7 +223,7 @@ function Result({ result, resetForm }: ResultProps) {
                                     Peso Total
                                 </div>
                                 <div className="text-2xl font-bold text-amber-600">
-                                    {result.weight} Kg
+                                    {formatNumber(result.weight)} kg
                                 </div>
                             </div>
                         </div>

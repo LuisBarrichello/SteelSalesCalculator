@@ -7,6 +7,7 @@ import {
     PROFILE_LABELS,
     THICKNESSES,
 } from './HandleCalculation';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface Props {
     formData: BendingFormData;
@@ -236,7 +237,7 @@ export default function FormCalculatorDobrasEspeciais({
                             required>
                             {THICKNESSES.map((t) => (
                                 <option key={t} value={t}>
-                                    {t.toFixed(2)} mm
+                                    {formatNumber(t)} mm
                                 </option>
                             ))}
                         </FormInput>

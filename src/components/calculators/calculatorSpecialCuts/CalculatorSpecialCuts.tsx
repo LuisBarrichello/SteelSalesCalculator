@@ -16,6 +16,7 @@ import {
     CalculationHistoryItem,
     useCalculationHistory,
 } from '../../../hooks/useCalculationHistory';
+import { formatNumber } from '../../../utils/formatNumber';
 import {
     calculateNesting,
     DEFAULT_NESTING_OPTIONS,
@@ -76,13 +77,6 @@ const INITIAL_FORM: SpecialCutsForm = {
     pieces: [newPiece({ quantity: 8 })],
     options: { ...DEFAULT_NESTING_OPTIONS },
 };
-
-function formatNumber(value: number, digits = 2): string {
-    return value.toLocaleString('pt-BR', {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-    });
-}
 
 // Same field styling as the legacy calculators' shared FormInput.
 const inputClass =
