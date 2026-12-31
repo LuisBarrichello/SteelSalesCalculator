@@ -1,70 +1,54 @@
 import { useEffect, useState } from 'react';
+import {
+    readStoredText,
+    removeStored,
+    writeStoredJson,
+} from '../utils/safeStorage';
+import {
+    MAX_HISTORY_ITEMS,
+    parseCalculationHistory,
+} from './calculationHistoryStorage';
 
-export interface CalculationData {
-    [key: string]: any;
-}
+export type CalculationData = Record<string, unknown>;
 
-export interface CalculationResult {
-    [key: string]: any;
-}
+export type CalculationResult = Record<string, unknown>;
+
+export type CalculatorType =
+    | 'bobininhas'
+    | 'sapatas'
+    | 'estribos'
+    | 'colunas'
+    | 'dobras'
+    | 'cortes-especiais'
+    | 'perfil-w';
 
 export interface CalculationHistoryItem {
     id: string;
     date: string;
     timestamp: number;
-    type:
-        | 'bobininhas'
-        | 'sapatas'
-        | 'estribos'
-        | 'colunas'
-        | 'dobras'
-        | 'cortes-especiais'
-        | 'perfil-w';
+    type: CalculatorType;
     data: CalculationData;
     result: CalculationResult;
     summary: string;
 }
 
-const MAX_HISTORY_ITEMS = 20;
-
-export function useCalculationHistory(
-    calculatorType:
-        | 'bobininhas'
-        | 'sapatas'
-        | 'estribos'
-        | 'colunas'
-        | 'dobras'
-        | 'cortes-especiais'
-        | 'perfil-w',
-) {
+export function useCalculationHistory(calculatorType: CalculatorType) {
     const storageKey = `ssc_history_${calculatorType}`;
 
     const [history, setHistory] = useState<CalculationHistoryItem[]>([]);
 
     useEffect(() => {
-        try {
-            const stored = localStorage.getItem(storageKey);
-            if (stored) {
-                const parsed = JSON.parse(stored);
-                setHistory(parsed);
-            }
-        } catch (error) {
-            console.error('Failed to load history from localStorage:', error);
-        }
+        setHistory(parseCalculationHistory(readStoredText(storageKey)));
     }, [storageKey]);
 
-    const addToHistory = (
-        data: CalculationData,
-        result: CalculationResult,
-        summary: string,
-    ) => {
+    const addToHistory = (data: object, result: object, summary: string) => {
         const newItem: CalculationHistoryItem = {
             id: Date.now().toString(),
             date: new Date().toLocaleString('pt-BR'),
             timestamp: Date.now(),
             type: calculatorType,
-            data,
-            result,
+            data: { ...data },
+            result: { ...result },
             summary,
         };
 
@@ -74,18 +58,18 @@ export function useCalculationHistory(
         );
 
         setHistory(updatedHistory);
-        localStorage.setItem(storageKey, JSON.stringify(updatedHistory));
+        writeStoredJson(storageKey, updatedHistory);
     };
 
     const removeFromHistory = (id: string) => {
         const updatedHistory = history.filter((item) => item.id !== id);
         setHistory(updatedHistory);
-        localStorage.setItem(storageKey, JSON.stringify(updatedHistory));
+        writeStoredJson(storageKey, updatedHistory);
     };
 
     const clearHistory = () => {
         setHistory([]);
-        localStorage.removeItem(storageKey);
+        removeStored(storageKey);
     };
 
     const getHistoryItem = (id: string) => {

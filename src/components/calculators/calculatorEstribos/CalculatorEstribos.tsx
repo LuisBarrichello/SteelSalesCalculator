@@ -97,8 +97,8 @@ function CalculatorEstribos() {
     };
 
     const loadCalculation = (item: CalculationHistoryItem) => {
-        setFormData(item.data as FormData);
-        setResult(item.result as ResultInterface);
+        setFormData(item.data as unknown as FormData);
+        setResult(item.result as unknown as ResultInterface);
         setIsHistoryOpen(false);
 
         window.scrollTo({

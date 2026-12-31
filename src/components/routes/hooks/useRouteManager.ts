@@ -8,6 +8,8 @@ import type {
 } from '../types';
 import { SANDWICH_VOLUMETRIC_FACTOR, cleanCode } from '../utils/formatters';
 import { distanceBetweenCities } from '../utils/geo';
+import { parseStoredPlannedRoutes } from '../utils/storedRoutes';
+import { readStoredJson, writeStoredJson } from '../../../utils/safeStorage';
 
 export function useRouteManager(
     orders: RouteOrder[],
@@ -31,37 +33,13 @@ export function useRouteManager(
         setExpandedCities(new Set(orders.map((o) => o.city)));
     }, [orders]);
 
-    const [plannedRoutes, setPlannedRoutes] = useState<PlannedRoute[]>(() => {
-        const saved = localStorage.getItem('routing_plannedRoutes');
-        if (saved) {
-            try {
-                const parsed = JSON.parse(saved);
-                // Re-hidrata as datas dos pedidos salvos nas rotas
-                return parsed.map((route: any) => ({
-                    ...route,
-                    orders: route.orders.map((o: any) => ({
-                        ...o,
-                        originalDelivery: o.originalDelivery
-                            ? new Date(o.originalDelivery)
-                            : null,
-                        newDelivery: o.newDelivery
-                            ? new Date(o.newDelivery)
-                            : null,
-                    })),
-                }));
-            } catch (e) {
-                console.error(e);
-                return [];
-            }
-        }
-        return [];
-    });
+    const [plannedRoutes, setPlannedRoutes] = useState<PlannedRoute[]>(() =>
+        // Validates the saved routes and rehydrates order dates.
+        parseStoredPlannedRoutes(readStoredJson('routing_plannedRoutes')),
+    );
 
     useEffect(() => {
-        localStorage.setItem(
-            'routing_plannedRoutes',
-            JSON.stringify(plannedRoutes),
-        );
+        writeStoredJson('routing_plannedRoutes', plannedRoutes);
     }, [plannedRoutes]);
 
     const plannedOrderIds = useMemo(

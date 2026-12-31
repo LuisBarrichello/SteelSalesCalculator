@@ -181,8 +181,8 @@ function CalcBobininhas() {
 
     const loadCalculation = (item: CalculationHistoryItem) => {
         // Agora podemos setar o estado diretamente sem flags, pois não há useEffect monitorando mudanças
-        setFormState(item.data as FormState);
-        setResult(item.result as Result);
+        setFormState(item.data as unknown as FormState);
+        setResult(item.result as unknown as Result);
         setIsHistoryOpen(false);
 
         window.scrollTo({

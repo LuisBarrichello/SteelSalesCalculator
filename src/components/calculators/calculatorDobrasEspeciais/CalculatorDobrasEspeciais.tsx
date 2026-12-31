@@ -72,8 +72,8 @@ function CalculatorDobrasEspeciais() {
     };
 
     const loadCalculation = (item: CalculationHistoryItem) => {
-        setFormData(item.data as BendingFormData);
-        setResult(item.result as BendingResult);
+        setFormData(item.data as unknown as BendingFormData);
+        setResult(item.result as unknown as BendingResult);
         setIsHistoryOpen(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
