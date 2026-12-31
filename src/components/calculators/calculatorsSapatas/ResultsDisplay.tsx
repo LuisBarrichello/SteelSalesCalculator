@@ -21,8 +21,10 @@ function ResultsDisplay({ formData, results, resetForm }: ResultsDisplayProps) {
     } = formData;
     const { weightStirrups, weightStirrupsLess2, totalWeight } = results;
 
-    const stirrupsPerType = ironBarsPerSapata / 2;
-    const totalStirrupsPerType = stirrupsPerType * quantityOfSapatas;
+    // Odd counts cross between directions: 5 bars = 3 of type 1 + 2 of
+    // type 2, matching the calculation.
+    const stirrupsType1 = Math.ceil(ironBarsPerSapata / 2);
+    const stirrupsType2 = Math.floor(ironBarsPerSapata / 2);
 
     return (
         <div className="space-y-6">
@@ -82,10 +84,10 @@ function ResultsDisplay({ formData, results, resetForm }: ResultsDisplayProps) {
                                         </span>
                                     </td>
                                     <td className="py-4 px-4 text-steel-900 font-medium">
-                                        {stirrupsPerType}
+                                        {stirrupsType1}
                                     </td>
                                     <td className="py-4 px-4 text-steel-900">
-                                        {totalStirrupsPerType}
+                                        {stirrupsType1 * quantityOfSapatas}
                                     </td>
                                     <td className="py-4 px-4 text-steel-900">
                                         {width} cm
@@ -109,10 +111,10 @@ function ResultsDisplay({ formData, results, resetForm }: ResultsDisplayProps) {
                                         </span>
                                     </td>
                                     <td className="py-4 px-4 text-steel-900 font-medium">
-                                        {stirrupsPerType}
+                                        {stirrupsType2}
                                     </td>
                                     <td className="py-4 px-4 text-steel-900">
-                                        {totalStirrupsPerType}
+                                        {stirrupsType2 * quantityOfSapatas}
                                     </td>
                                     <td className="py-4 px-4 text-steel-900">
                                         {length} cm

@@ -36,10 +36,10 @@ const findSelectedThickness = (
 export const handleCalculation = (
     formState: FormState,
     dataCoil: DataCoil,
-): number[] | undefined => {
+): number[] => {
     try {
         if (!formState || !dataCoil) {
-            throw new Error('Invalid input');
+            throw new Error('Dados inválidos para o cálculo. Verifique os campos e tente novamente.');
         }
 
         const {
@@ -51,52 +51,62 @@ export const handleCalculation = (
             cuts,
         } = formState;
 
-        if (dataCoil && dataCoil[qualityOfMaterial]) {
-            const selectedMaterial = findSelectedMaterial(
-                dataCoil,
-                qualityOfMaterial,
+        const selectedMaterial = findSelectedMaterial(
+            dataCoil,
+            qualityOfMaterial,
+        );
+        if (!selectedMaterial) {
+            throw new Error(
+                'Material inválido. Selecione um material da tabela.',
             );
-            const selectedThickness = findSelectedThickness(
-                selectedMaterial,
-                thickness,
-            );
-
-            if (quantityOfCuts === 0 && selectedThickness) {
-                const weight =
-                    quantityOfMeters *
-                    selectedThickness.weight *
-                    quantityOfCoil;
-                return [Number(weight.toFixed(2))];
-            }
-
-            if (quantityOfCuts !== 0 && selectedThickness) {
-                const widthCoil =
-                    cuts &&
-                    Object.values(cuts).reduce((acc, cut) => acc + cut, 0);
-
-                if (widthCoil !== 1200) {
-                    throw new Error(
-                        'Largura dos cortes deve ser igual a 1200mm',
-                    );
-                }
-
-                const weightCuts: number[] = [];
-                const cutsArray = Object.keys(cuts);
-
-                cutsArray.forEach((cutIndex) => {
-                    const itemCoilCut = cuts[cutIndex];
-                    const weight =
-                        (selectedThickness.weight / widthCoil) *
-                        itemCoilCut *
-                        quantityOfMeters *
-                        quantityOfCoil;
-                    weightCuts.push(Number(weight.toFixed(2)));
-                });
-
-                return weightCuts;
-            }
         }
-        return undefined;
+        const selectedThickness = findSelectedThickness(
+            selectedMaterial,
+            thickness,
+        );
+        if (!selectedThickness) {
+            throw new Error(
+                'Espessura inválida para o material selecionado. Selecione uma espessura da tabela.',
+            );
+        }
+
+        if (quantityOfCuts === 0) {
+            const weight =
+                quantityOfMeters *
+                selectedThickness.weight *
+                quantityOfCoil;
+            return [Number(weight.toFixed(2))];
+        }
+
+        if (quantityOfCuts !== 0) {
+            const widthCoil =
+                cuts &&
+                Object.values(cuts).reduce((acc, cut) => acc + cut, 0);
+
+            if (widthCoil !== 1200) {
+                throw new Error(
+                    'Largura dos cortes deve ser igual a 1200mm',
+                );
+            }
+
+            const weightCuts: number[] = [];
+            const cutsArray = Object.keys(cuts);
+
+            cutsArray.forEach((cutIndex) => {
+                const itemCoilCut = cuts[cutIndex];
+                const weight =
+                    (selectedThickness.weight / widthCoil) *
+                    itemCoilCut *
+                    quantityOfMeters *
+                    quantityOfCoil;
+                weightCuts.push(Number(weight.toFixed(2)));
+            });
+
+            return weightCuts;
+        }
+        throw new Error(
+            'Dados inválidos para o cálculo. Verifique os campos e tente novamente.',
+        );
     } catch (error) {
         console.error(`Error in handleCalculation: ${error}`);
         throw error;

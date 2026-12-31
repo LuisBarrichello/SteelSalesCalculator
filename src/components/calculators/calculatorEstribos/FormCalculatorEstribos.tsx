@@ -53,12 +53,20 @@ function FormCalculatorEstribos({
     };
 
     const handleSubmit = () => {
-        const weight = Number(handleCalculation(rebarData, formData));
-        setResult({
-            status: true,
-            weight: weight,
-            ...formData,
-        });
+        try {
+            const weight = Number(handleCalculation(rebarData, formData));
+            setResult({
+                status: true,
+                weight: weight,
+                ...formData,
+            });
+        } catch (error) {
+            window.alert(
+                error instanceof Error
+                    ? error.message
+                    : 'Dados inválidos para o cálculo. Verifique os campos e tente novamente.',
+            );
+        }
     };
 
     const shapeIcons = {
