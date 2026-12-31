@@ -10,6 +10,7 @@ import {
 import { CalculationHistory } from '../../common/CalculationHistory';
 import { History } from 'lucide-react';
 import { calculateSapatas } from './HandleCalculation';
+import { formatNumber } from '../../../utils/formatNumber';
 
 export interface SapatasFormData {
     width: number;
@@ -77,7 +78,7 @@ function CalculatorSapatas() {
 
         setResults(newResult);
 
-        const summary = `${quantityOfSapatas} sapata(s) - ${width}x${length}x${height}cm - ${ironBarsPerSapata} ferros - Ø${gauge}mm - ${totalWeight.toFixed(2)} Kg`;
+        const summary = `${quantityOfSapatas} sapata(s) - ${width}x${length}x${height}cm - ${ironBarsPerSapata} ferros - Ø${gauge}mm - ${formatNumber(totalWeight)} kg`;
 
         addToHistory(formData, newResult, summary);
 

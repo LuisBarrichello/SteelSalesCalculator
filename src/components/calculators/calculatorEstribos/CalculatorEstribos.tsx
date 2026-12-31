@@ -6,6 +6,7 @@ import Result from './Result';
 import { CalculationHistoryItem, useCalculationHistory } from '../../../hooks/useCalculationHistory';
 import { CalculationHistory } from '../../common/CalculationHistory';
 import { History } from 'lucide-react';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface LengthSides {
     [key: number]: number;
@@ -91,7 +92,7 @@ function CalculatorEstribos() {
             quantityTotal: newResult.quantityTotal
         };
 
-        const summary = `${newResult.quantityTotal} estribo(s) ${shapeLabels[newResult.shape]} - Ø${newResult.gauge}mm - ${newResult.weight} Kg`;
+        const summary = `${newResult.quantityTotal} estribo(s) ${shapeLabels[newResult.shape]} - Ø${newResult.gauge}mm - ${formatNumber(newResult.weight)} kg`;
 
         addToHistory(dataToSave, newResult, summary);
     };

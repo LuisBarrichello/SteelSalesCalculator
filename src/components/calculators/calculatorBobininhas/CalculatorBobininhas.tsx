@@ -11,6 +11,7 @@ import {
 } from '../../../hooks/useCalculationHistory';
 import { CalculationHistory } from '../../common/CalculationHistory';
 import { History } from 'lucide-react';
+import { formatNumber } from '../../../utils/formatNumber';
 
 interface FormState {
     thickness: number;
@@ -140,7 +141,7 @@ function CalcBobininhas() {
             (acc, w) => acc + w,
             0,
         );
-        const summary = `${formState.quantityOfCoil} bobina(s) - ${formState.quantityOfCuts == 0 ? 1 : formState.quantityOfCuts} corte(s) - ${formState.qualityOfMaterial.toUpperCase()} ${formState.thickness}mm - ${formState.quantityOfMeters}m - ${totalWeight.toFixed(2)} Kg`;
+        const summary = `${formState.quantityOfCoil} bobina(s) - ${formState.quantityOfCuts == 0 ? 1 : formState.quantityOfCuts} corte(s) - ${formState.qualityOfMaterial.toUpperCase()} ${formState.thickness}mm - ${formState.quantityOfMeters}m - ${formatNumber(totalWeight)} kg`;
 
         addToHistory(formState, newResult, summary);
     };
