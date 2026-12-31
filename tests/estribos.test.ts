@@ -112,33 +112,30 @@ test('estribos: zero quantity weighs zero', () => {
     );
 });
 
-// Current behavior, documented for the future validation step: any shape
-// other than square/rectangular/triangular falls through to the circular
-// formula, and a gauge outside the table returns an English error string
-// that reaches the screen. These tests pin today's behavior only; the
-// validation part may change them deliberately.
-test('estribos: current behavior treats unknown shape as circular', () => {
-    assert.equal(
-        handleCalculation(rebarData, {
-            shape: 'hexagonal',
-            quantitySide: 1,
-            gauge: 8,
-            lengthSides: { 0: 15 },
-            quantityTotal: 20,
-        }),
-        '8.78',
+test('estribos: unknown shape is a validation error, not circular', () => {
+    assert.throws(
+        () =>
+            handleCalculation(rebarData, {
+                shape: 'hexagonal',
+                quantitySide: 1,
+                gauge: 8,
+                lengthSides: { 0: 15 },
+                quantityTotal: 20,
+            }),
+        /Formato do estribo inválido/,
     );
 });
 
-test('estribos: current behavior for gauge outside the table', () => {
-    assert.equal(
-        handleCalculation(rebarData, {
-            shape: 'square',
-            quantitySide: 1,
-            gauge: 7,
-            lengthSides: { 0: 20 },
-            quantityTotal: 10,
-        }),
-        'Invalid input or unsupported shape',
+test('estribos: gauge outside the table is a validation error', () => {
+    assert.throws(
+        () =>
+            handleCalculation(rebarData, {
+                shape: 'square',
+                quantitySide: 1,
+                gauge: 7,
+                lengthSides: { 0: 20 },
+                quantityTotal: 10,
+            }),
+        /Bitola inválida/,
     );
 });

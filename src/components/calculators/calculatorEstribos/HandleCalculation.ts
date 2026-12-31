@@ -10,7 +10,7 @@ interface RebarData {
 
 
 export const handleCalculation = (
-    rebarData: RebarData, 
+    rebarData: RebarData,
     FormData: FormData
     ): string => {
     const { shape, gauge, lengthSides, quantityTotal } = FormData;
@@ -19,40 +19,45 @@ export const handleCalculation = (
     const weightGauge = weights[gauge]
     const transpasse = transpasses[gauge]
 
-    if(weights[gauge] && transpasses[gauge]) {
-        if(shape === 'square') {
-            return calculationShapeSquare(
-                weightGauge,
-                {...lengthSides},
-                quantityTotal,
-                transpasse
-            );
-        } else if (shape === 'rectangular') {
-            return calculationShapeRectangular(
-                weightGauge,
-                {...lengthSides},
-                quantityTotal,
-                transpasse
-            );
-        } else if(shape === 'triangular') {
-            return calculationShapeTriangular(
-                weightGauge,
-                {...lengthSides},
-                quantityTotal,
-                transpasse
-            );
-        } else {
-            return calculationShapeCircular(
-                weightGauge,
-                {...lengthSides},
-                quantityTotal,
-                transpasse
-            );
-        }
+    if (!weightGauge || !transpasse) {
+        throw new Error(
+            'Bitola inválida. Selecione uma bitola da tabela.'
+        );
     }
 
+    if (shape === 'square') {
+        return calculationShapeSquare(
+            weightGauge,
+            {...lengthSides},
+            quantityTotal,
+            transpasse
+        );
+    } else if (shape === 'rectangular') {
+        return calculationShapeRectangular(
+            weightGauge,
+            {...lengthSides},
+            quantityTotal,
+            transpasse
+        );
+    } else if (shape === 'triangular') {
+        return calculationShapeTriangular(
+            weightGauge,
+            {...lengthSides},
+            quantityTotal,
+            transpasse
+        );
+    } else if (shape === 'circular') {
+        return calculationShapeCircular(
+            weightGauge,
+            {...lengthSides},
+            quantityTotal,
+            transpasse
+        );
+    }
 
-    return "Invalid input or unsupported shape";
+    throw new Error(
+        'Formato do estribo inválido. Selecione quadrado, retangular, triangular ou circular.'
+    );
 }
 
 const calculationShapeSquare = (

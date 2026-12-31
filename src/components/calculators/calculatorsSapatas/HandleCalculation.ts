@@ -29,16 +29,15 @@ export const calculateStirrupWeight = (
     side1: number,
     side2: number,
     gauge: number,
-    barsPerStirrup: number,
+    stirrupsInDirection: number,
     qtySapatas: number,
 ): number => {
-    const stirrupsPerSapata = barsPerStirrup / 2;
     const totalLength = side1 * 2 + side2 * 2 + OVERLAPS[gauge] * 2;
 
     const weight =
         (totalLength *
             REBAR_WEIGHTS[gauge] *
-            stirrupsPerSapata *
+            stirrupsInDirection *
             qtySapatas) /
         100;
 
@@ -67,11 +66,18 @@ export const calculateSapatas = (
         return null;
     }
 
+    // Odd bar counts are valid: the bars cross between the two directions,
+    // e.g. 5 bars = 3 in the first direction (width x height) and 2 in the
+    // second (length x height - 2). The extra bar goes to the first
+    // direction; even counts split evenly, as before.
+    const stirrupsFirstDirection = Math.ceil(ironBarsPerSapata / 2);
+    const stirrupsSecondDirection = Math.floor(ironBarsPerSapata / 2);
+
     const weightStirrups = calculateStirrupWeight(
         width,
         height,
         gauge,
-        ironBarsPerSapata,
+        stirrupsFirstDirection,
         quantityOfSapatas,
     );
 
@@ -79,7 +85,7 @@ export const calculateSapatas = (
         length,
         height - 2,
         gauge,
-        ironBarsPerSapata,
+        stirrupsSecondDirection,
         quantityOfSapatas,
     );
 

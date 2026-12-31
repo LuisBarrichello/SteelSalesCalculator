@@ -119,26 +119,33 @@ test('colunas: missing fields default to zero', () => {
     assert.equal(calculatesTotalWeightOfBars(empty), 0);
 });
 
-// Current behavior, documented for the future validation step: zero spacing
-// divides by zero and yields Infinity stirrups, a bar gauge outside the
-// table silently weighs 0, and a stirrup gauge outside the table yields
-// NaN. These tests pin today's behavior only; the validation part may
-// change them deliberately.
-test('colunas: current behavior with zero stirrup spacing is Infinity', () => {
-    assert.equal(
-        calculatesTotalNumberOfStirrups({ ...typical, stirrupSpacing: 0 }),
-        Infinity,
+test('colunas: zero or negative stirrup spacing is a validation error', () => {
+    assert.throws(
+        () =>
+            calculatesTotalNumberOfStirrups({
+                ...typical,
+                stirrupSpacing: 0,
+            }),
+        /O espaçamento dos estribos deve ser maior que zero/,
+    );
+    assert.throws(
+        () =>
+            calculatesTotalWeightOfStirrups({
+                ...typical,
+                stirrupSpacing: -15,
+            }),
+        /O espaçamento dos estribos deve ser maior que zero/,
     );
 });
 
-test('colunas: current behavior with bar gauge outside the table weighs 0', () => {
-    assert.equal(
-        calculatesTotalWeightOfBars({ ...typical, gaugeIronBars: 7 }),
-        0,
+test('colunas: bar gauge outside the table is a validation error', () => {
+    assert.throws(
+        () => calculatesTotalWeightOfBars({ ...typical, gaugeIronBars: 7 }),
+        /Bitola dos ferros inválida/,
     );
 });
 
-test('colunas: current behavior with stirrup gauge outside the table is NaN', () => {
+test('colunas: stirrup gauge outside the table is a validation error', () => {
     const data = {
         ...typical,
         stirrupMeasurements: {
@@ -147,6 +154,27 @@ test('colunas: current behavior with stirrup gauge outside the table is NaN', ()
             lengthSides: { length1: 20, length2: 30 },
         },
     };
-    assert.ok(Number.isNaN(calculatesTheTotalSizeOfOneStirrup(data)));
-    assert.ok(Number.isNaN(calculatesTotalWeightOfStirrups(data)));
+    assert.throws(
+        () => calculatesTheTotalSizeOfOneStirrup(data),
+        /Bitola do estribo inválida/,
+    );
+    assert.throws(
+        () => calculatesTotalWeightOfStirrups(data),
+        /Bitola do estribo inválida/,
+    );
+});
+
+test('colunas: unknown stirrup shape is a validation error', () => {
+    assert.throws(
+        () =>
+            calculatesTheTotalSizeOfOneStirrup({
+                ...typical,
+                stirrupMeasurements: {
+                    shape: 'hexagonal',
+                    gauge: 4.2,
+                    lengthSides: { length1: 20 },
+                },
+            }),
+        /Formato do estribo inválido/,
+    );
 });

@@ -7,6 +7,8 @@ import { calculateSapatas } from '../src/components/calculators/calculatorsSapat
 // (2*side1 + 2*side2 + 2*overlap) cm * kg/m * (bars/2) * quantity / 100,
 // rounded to 2 decimals per direction; the total is the sum of the two
 // already-rounded directions. The second direction uses height - 2 cm.
+// Odd bar counts cross between directions: the extra bar goes to the first
+// direction (width x height), e.g. 5 bars = 3 + 2 and 9 bars = 5 + 4.
 
 test('sapatas: typical 80x80x30 cm footing, 8 bars, gauge 8 mm, quantity 10', () => {
     // Direction 1: (160 + 60 + 16) * 0.398 * 4 * 10 / 100 = 37.5712 -> 37.57
@@ -111,23 +113,54 @@ test('sapatas: zero or negative dimensions, bars or quantity return null', () =>
     assert.equal(calculateSapatas({ ...base, quantityOfSapatas: 0 }), null);
 });
 
-// Current behavior, documented for the future validation step: an odd bar
-// count is halved as-is (7 bars = 3.5 stirrups per direction), a height of
+test('sapatas: odd bar count crosses 3 + 2 for 5 bars', () => {
+    // Direction 1 (3 stirrups): (160 + 60 + 16) * 0.398 * 3 * 10 / 100
+    //   = 28.1784 -> 28.18
+    // Direction 2 (2 stirrups): (160 + 56 + 16) * 0.398 * 2 * 10 / 100
+    //   = 18.4672 -> 18.47
+    assert.deepEqual(
+        calculateSapatas({
+            width: 80,
+            length: 80,
+            height: 30,
+            ironBarsPerSapata: 5,
+            quantityOfSapatas: 10,
+            gauge: 8,
+        }),
+        {
+            weightStirrups: 28.18,
+            weightStirrupsLess2: 18.47,
+            totalWeight: 46.65,
+            status: true,
+        },
+    );
+});
+
+test('sapatas: odd bar count crosses 5 + 4 for 9 bars', () => {
+    // Direction 1 (5 stirrups): 236 * 0.398 * 5 * 10 / 100 = 46.964 -> 46.96
+    // Direction 2 (4 stirrups): 232 * 0.398 * 4 * 10 / 100 = 36.9344 -> 36.93
+    assert.deepEqual(
+        calculateSapatas({
+            width: 80,
+            length: 80,
+            height: 30,
+            ironBarsPerSapata: 9,
+            quantityOfSapatas: 10,
+            gauge: 8,
+        }),
+        {
+            weightStirrups: 46.96,
+            weightStirrupsLess2: 36.93,
+            totalWeight: 83.89,
+            status: true,
+        },
+    );
+});
+
+// Current behavior, documented for the future validation step: a height of
 // 2 cm or less makes the second direction use a zero/negative side, and a
 // gauge outside the table produces NaN instead of an error. These tests pin
 // today's behavior only; the validation part may change them deliberately.
-test('sapatas: current behavior with odd bar count halves it as-is', () => {
-    const result = calculateSapatas({
-        width: 80,
-        length: 80,
-        height: 30,
-        ironBarsPerSapata: 7,
-        quantityOfSapatas: 10,
-        gauge: 8,
-    });
-    assert.equal(result?.weightStirrups, 32.87);
-    assert.equal(result?.weightStirrupsLess2, 32.32);
-});
 
 test('sapatas: current behavior with gauge outside the table is NaN', () => {
     const result = calculateSapatas({

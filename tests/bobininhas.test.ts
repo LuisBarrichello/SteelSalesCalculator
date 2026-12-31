@@ -104,11 +104,7 @@ test('bobininhas: cuts are ignored when quantity of cuts is zero', () => {
     );
 });
 
-// Current behavior, documented for the future validation step: cuts that do
-// not add up to 1200 mm throw a Portuguese error, while an unknown material
-// or thickness silently returns undefined. These tests pin today's behavior
-// only; the validation part may change them deliberately.
-test('bobininhas: current behavior throws when cuts do not total 1200 mm', () => {
+test('bobininhas: throws when cuts do not total 1200 mm', () => {
     assert.throws(
         () =>
             handleCalculation(
@@ -124,13 +120,20 @@ test('bobininhas: current behavior throws when cuts do not total 1200 mm', () =>
     );
 });
 
-test('bobininhas: current behavior returns undefined for unknown material or thickness', () => {
-    assert.equal(
-        handleCalculation({ ...base, qualityOfMaterial: 'verde' }, dataCoil),
-        undefined,
+test('bobininhas: unknown material is a validation error', () => {
+    assert.throws(
+        () =>
+            handleCalculation(
+                { ...base, qualityOfMaterial: 'verde' },
+                dataCoil,
+            ),
+        /Material inválido/,
     );
-    assert.equal(
-        handleCalculation({ ...base, thickness: 0.9 }, dataCoil),
-        undefined,
+});
+
+test('bobininhas: unknown thickness is a validation error', () => {
+    assert.throws(
+        () => handleCalculation({ ...base, thickness: 0.9 }, dataCoil),
+        /Espessura inválida/,
     );
 });

@@ -111,30 +111,38 @@ function CalcBobininhas() {
             return;
         }
 
-        const weightResult = handleCalculation(formState, dataCoil);
-        if (weightResult !== undefined) {
-            const newResult: Result = {
-                thickness: formState.thickness,
-                qualityOfMaterial: formState.qualityOfMaterial,
-                weight: weightResult as number[],
-                quantityOfMeters: formState.quantityOfMeters,
-                quantityOfCoil: formState.quantityOfCoil,
-                quantityOfCuts: formState.quantityOfCuts,
-                hasCuts: formState.hasCuts,
-                cuts: formState.cuts,
-                status: true,
-            };
-
-            setResult(newResult);
-
-            const totalWeight = (weightResult as number[]).reduce(
-                (acc, w) => acc + w,
-                0,
+        let weightResult: number[];
+        try {
+            weightResult = handleCalculation(formState, dataCoil);
+        } catch (error) {
+            window.alert(
+                error instanceof Error
+                    ? error.message
+                    : 'Dados inválidos para o cálculo. Verifique os campos e tente novamente.',
             );
-            const summary = `${formState.quantityOfCoil} bobina(s) - ${formState.quantityOfCuts == 0 ? 1 : formState.quantityOfCuts} corte(s) - ${formState.qualityOfMaterial.toUpperCase()} ${formState.thickness}mm - ${formState.quantityOfMeters}m - ${totalWeight.toFixed(2)} Kg`;
-
-            addToHistory(formState, newResult, summary);
+            return;
         }
+        const newResult: Result = {
+            thickness: formState.thickness,
+            qualityOfMaterial: formState.qualityOfMaterial,
+            weight: weightResult as number[],
+            quantityOfMeters: formState.quantityOfMeters,
+            quantityOfCoil: formState.quantityOfCoil,
+            quantityOfCuts: formState.quantityOfCuts,
+            hasCuts: formState.hasCuts,
+            cuts: formState.cuts,
+            status: true,
+        };
+
+        setResult(newResult);
+
+        const totalWeight = (weightResult as number[]).reduce(
+            (acc, w) => acc + w,
+            0,
+        );
+        const summary = `${formState.quantityOfCoil} bobina(s) - ${formState.quantityOfCuts == 0 ? 1 : formState.quantityOfCuts} corte(s) - ${formState.qualityOfMaterial.toUpperCase()} ${formState.thickness}mm - ${formState.quantityOfMeters}m - ${totalWeight.toFixed(2)} Kg`;
+
+        addToHistory(formState, newResult, summary);
     };
 
     useEffect(() => {

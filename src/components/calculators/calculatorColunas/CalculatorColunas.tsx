@@ -86,6 +86,7 @@ function CalculatorColunas() {
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
     const handleFormSubmit = (data: DataResultColunasInterface) => {
+        try {
         const totalNumberOfBars = calculatesTotalNumberOfBars(data);
         const totalWeightOfBars = calculatesTotalWeightOfBars(data);
         const totalNumberOfStirrups = calculatesTotalNumberOfStirrups(data);
@@ -115,6 +116,13 @@ function CalculatorColunas() {
             top: 0,
             behavior: 'smooth',
         });
+        } catch (error) {
+            window.alert(
+                error instanceof Error
+                    ? error.message
+                    : 'Dados inválidos para o cálculo. Verifique os campos e tente novamente.',
+            );
+        }
     };
 
     const resetForm = () => {

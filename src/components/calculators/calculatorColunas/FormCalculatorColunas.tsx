@@ -232,7 +232,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             />
                             {errors.stirrupSpacing && (
                                 <p className="text-sm text-red-600">
-                                    Deve ser maior que 0
+                                    O espaçamento dos estribos deve ser
+                                    maior que zero
                                 </p>
                             )}
                         </div>
