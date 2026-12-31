@@ -1,5 +1,5 @@
-import rebarData from "../../../data/rebarData.json";
-import { DataResultColunasInterface } from "./CalculatorColunas";
+import rebarData from "../../../data/rebarData.json" with { type: "json" };
+import type { DataResultColunasInterface } from "./CalculatorColunas";
 
 type GaugeType = keyof typeof rebarData.weights &
   keyof typeof rebarData.transpasses;

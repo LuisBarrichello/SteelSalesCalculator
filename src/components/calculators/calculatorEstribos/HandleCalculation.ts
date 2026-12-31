@@ -1,4 +1,4 @@
-import { FormData } from "./CalculatorEstribos";
+import type { FormData } from "./CalculatorEstribos";
 interface RebarData {
     weights: {
         [key: string]: number;

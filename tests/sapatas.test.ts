@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { calculateSapatas } from '../src/components/calculators/calculatorsSapatas/HandleCalculation.ts';
+
+// Characterization tests: expected values were computed by hand from the
+// current formula and tables. Each stirrup weighs
+// (2*side1 + 2*side2 + 2*overlap) cm * kg/m * (bars/2) * quantity / 100,
+// rounded to 2 decimals per direction; the total is the sum of the two
+// already-rounded directions. The second direction uses height - 2 cm.
+
+test('sapatas: typical 80x80x30 cm footing, 8 bars, gauge 8 mm, quantity 10', () => {
+    // Direction 1: (160 + 60 + 16) * 0.398 * 4 * 10 / 100 = 37.5712 -> 37.57
+    // Direction 2: (160 + 56 + 16) * 0.398 * 4 * 10 / 100 = 36.9344 -> 36.93
+    assert.deepEqual(
+        calculateSapatas({
+            width: 80,
+            length: 80,
+            height: 30,
+            ironBarsPerSapata: 8,
+            quantityOfSapatas: 10,
+            gauge: 8,
+        }),
+        {
+            weightStirrups: 37.57,
+            weightStirrupsLess2: 36.93,
+            totalWeight: 74.5,
+            status: true,
+        },
+    );
+});
+
+test('sapatas: rectangular footing with thin gauge 4.2 mm', () => {
+    // Direction 1: (120 + 50 + 11) * 0.115 * 3 * 5 / 100 = 3.12225 -> 3.12
+    // Direction 2: (200 + 46 + 11) * 0.115 * 3 * 5 / 100 = 4.43325 -> 4.43
+    assert.deepEqual(
+        calculateSapatas({
+            width: 60,
+            length: 100,
+            height: 25,
+            ironBarsPerSapata: 6,
+            quantityOfSapatas: 5,
+            gauge: 4.2,
+        }),
+        {
+            weightStirrups: 3.12,
+            weightStirrupsLess2: 4.43,
+            totalWeight: 7.55,
+            status: true,
+        },
+    );
+});
+
+test('sapatas: large footing with gauge 12.5 mm', () => {
+    // Direction 1: (240 + 80 + 24) * 0.985 * 6 * 2 / 100 = 40.6608 -> 40.66
+    // Direction 2: (240 + 76 + 24) * 0.985 * 6 * 2 / 100 = 40.188 -> 40.19
+    assert.deepEqual(
+        calculateSapatas({
+            width: 120,
+            length: 120,
+            height: 40,
+            ironBarsPerSapata: 12,
+            quantityOfSapatas: 2,
+            gauge: 12.5,
+        }),
+        {
+            weightStirrups: 40.66,
+            weightStirrupsLess2: 40.19,
+            totalWeight: 80.85,
+            status: true,
+        },
+    );
+});
+
+test('sapatas: single footing, gauge 5 mm, 4 bars', () => {
+    // Direction 1: (100 + 40 + 11) * 0.157 * 2 * 1 / 100 = 0.47414 -> 0.47
+    // Direction 2: (100 + 36 + 11) * 0.157 * 2 * 1 / 100 = 0.46158 -> 0.46
+    assert.deepEqual(
+        calculateSapatas({
+            width: 50,
+            length: 50,
+            height: 20,
+            ironBarsPerSapata: 4,
+            quantityOfSapatas: 1,
+            gauge: 5,
+        }),
+        {
+            weightStirrups: 0.47,
+            weightStirrupsLess2: 0.46,
+            // The total is the raw sum of the rounded directions, not
+            // re-rounded: 0.47 + 0.46 = 0.9299999999999999 in floating point.
+            // The screen formats it with toFixed(2), so sellers see 0.93.
+            totalWeight: 0.47 + 0.46,
+            status: true,
+        },
+    );
+});
+
+test('sapatas: zero or negative dimensions, bars or quantity return null', () => {
+    const base = {
+        width: 80,
+        length: 80,
+        height: 30,
+        ironBarsPerSapata: 8,
+        quantityOfSapatas: 10,
+        gauge: 8,
+    };
+    assert.equal(calculateSapatas({ ...base, width: 0 }), null);
+    assert.equal(calculateSapatas({ ...base, length: -80 }), null);
+    assert.equal(calculateSapatas({ ...base, height: 0 }), null);
+    assert.equal(calculateSapatas({ ...base, ironBarsPerSapata: 0 }), null);
+    assert.equal(calculateSapatas({ ...base, quantityOfSapatas: 0 }), null);
+});
+
+// Current behavior, documented for the future validation step: an odd bar
+// count is halved as-is (7 bars = 3.5 stirrups per direction), a height of
+// 2 cm or less makes the second direction use a zero/negative side, and a
+// gauge outside the table produces NaN instead of an error. These tests pin
+// today's behavior only; the validation part may change them deliberately.
+test('sapatas: current behavior with odd bar count halves it as-is', () => {
+    const result = calculateSapatas({
+        width: 80,
+        length: 80,
+        height: 30,
+        ironBarsPerSapata: 7,
+        quantityOfSapatas: 10,
+        gauge: 8,
+    });
+    assert.equal(result?.weightStirrups, 32.87);
+    assert.equal(result?.weightStirrupsLess2, 32.32);
+});
+
+test('sapatas: current behavior with gauge outside the table is NaN', () => {
+    const result = calculateSapatas({
+        width: 80,
+        length: 80,
+        height: 30,
+        ironBarsPerSapata: 8,
+        quantityOfSapatas: 10,
+        gauge: 7,
+    });
+    assert.ok(result);
+    assert.ok(Number.isNaN(result.totalWeight));
+});
