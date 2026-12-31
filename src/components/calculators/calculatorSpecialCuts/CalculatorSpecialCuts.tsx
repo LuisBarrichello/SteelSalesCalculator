@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import {
+    Calculator,
     History,
     Plus,
     Printer,
@@ -8,6 +9,7 @@ import {
     Trash2,
 } from 'lucide-react';
 import Header from '../../common/Header';
+import { Button } from '../../common/buttons/Button';
 import Footer from '../../common/Footer';
 import { CalculationHistory } from '../../common/CalculationHistory';
 import {
@@ -82,8 +84,10 @@ function formatNumber(value: number, digits = 2): string {
     });
 }
 
+// Same field styling as the legacy calculators' shared FormInput.
 const inputClass =
-    'w-full px-3 py-2 border border-steel-300 rounded-lg bg-white text-steel-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500';
+    'w-full px-4 py-3 rounded-lg border-2 border-steel-200 hover:border-steel-300 transition-all bg-white text-steel-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent';
+const selectClass = `${inputClass} cursor-pointer`;
 const labelClass = 'block text-sm font-medium text-steel-700 mb-1';
 
 interface NumberFieldProps {
@@ -92,6 +96,7 @@ interface NumberFieldProps {
     value: number;
     step?: string;
     min?: string;
+    required?: boolean;
     onChange: (value: number) => void;
 }
 
@@ -101,12 +106,14 @@ function NumberField({
     value,
     step,
     min,
+    required,
     onChange,
 }: NumberFieldProps) {
     return (
         <div>
             <label htmlFor={id} className={labelClass}>
                 {label}
+                {required && <span className="text-red-500 ml-1">*</span>}
             </label>
             <input
                 id={id}
@@ -277,22 +284,12 @@ function CalculatorSpecialCuts() {
         <div className="min-h-screen flex flex-col">
             <Header />
             <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                            <h1 className="flex items-center gap-2 text-3xl font-bold text-steel-900">
-                                <Scissors className="w-8 h-8 text-primary-600" />
-                                Cortes Especiais
-                            </h1>
-                            <p className="mt-2 text-steel-600">
-                                Quantas chapas, como as placas se distribuem,
-                                aproveitamento, sobras e plano de corte.
-                            </p>
-                        </div>
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="mb-4 flex justify-end print:hidden">
                         <button
                             type="button"
                             onClick={() => setIsHistoryOpen(true)}
-                            className="print:hidden flex items-center gap-2 px-4 py-2 bg-white border-2 border-steel-300 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all shadow-sm"
+                            className="cursor-pointer flex items-center gap-2 px-4 py-2 bg-white border-2 border-steel-300 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all shadow-sm"
                         >
                             <History className="w-5 h-5 text-steel-600" />
                             <span className="font-medium text-steel-700">
@@ -309,19 +306,39 @@ function CalculatorSpecialCuts() {
                     {/* Form */}
                     <section
                         aria-label="Dados do corte"
-                        className="print:hidden bg-white rounded-xl shadow-md p-6 mb-6"
+                        className="print:hidden bg-white rounded-2xl shadow-xl overflow-hidden mb-6"
                     >
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div className="bg-linear-to-r from-rose-600 to-red-700 px-6 py-8 sm:px-8">
+                            <div className="flex items-center gap-3">
+                                <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
+                                    <Scissors className="w-8 h-8 text-white" />
+                                </div>
+                                <div>
+                                    <h1 className="text-3xl font-bold text-white">
+                                        Cortes Especiais
+                                    </h1>
+                                    <p className="text-rose-100 mt-1">
+                                        Quantas chapas, como as placas se
+                                        distribuem, aproveitamento, sobras e
+                                        plano de corte.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="p-6 sm:p-8 space-y-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                             <div>
                                 <label
                                     htmlFor="material"
                                     className={labelClass}
                                 >
                                     Material
+                                    <span className="text-red-500 ml-1">*</span>
                                 </label>
                                 <select
                                     id="material"
-                                    className={inputClass}
+                                    className={selectClass}
                                     value={form.material}
                                     onChange={(event) =>
                                         updateMaterial(
@@ -346,10 +363,11 @@ function CalculatorSpecialCuts() {
                                     className={labelClass}
                                 >
                                     Espessura
+                                    <span className="text-red-500 ml-1">*</span>
                                 </label>
                                 <select
                                     id="thickness"
-                                    className={inputClass}
+                                    className={selectClass}
                                     value={
                                         isCustomThickness
                                             ? 'custom'
@@ -380,6 +398,7 @@ function CalculatorSpecialCuts() {
                                         <NumberField
                                             id="custom-thickness"
                                             label="Outra espessura (mm)"
+                                            required
                                             value={form.thicknessMm}
                                             onChange={(thicknessMm) =>
                                                 setForm((current) => ({
@@ -407,10 +426,11 @@ function CalculatorSpecialCuts() {
                                     className={labelClass}
                                 >
                                     Tamanho da chapa
+                                    <span className="text-red-500 ml-1">*</span>
                                 </label>
                                 <select
                                     id="sheet-size"
-                                    className={inputClass}
+                                    className={selectClass}
                                     value={String(form.sheetChoice)}
                                     onChange={(event) =>
                                         setForm((current) => ({
@@ -436,14 +456,16 @@ function CalculatorSpecialCuts() {
                             </div>
                         </div>
 
-                        <h2 className="text-lg font-semibold text-steel-900 mb-3">
+                        <div>
+                        <h2 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
+                            <div className="w-1 h-6 bg-rose-500 rounded-full"></div>
                             Peças
                         </h2>
                         <div className="space-y-4">
                             {form.pieces.map((piece, index) => (
                                 <fieldset
                                     key={piece.id}
-                                    className="border border-steel-200 rounded-lg p-4"
+                                    className="bg-steel-50 border-2 border-steel-200 rounded-xl p-4"
                                 >
                                     <legend className="px-1 text-sm font-medium text-steel-700">
                                         Peça {index + 1}
@@ -472,6 +494,7 @@ function CalculatorSpecialCuts() {
                                         <NumberField
                                             id={`${piece.id}-width`}
                                             label="Largura (mm)"
+                                            required
                                             value={piece.widthMm}
                                             onChange={(value) =>
                                                 updatePiece(piece.id, {
@@ -482,6 +505,7 @@ function CalculatorSpecialCuts() {
                                         <NumberField
                                             id={`${piece.id}-length`}
                                             label="Comprimento (mm)"
+                                            required
                                             value={piece.lengthMm}
                                             onChange={(value) =>
                                                 updatePiece(piece.id, {
@@ -492,6 +516,7 @@ function CalculatorSpecialCuts() {
                                         <NumberField
                                             id={`${piece.id}-quantity`}
                                             label="Quantidade"
+                                            required
                                             value={piece.quantity}
                                             step="1"
                                             min="1"
@@ -504,12 +529,12 @@ function CalculatorSpecialCuts() {
                                         <div className="flex items-end gap-2">
                                             <label
                                                 htmlFor={`${piece.id}-holes`}
-                                                className="flex items-center gap-2 text-sm font-medium text-steel-700 pb-2"
+                                                className="cursor-pointer flex items-center gap-2 text-sm font-medium text-steel-700 pb-2"
                                             >
                                                 <input
                                                     id={`${piece.id}-holes`}
                                                     type="checkbox"
-                                                    className="w-4 h-4"
+                                                    className="cursor-pointer w-4 h-4"
                                                     checked={piece.hasHoles}
                                                     onChange={(event) =>
                                                         updatePiece(piece.id, {
@@ -527,7 +552,7 @@ function CalculatorSpecialCuts() {
                                                 onClick={() =>
                                                     removePiece(piece.id)
                                                 }
-                                                className="ml-auto p-2 text-steel-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                                className="cursor-pointer ml-auto p-2 text-steel-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                                             >
                                                 <Trash2 className="w-5 h-5" />
                                             </button>
@@ -578,13 +603,14 @@ function CalculatorSpecialCuts() {
                                     pieces: [...current.pieces, newPiece()],
                                 }))
                             }
-                            className="mt-4 flex items-center gap-2 px-4 py-2 border-2 border-dashed border-steel-300 rounded-lg text-steel-700 hover:border-primary-500 hover:text-primary-700 transition-colors"
+                            className="cursor-pointer mt-4 flex items-center gap-2 px-4 py-2 border-2 border-dashed border-steel-300 rounded-lg text-steel-700 hover:border-rose-500 hover:bg-rose-50 hover:text-rose-700 transition-colors"
                         >
                             <Plus className="w-5 h-5" />
                             Adicionar peça
                         </button>
+                        </div>
 
-                        <details className="mt-6 border border-amber-200 bg-amber-50 rounded-lg p-4">
+                        <details className="border border-amber-200 bg-amber-50 rounded-lg p-4">
                             <summary className="cursor-pointer font-medium text-amber-900">
                                 Premissas avançadas (validar com o PCP/produção)
                             </summary>
@@ -634,12 +660,12 @@ function CalculatorSpecialCuts() {
                             </div>
                             <label
                                 htmlFor="allow-rotation"
-                                className="mt-4 flex items-center gap-2 text-sm font-medium text-steel-700"
+                                className="cursor-pointer mt-4 flex items-center gap-2 text-sm font-medium text-steel-700"
                             >
                                 <input
                                     id="allow-rotation"
                                     type="checkbox"
-                                    className="w-4 h-4"
+                                    className="cursor-pointer w-4 h-4"
                                     checked={form.options.allowRotation}
                                     onChange={(event) =>
                                         updateOptions({
@@ -664,22 +690,24 @@ function CalculatorSpecialCuts() {
                             </div>
                         )}
 
-                        <div className="mt-6 flex flex-wrap gap-3">
-                            <button
-                                type="button"
+                        <div className="pt-4 flex flex-col sm:flex-row gap-4">
+                            <Button
                                 onClick={handleCalculate}
-                                className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition-colors shadow-sm"
-                            >
+                                variant="primary"
+                                size="lg"
+                                className="w-full sm:flex-1"
+                                icon={<Calculator className="w-5 h-5" />}>
                                 Calcular
-                            </button>
-                            <button
-                                type="button"
+                            </Button>
+                            <Button
                                 onClick={resetForm}
-                                className="flex items-center gap-2 px-4 py-3 border border-steel-300 rounded-lg text-steel-700 hover:bg-steel-100 transition-colors"
-                            >
-                                <RotateCcw className="w-5 h-5" />
+                                variant="outline"
+                                size="lg"
+                                className="w-full sm:w-auto"
+                                icon={<RotateCcw className="w-5 h-5" />}>
                                 Limpar
-                            </button>
+                            </Button>
+                        </div>
                         </div>
                     </section>
 
@@ -688,55 +716,66 @@ function CalculatorSpecialCuts() {
                         <section
                             ref={resultRef}
                             aria-label="Resultado e relatório de produção"
-                            className="bg-white rounded-xl shadow-md p-6"
+                            className="bg-white rounded-2xl shadow-xl overflow-hidden"
                         >
-                            <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                                <div>
-                                    <h2 className="text-2xl font-bold text-steel-900">
-                                        Relatório de produção — Cortes Especiais
-                                    </h2>
-                                    <p className="text-sm text-steel-500">
-                                        Calculado em {result.calculatedAt}
-                                    </p>
+                            <div className="bg-linear-to-r from-green-600 to-emerald-700 px-6 py-8 sm:px-8">
+                                <div className="flex flex-wrap items-center justify-between gap-4">
+                                    <div className="flex items-center gap-3">
+                                        <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
+                                            <Scissors className="w-8 h-8 text-white" />
+                                        </div>
+                                        <div>
+                                            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                                                Relatório de produção — Cortes
+                                                Especiais
+                                            </h2>
+                                            <p className="text-green-100 mt-1">
+                                                Calculado em{' '}
+                                                {result.calculatedAt}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => window.print()}
+                                        className="cursor-pointer print:hidden flex items-center gap-2 px-4 py-2 bg-white text-green-800 font-medium rounded-lg shadow-sm hover:bg-green-50 transition-colors"
+                                    >
+                                        <Printer className="w-5 h-5" />
+                                        Imprimir relatório
+                                    </button>
                                 </div>
-                                <button
-                                    type="button"
-                                    onClick={() => window.print()}
-                                    className="print:hidden flex items-center gap-2 px-4 py-2 bg-steel-800 text-white rounded-lg hover:bg-steel-900 transition-colors"
-                                >
-                                    <Printer className="w-5 h-5" />
-                                    Imprimir relatório
-                                </button>
                             </div>
 
+                            <div className="p-6 sm:p-8">
+
                             <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-sm">
-                                <div className="bg-steel-50 rounded-lg p-3">
-                                    <dt className="text-steel-500">Material</dt>
-                                    <dd className="font-semibold text-steel-900">
+                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
+                                    <dt className="text-rose-900 font-medium">Material</dt>
+                                    <dd className="font-bold text-rose-700">
                                         {MATERIAL_LABELS[resultForm.material]}
                                     </dd>
                                 </div>
-                                <div className="bg-steel-50 rounded-lg p-3">
-                                    <dt className="text-steel-500">
+                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
+                                    <dt className="text-rose-900 font-medium">
                                         Espessura
                                     </dt>
-                                    <dd className="font-semibold text-steel-900">
+                                    <dd className="font-bold text-rose-700">
                                         {formatNumber(resultForm.thicknessMm)}{' '}
                                         mm
                                     </dd>
                                 </div>
-                                <div className="bg-steel-50 rounded-lg p-3">
-                                    <dt className="text-steel-500">Chapa</dt>
-                                    <dd className="font-semibold text-steel-900">
+                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
+                                    <dt className="text-rose-900 font-medium">Chapa</dt>
+                                    <dd className="font-bold text-rose-700">
                                         {result.nesting.sheetSize.label}
                                         {resultForm.sheetChoice === 'auto'
                                             ? ' (automático)'
                                             : ''}
                                     </dd>
                                 </div>
-                                <div className="bg-steel-50 rounded-lg p-3">
-                                    <dt className="text-steel-500">Processo</dt>
-                                    <dd className="font-semibold text-steel-900">
+                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
+                                    <dt className="text-rose-900 font-medium">Processo</dt>
+                                    <dd className="font-bold text-rose-700">
                                         {result.process.label}
                                     </dd>
                                 </div>
@@ -814,12 +853,13 @@ function CalculatorSpecialCuts() {
                                 ].map((metric) => (
                                     <div
                                         key={metric.label}
-                                        className="border border-steel-200 rounded-lg p-3 text-center"
+                                        className="bg-rose-50 border-2 border-rose-200 rounded-xl p-4 text-center"
                                     >
-                                        <p className="text-xs text-steel-500">
+                                        <p className="flex items-center justify-center gap-2 text-sm font-medium text-rose-900">
+                                            <span className="w-2 h-2 bg-rose-500 rounded-full shrink-0"></span>
                                             {metric.label}
                                         </p>
-                                        <p className="text-xl font-bold text-primary-700">
+                                        <p className="mt-2 text-xl font-bold text-rose-700 wrap-break-word">
                                             {metric.value}
                                         </p>
                                     </div>
@@ -834,13 +874,14 @@ function CalculatorSpecialCuts() {
                                 ).
                             </p>
 
-                            <h3 className="text-lg font-semibold text-steel-900 mb-2">
+                            <h3 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
+                                <div className="w-1 h-6 bg-rose-500 rounded-full"></div>
                                 Peças solicitadas
                             </h3>
                             <div className="overflow-x-auto mb-6">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="text-left text-steel-500 border-b border-steel-200">
+                                        <tr className="text-left text-sm font-semibold text-steel-700 border-b-2 border-steel-200">
                                             <th className="py-2 pr-3">Peça</th>
                                             <th className="py-2 pr-3">
                                                 Medida (mm)
@@ -853,7 +894,7 @@ function CalculatorSpecialCuts() {
                                         {resultForm.pieces.map((piece) => (
                                             <tr
                                                 key={piece.id}
-                                                className="border-b border-steel-100"
+                                                className="border-b border-steel-100 hover:bg-steel-50 transition-colors"
                                             >
                                                 <td className="py-2 pr-3 font-medium text-steel-900">
                                                     {piece.name}
@@ -883,7 +924,8 @@ function CalculatorSpecialCuts() {
                                 </table>
                             </div>
 
-                            <h3 className="text-lg font-semibold text-steel-900 mb-2">
+                            <h3 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
+                                <div className="w-1 h-6 bg-rose-500 rounded-full"></div>
                                 Premissas do cálculo
                             </h3>
                             <ul className="list-disc list-inside text-sm text-steel-600 mb-6">
@@ -932,6 +974,7 @@ function CalculatorSpecialCuts() {
                                         <SheetPlanSvg plan={plan} />
                                     </div>
                                 ))}
+                            </div>
                             </div>
                         </section>
                     )}

@@ -48,7 +48,7 @@ export function FormInput({
                 <select
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    className={baseInputClasses}
+                    className={`${baseInputClasses} cursor-pointer`}
                     disabled={disabled}>
                     {children}
                 </select>

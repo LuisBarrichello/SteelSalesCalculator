@@ -115,7 +115,7 @@ function CalculatorEstribos() {
                     <div className="mb-4 flex justify-end print:hidden">
                         <button
                             onClick={() => setIsHistoryOpen(true)}
-                            className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-steel-300 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all shadow-sm">
+                            className="cursor-pointer flex items-center gap-2 px-4 py-2 bg-white border-2 border-steel-300 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all shadow-sm">
                             <History className="w-5 h-5 text-steel-600" />
                             <span className="font-medium text-steel-700">
                                 Histórico

@@ -50,7 +50,7 @@ function Header() {
 
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
-                        className="md:hidden p-2 rounded-lg hover:bg-steel-100 transition-colors"
+                        className="cursor-pointer md:hidden p-2 rounded-lg hover:bg-steel-100 transition-colors"
                         aria-label="Toggle menu">
                         {isMenuOpen ? (
                             <X className="w-6 h-6 text-steel-600" />
