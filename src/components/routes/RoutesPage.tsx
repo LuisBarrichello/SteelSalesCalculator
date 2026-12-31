@@ -13,6 +13,14 @@ import Footer from '../common/Footer';
 import ImportReport from './ImportReport';
 import OrdersPanel from './OrdersPanel';
 import { type ParseResult } from './utils/parseErpReport';
+import { parseStoredParseResult } from './utils/storedRoutes';
+import {
+    readStoredJson,
+    readStoredText,
+    removeStored,
+    writeStoredJson,
+    writeStoredText,
+} from '../../utils/safeStorage';
 import { Button } from '../common/buttons/Button';
 
 type Step = 'import' | 'panel';
@@ -23,36 +31,20 @@ export default function RoutesPage() {
     const [isRestored, setIsRestored] = useState(false);
     
     useEffect(() => {
-        const savedResult = localStorage.getItem('routing_parseResult');
-        const savedStep = localStorage.getItem('routing_step');
-
-        if (savedResult) {
-            try {
-                const parsed = JSON.parse(savedResult);
-                const restoredOrders = parsed.orders.map((o: any) => ({
-                    ...o,
-                    originalDelivery: o.originalDelivery
-                        ? new Date(o.originalDelivery)
-                        : null,
-                    newDelivery: o.newDelivery ? new Date(o.newDelivery) : null,
-                }));
-
-                setParseResult({ ...parsed, orders: restoredOrders });
-                if (savedStep === 'panel') setStep('panel');
-                setIsRestored(true);
-            } catch (e) {
-                console.error('Falha ao restaurar sessão anterior', e);
-            }
+        const restored = parseStoredParseResult(
+            readStoredJson('routing_parseResult'),
+        );
+        if (restored) {
+            setParseResult(restored);
+            if (readStoredText('routing_step') === 'panel') setStep('panel');
+            setIsRestored(true);
         }
     }, []);
     
     useEffect(() => {
         if (parseResult) {
-            localStorage.setItem(
-                'routing_parseResult',
-                JSON.stringify(parseResult),
-            );
-            localStorage.setItem('routing_step', step);
+            writeStoredJson('routing_parseResult', parseResult);
+            writeStoredText('routing_step', step);
         }
     }, [parseResult, step]);
 
@@ -65,14 +57,14 @@ export default function RoutesPage() {
             setParseResult(null);
             setStep('import');
             setIsRestored(false);
-            localStorage.removeItem('routing_parseResult');
-            localStorage.removeItem('routing_step');
-            localStorage.removeItem('routing_plannedRoutes'); // Limpa as rotas salvas no outro hook
+            removeStored('routing_parseResult');
+            removeStored('routing_step');
+            removeStored('routing_plannedRoutes'); // Limpa as rotas salvas no outro hook
         }
     };
 
     const handleNewUpload = (result: ParseResult) => {
-        localStorage.removeItem('routing_plannedRoutes');
+        removeStored('routing_plannedRoutes');
         setParseResult(result);
     };
 

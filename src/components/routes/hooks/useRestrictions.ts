@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import type { RestrictionsMap, CustomerRestriction } from '../types';
 import { cleanCode } from '../utils/formatters';
+import { parseStoredRestrictions } from '../utils/storedRoutes';
+import { readStoredJson, writeStoredJson } from '../../../utils/safeStorage';
 
 export function useRestrictions() {
     const [restrictions, setRestrictions] = useState<RestrictionsMap>({});
@@ -8,14 +10,9 @@ export function useRestrictions() {
         useState(false);
 
     useEffect(() => {
-        const saved = localStorage.getItem('customerRestrictions');
-        if (saved) {
-            try {
-                setRestrictions(JSON.parse(saved));
-            } catch (e) {
-                console.error('Error parsing restrictions', e);
-            }
-        }
+        setRestrictions(
+            parseStoredRestrictions(readStoredJson('customerRestrictions')),
+        );
     }, []);
 
     const saveRestriction = (form: CustomerRestriction) => {
@@ -26,14 +23,14 @@ export function useRestrictions() {
             [cleanedCode]: { ...form, code: cleanedCode },
         };
         setRestrictions(updated);
-        localStorage.setItem('customerRestrictions', JSON.stringify(updated));
+        writeStoredJson('customerRestrictions', updated);
     };
 
     const deleteRestriction = (code: string) => {
         const updated = { ...restrictions };
         delete updated[code];
         setRestrictions(updated);
-        localStorage.setItem('customerRestrictions', JSON.stringify(updated));
+        writeStoredJson('customerRestrictions', updated);
     };
 
     return {

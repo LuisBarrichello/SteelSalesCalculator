@@ -1,29 +1,28 @@
 import { useState, useEffect } from 'react';
 import type { VehicleType } from '../utils/parseErpReport';
+import { parseStoredFleet } from '../utils/storedRoutes';
+import {
+    readStoredJson,
+    removeStored,
+    writeStoredJson,
+} from '../../../utils/safeStorage';
 
 export function useFleet() {
     const [fleet, setFleet] = useState<VehicleType[]>([]);
     const [isFleetModalOpen, setIsFleetModalOpen] = useState(false);
 
     useEffect(() => {
-        const saved = localStorage.getItem('logistics_fleet');
-        if (saved) {
-            try {
-                setFleet(JSON.parse(saved));
-            } catch (e) {
-                console.error('Error parsing fleet', e);
-            }
-        }
+        setFleet(parseStoredFleet(readStoredJson('logistics_fleet')));
     }, []);
 
     const saveFleet = (newFleet: VehicleType[]) => {
         setFleet(newFleet);
-        localStorage.setItem('logistics_fleet', JSON.stringify(newFleet));
+        writeStoredJson('logistics_fleet', newFleet);
     };
 
     const clearFleet = () => {
         setFleet([]);
-        localStorage.removeItem('logistics_fleet');
+        removeStored('logistics_fleet');
     };
 
     return {

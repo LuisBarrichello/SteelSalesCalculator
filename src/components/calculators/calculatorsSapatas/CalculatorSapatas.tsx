@@ -95,20 +95,24 @@ function CalculatorSapatas() {
     };
 
     const loadCalculation = (item: CalculationHistoryItem) => {
-        const data = item.data as any;
+        const data = item.data as Partial<
+            Record<keyof SapatasFormData, unknown>
+        >;
+        const toNumber = (value: unknown, fallback: number) => {
+            const parsed = Number(value);
+            return Number.isFinite(parsed) ? parsed : fallback;
+        };
 
         setFormData({
-            width: data.width,
-            length: data.length,
-            height: data.height,
-            ironBarsPerSapata:
-                data.ironBarsPerSapata,
-            quantityOfSapatas:
-                data.quantityOfSapatas,
-            gauge: Number(data.gauge),
+            width: toNumber(data.width, 0),
+            length: toNumber(data.length, 0),
+            height: toNumber(data.height, 0),
+            ironBarsPerSapata: toNumber(data.ironBarsPerSapata, 0),
+            quantityOfSapatas: toNumber(data.quantityOfSapatas, 0),
+            gauge: toNumber(data.gauge, initialFormData.gauge),
         });
 
-        const res = item.result as SapatasResult;
+        const res = item.result as unknown as SapatasResult;
         setResults({
             weightStirrups: res.weightStirrups,
             weightStirrupsLess2: res.weightStirrupsLess2,

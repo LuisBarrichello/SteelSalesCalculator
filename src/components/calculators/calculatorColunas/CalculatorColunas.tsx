@@ -131,7 +131,7 @@ function CalculatorColunas() {
 
     const loadCalculation = (item: CalculationHistoryItem) => {
         // setFormData(item.data);
-        setResult(item.result as DataResultColunasInterface);
+        setResult(item.result as unknown as DataResultColunasInterface);
         setShowResult(true);
         setIsHistoryOpen(false);
 
