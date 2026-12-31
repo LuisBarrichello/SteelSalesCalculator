@@ -8,6 +8,7 @@ import {
     Upload,
 } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { useRef, useState } from 'react';
 import { Button } from '../common/buttons/Button';
 import {
@@ -16,6 +17,11 @@ import {
     type ParseResult,
     type ReportFormat,
 } from './utils/parseErpReport';
+
+// pdf.js is only used by the Routes report import, so its worker is
+// configured here instead of in main.tsx: the library and the worker stay
+// out of the initial bundle and load with the Routes chunk.
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
 interface Props {
     onParsed: (result: ParseResult) => void;
