@@ -182,7 +182,7 @@ function BarPlanView({ group }: { group: BarPatternGroup }) {
                     : ' (sem sobra)'}
             </p>
             <div
-                className="flex h-9 w-full overflow-hidden rounded-md border border-steel-300"
+                className="flex h-9 w-full overflow-hidden rounded-md border border-steel-300 print:h-6"
                 role="img"
                 aria-label={`Plano de corte: ${segments
                     .map((segment) => segment.label)
@@ -215,11 +215,11 @@ function BarPlanView({ group }: { group: BarPatternGroup }) {
 
 function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
     return (
-        <article className="border border-steel-200 rounded-xl p-4 break-inside-avoid">
+        <article className="border border-steel-200 rounded-xl p-4 break-inside-avoid print:p-3">
             <h4 className="font-bold text-steel-900">
                 {profileLabel(profile.profile)}
             </h4>
-            <p className="text-sm text-steel-600 mb-3">
+            <p className="text-sm text-steel-600 mb-3 print:mb-2 print:text-xs">
                 {profile.lines
                     .map(
                         (line) =>
@@ -229,8 +229,8 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                 — {profile.pieceCount} peça(s)
             </p>
 
-            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-4">
-                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3">
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-4 print:grid-cols-4 print:gap-2 print:mb-2 print:text-xs">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
                     <dt className="text-sky-900 font-medium">Barras consumidas</dt>
                     <dd className="font-bold text-sky-700">
                         {profile.twelveMeterBarCount > 0 &&
@@ -242,21 +242,21 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                             `${profile.sixMeterBarCount}× 6 m`}
                     </dd>
                 </div>
-                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
                     <dt className="text-sky-900 font-medium">Total faturado</dt>
                     <dd className="font-bold text-sky-700">
                         {formatMeters(profile.billedMm)} ·{' '}
                         {formatNumber(profile.billedWeightKg)} kg
                     </dd>
                 </div>
-                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
                     <dt className="text-sky-900 font-medium">Peças pedidas</dt>
                     <dd className="font-bold text-sky-700">
                         {formatMeters(profile.requestedMm)} ·{' '}
                         {formatNumber(profile.requestedWeightKg)} kg
                     </dd>
                 </div>
-                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3">
+                <div className="bg-sky-50 border border-sky-200 rounded-lg p-3 print:p-2">
                     <dt className="text-sky-900 font-medium">
                         Sobras para o cliente
                     </dt>
@@ -271,7 +271,7 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                 Aproveitamento:{' '}
                 <strong>{formatNumber(profile.utilizationPct, 1)}%</strong>
             </p>
-            <p className="text-sm text-steel-700 mb-4">
+            <p className="text-sm text-steel-700 mb-4 print:mb-2 print:text-xs">
                 Sobras:{' '}
                 {profile.remnants.length > 0
                     ? profile.remnants
@@ -283,7 +283,7 @@ function ProfileResultView({ profile }: { profile: ProfileCuttingResult }) {
                     : 'nenhuma'}
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-3 print:space-y-2">
                 {groupBarPatterns(profile.bars).map((group, index) => (
                     <BarPlanView
                         key={`${group.bar.stockLengthMm}-${index}`}
@@ -409,10 +409,10 @@ function CalculatorWProfile() {
     const result = calculated?.result;
 
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col print:min-h-0">
             <Header />
-            <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8 print:bg-none print:py-0">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0">
                     <div className="mb-4 flex justify-end print:hidden">
                         <button
                             type="button"
@@ -693,19 +693,19 @@ function CalculatorWProfile() {
                         <section
                             ref={resultRef}
                             aria-label="Resultado e relatório de corte"
-                            className="bg-white rounded-2xl shadow-xl overflow-hidden"
+                            className="bg-white rounded-2xl shadow-xl overflow-hidden print:rounded-none print:shadow-none"
                         >
-                            <div className="bg-linear-to-r from-green-600 to-emerald-700 px-6 py-8 sm:px-8">
+                            <div className="bg-linear-to-r from-green-600 to-emerald-700 px-6 py-8 sm:px-8 print:px-4 print:py-3">
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                                            <Ruler className="w-8 h-8 text-white" />
+                                        <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm print:p-2">
+                                            <Ruler className="w-8 h-8 text-white print:h-5 print:w-5" />
                                         </div>
                                         <div>
-                                            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                                            <h2 className="text-2xl sm:text-3xl font-bold text-white print:text-lg">
                                                 Relatório de corte — Perfil W
                                             </h2>
-                                            <p className="text-green-100 mt-1">
+                                            <p className="text-green-100 mt-1 print:mt-0 print:text-xs">
                                                 Calculado em{' '}
                                                 {calculated.calculatedAt} ·{' '}
                                                 {
@@ -727,9 +727,9 @@ function CalculatorWProfile() {
                                 </div>
                             </div>
 
-                            <div className="p-6 sm:p-8">
+                            <div className="p-6 sm:p-8 print:p-4">
 
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 print:grid-cols-3 print:gap-2 print:mb-2">
                                 {[
                                     {
                                         label: 'Barras consumidas',
@@ -758,20 +758,20 @@ function CalculatorWProfile() {
                                 ].map((metric) => (
                                     <div
                                         key={metric.label}
-                                        className="bg-sky-50 border-2 border-sky-200 rounded-xl p-4 text-center"
+                                        className="bg-sky-50 border-2 border-sky-200 rounded-xl p-4 text-center print:p-2"
                                     >
                                         <p className="flex items-center justify-center gap-2 text-sm font-medium text-sky-900">
                                             <span className="w-2 h-2 bg-sky-500 rounded-full"></span>
                                             {metric.label}
                                         </p>
-                                        <p className="mt-2 text-lg font-bold text-sky-700 wrap-break-word">
+                                        <p className="mt-2 text-lg font-bold text-sky-700 wrap-break-word print:mt-1 print:text-base">
                                             {metric.value}
                                         </p>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-4 text-sm text-steel-700 mb-6">
+                            <div className="flex flex-wrap items-center gap-4 text-sm text-steel-700 mb-6 print:mb-3 print:text-xs">
                                 <span className="flex items-center gap-2">
                                     <span className="inline-block h-3 w-6 rounded bg-sky-500" />
                                     Peça pedida
@@ -786,7 +786,7 @@ function CalculatorWProfile() {
                                 </span>
                             </div>
 
-                            <div className="space-y-4">
+                            <div className="space-y-4 print:space-y-3">
                                 {result.profiles.map((profile) => (
                                     <ProfileResultView
                                         key={profile.profile.id}

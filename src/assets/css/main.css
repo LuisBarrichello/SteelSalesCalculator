@@ -51,6 +51,16 @@
     .no-print {
         display: none !important;
     }
+
+    /* Sensible A4 margins for every calculator report; headers, footers,
+       forms and buttons already hide themselves with print:hidden. */
+    @page {
+        margin: 10mm;
+    }
+
+    body {
+        background: #fff;
+    }
 }
 
 a {

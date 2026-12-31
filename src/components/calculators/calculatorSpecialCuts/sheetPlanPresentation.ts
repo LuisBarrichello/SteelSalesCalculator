@@ -3,20 +3,22 @@ import type { PlacedPiece, Remnant } from './nesting';
 /**
  * Presentation rules for the visual cutting plan.
  *
- * Green is reserved for reusable remnants. Piece colors deliberately avoid
- * green/teal so a small solid piece can never be mistaken for a remnant.
+ * Green is reserved for reusable remnants. Pieces use a restrained
+ * slate/blue-gray scale (varying only in lightness) so the plan reads as a
+ * professional production drawing and a small solid piece can never be
+ * mistaken for a remnant.
  */
 export const PIECE_COLORS = [
-    '#93c5fd',
-    '#fca5a5',
-    '#fcd34d',
-    '#c4b5fd',
-    '#f9a8d4',
-    '#fdba74',
-    '#a5b4fc',
-    '#fde68a',
-    '#fda4af',
-    '#7dd3fc',
+    '#cbd5e1',
+    '#b6c4d6',
+    '#a8b8c8',
+    '#d3dbe4',
+    '#9fb0c3',
+    '#c2cdd9',
+    '#8fa3b8',
+    '#dbe2ea',
+    '#b9c7d4',
+    '#a3b5c9',
 ] as const;
 
 export const REMNANT_FILL = '#dcfce7';

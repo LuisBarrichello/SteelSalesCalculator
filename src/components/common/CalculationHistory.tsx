@@ -31,12 +31,12 @@ export function CalculationHistory({
         <>
             {/* Overlay */}
             <div
-                className="cursor-pointer fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in"
+                className="cursor-pointer fixed inset-0 bg-black bg-opacity-50 z-40 animate-fade-in print:hidden"
                 onClick={onClose}
             />
 
             {/* Sidebar */}
-            <div className="fixed right-0 top-0 bottom-0 w-full sm:w-96 bg-white shadow-2xl z-50 animate-slide-in-right overflow-hidden flex flex-col">
+            <div className="fixed right-0 top-0 bottom-0 w-full sm:w-96 bg-white shadow-2xl z-50 animate-slide-in-right overflow-hidden flex flex-col print:hidden">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-6 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">

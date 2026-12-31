@@ -281,10 +281,10 @@ function CalculatorSpecialCuts() {
     const isCustomThickness = form.thicknessSelection === 'custom';
 
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col print:min-h-0">
             <Header />
-            <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8">
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <main className="grow bg-linear-to-br from-steel-50 to-primary-50 py-8 print:bg-none print:py-0">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 print:max-w-none print:px-0">
                     <div className="mb-4 flex justify-end print:hidden">
                         <button
                             type="button"
@@ -308,7 +308,7 @@ function CalculatorSpecialCuts() {
                         aria-label="Dados do corte"
                         className="print:hidden bg-white rounded-2xl shadow-xl overflow-hidden mb-6"
                     >
-                        <div className="bg-linear-to-r from-rose-600 to-red-700 px-6 py-8 sm:px-8">
+                        <div className="bg-linear-to-r from-steel-700 to-steel-900 px-6 py-8 sm:px-8">
                             <div className="flex items-center gap-3">
                                 <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
                                     <Scissors className="w-8 h-8 text-white" />
@@ -317,7 +317,7 @@ function CalculatorSpecialCuts() {
                                     <h1 className="text-3xl font-bold text-white">
                                         Cortes Especiais
                                     </h1>
-                                    <p className="text-rose-100 mt-1">
+                                    <p className="text-steel-300 mt-1">
                                         Quantas chapas, como as placas se
                                         distribuem, aproveitamento, sobras e
                                         plano de corte.
@@ -457,8 +457,8 @@ function CalculatorSpecialCuts() {
                         </div>
 
                         <div>
-                        <h2 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
-                            <div className="w-1 h-6 bg-rose-500 rounded-full"></div>
+                        <h2 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2 print:mb-2 print:text-sm">
+                            <div className="w-1 h-6 bg-steel-600 rounded-full print:h-4"></div>
                             Peças
                         </h2>
                         <div className="space-y-4">
@@ -603,18 +603,18 @@ function CalculatorSpecialCuts() {
                                     pieces: [...current.pieces, newPiece()],
                                 }))
                             }
-                            className="cursor-pointer mt-4 flex items-center gap-2 px-4 py-2 border-2 border-dashed border-steel-300 rounded-lg text-steel-700 hover:border-rose-500 hover:bg-rose-50 hover:text-rose-700 transition-colors"
+                            className="cursor-pointer mt-4 flex items-center gap-2 px-4 py-2 border-2 border-dashed border-steel-300 rounded-lg text-steel-700 hover:border-steel-500 hover:bg-steel-50 hover:text-steel-900 transition-colors"
                         >
                             <Plus className="w-5 h-5" />
                             Adicionar peça
                         </button>
                         </div>
 
-                        <details className="border border-amber-200 bg-amber-50 rounded-lg p-4">
-                            <summary className="cursor-pointer font-medium text-amber-900">
+                        <details className="border border-steel-200 bg-steel-50 rounded-lg p-4">
+                            <summary className="cursor-pointer font-medium text-steel-900">
                                 Premissas avançadas (validar com o PCP/produção)
                             </summary>
-                            <p className="mt-2 text-sm text-amber-800">
+                            <p className="mt-2 text-sm text-steel-600">
                                 Kerf, margem de borda, rotação e tamanho mínimo
                                 de sobra ainda não foram confirmados. Os valores
                                 abaixo são premissas editáveis e aparecem no
@@ -716,20 +716,20 @@ function CalculatorSpecialCuts() {
                         <section
                             ref={resultRef}
                             aria-label="Resultado e relatório de produção"
-                            className="bg-white rounded-2xl shadow-xl overflow-hidden"
+                            className="bg-white rounded-2xl shadow-xl overflow-hidden print:rounded-none print:shadow-none"
                         >
-                            <div className="bg-linear-to-r from-green-600 to-emerald-700 px-6 py-8 sm:px-8">
+                            <div className="bg-linear-to-r from-steel-800 to-steel-900 px-6 py-8 sm:px-8 print:px-4 print:py-3">
                                 <div className="flex flex-wrap items-center justify-between gap-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                                            <Scissors className="w-8 h-8 text-white" />
+                                        <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm print:p-2">
+                                            <Scissors className="w-8 h-8 text-white print:h-5 print:w-5" />
                                         </div>
                                         <div>
-                                            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                                            <h2 className="text-2xl sm:text-3xl font-bold text-white print:text-lg">
                                                 Relatório de produção — Cortes
                                                 Especiais
                                             </h2>
-                                            <p className="text-green-100 mt-1">
+                                            <p className="text-steel-300 mt-1 print:mt-0 print:text-xs">
                                                 Calculado em{' '}
                                                 {result.calculatedAt}
                                             </p>
@@ -738,7 +738,7 @@ function CalculatorSpecialCuts() {
                                     <button
                                         type="button"
                                         onClick={() => window.print()}
-                                        className="cursor-pointer print:hidden flex items-center gap-2 px-4 py-2 bg-white text-green-800 font-medium rounded-lg shadow-sm hover:bg-green-50 transition-colors"
+                                        className="cursor-pointer print:hidden flex items-center gap-2 px-4 py-2 bg-white text-steel-900 font-medium rounded-lg shadow-sm hover:bg-steel-100 transition-colors"
                                     >
                                         <Printer className="w-5 h-5" />
                                         Imprimir relatório
@@ -746,48 +746,48 @@ function CalculatorSpecialCuts() {
                                 </div>
                             </div>
 
-                            <div className="p-6 sm:p-8">
+                            <div className="p-6 sm:p-8 print:p-4">
 
-                            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-sm">
-                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
-                                    <dt className="text-rose-900 font-medium">Material</dt>
-                                    <dd className="font-bold text-rose-700">
+                            <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-sm print:grid-cols-4 print:gap-2 print:mb-2 print:text-xs">
+                                <div className="bg-steel-50 border border-steel-200 rounded-lg p-3 print:p-2">
+                                    <dt className="text-steel-500 font-medium">Material</dt>
+                                    <dd className="font-bold text-steel-900">
                                         {MATERIAL_LABELS[resultForm.material]}
                                     </dd>
                                 </div>
-                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
-                                    <dt className="text-rose-900 font-medium">
+                                <div className="bg-steel-50 border border-steel-200 rounded-lg p-3 print:p-2">
+                                    <dt className="text-steel-500 font-medium">
                                         Espessura
                                     </dt>
-                                    <dd className="font-bold text-rose-700">
+                                    <dd className="font-bold text-steel-900">
                                         {formatNumber(resultForm.thicknessMm)}{' '}
                                         mm
                                     </dd>
                                 </div>
-                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
-                                    <dt className="text-rose-900 font-medium">Chapa</dt>
-                                    <dd className="font-bold text-rose-700">
+                                <div className="bg-steel-50 border border-steel-200 rounded-lg p-3 print:p-2">
+                                    <dt className="text-steel-500 font-medium">Chapa</dt>
+                                    <dd className="font-bold text-steel-900">
                                         {result.nesting.sheetSize.label}
                                         {resultForm.sheetChoice === 'auto'
                                             ? ' (automático)'
                                             : ''}
                                     </dd>
                                 </div>
-                                <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
-                                    <dt className="text-rose-900 font-medium">Processo</dt>
-                                    <dd className="font-bold text-rose-700">
+                                <div className="bg-steel-50 border border-steel-200 rounded-lg p-3 print:p-2">
+                                    <dt className="text-steel-500 font-medium">Processo</dt>
+                                    <dd className="font-bold text-steel-900">
                                         {result.process.label}
                                     </dd>
                                 </div>
                             </dl>
-                            <p className="text-sm text-steel-600 mb-4">
+                            <p className="text-sm text-steel-600 mb-4 print:mb-2 print:text-xs">
                                 {result.process.reason}
                             </p>
 
                             {result.nesting.unplaced.length > 0 && (
                                 <div
                                     role="alert"
-                                    className="mb-4 border border-red-200 bg-red-50 text-red-800 rounded-lg p-4"
+                                    className="mb-4 border border-red-200 bg-red-50 text-red-800 rounded-lg p-4 print:mb-2 print:p-2 print:text-xs"
                                 >
                                     <p className="font-semibold">
                                         Peças que não couberam:
@@ -803,7 +803,7 @@ function CalculatorSpecialCuts() {
                                 </div>
                             )}
                             {result.nesting.warnings.length > 0 && (
-                                <div className="mb-4 border border-amber-200 bg-amber-50 text-amber-900 rounded-lg p-4">
+                                <div className="mb-4 border border-amber-200 bg-amber-50 text-amber-900 rounded-lg p-4 print:mb-2 print:p-2 print:text-xs">
                                     <ul className="list-disc list-inside">
                                         {result.nesting.warnings.map(
                                             (warning) => (
@@ -814,7 +814,7 @@ function CalculatorSpecialCuts() {
                                 </div>
                             )}
 
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 print:grid-cols-4 print:gap-2 print:mb-2">
                                 {[
                                     {
                                         label: 'Chapas necessárias',
@@ -853,19 +853,19 @@ function CalculatorSpecialCuts() {
                                 ].map((metric) => (
                                     <div
                                         key={metric.label}
-                                        className="bg-rose-50 border-2 border-rose-200 rounded-xl p-4 text-center"
+                                        className="bg-white border border-steel-200 rounded-xl p-4 text-center print:p-2"
                                     >
-                                        <p className="flex items-center justify-center gap-2 text-sm font-medium text-rose-900">
-                                            <span className="w-2 h-2 bg-rose-500 rounded-full shrink-0"></span>
+                                        <p className="flex items-center justify-center gap-2 text-sm font-medium text-steel-600 print:text-xs">
+                                            <span className="w-2 h-2 bg-steel-500 rounded-full shrink-0"></span>
                                             {metric.label}
                                         </p>
-                                        <p className="mt-2 text-xl font-bold text-rose-700 wrap-break-word">
+                                        <p className="mt-2 text-xl font-bold text-steel-900 wrap-break-word print:mt-1 print:text-base">
                                             {metric.value}
                                         </p>
                                     </div>
                                 ))}
                             </div>
-                            <p className="text-sm text-steel-500 mb-6">
+                            <p className="text-sm text-steel-500 mb-6 print:mb-3 print:text-xs">
                                 Peso calculado com{' '}
                                 {formatNumber(result.weight.kgPerM2)} kg/m² (
                                 {result.weight.source === 'tabela'
@@ -874,12 +874,12 @@ function CalculatorSpecialCuts() {
                                 ).
                             </p>
 
-                            <h3 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
-                                <div className="w-1 h-6 bg-rose-500 rounded-full"></div>
+                            <h3 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2 print:mb-2 print:text-sm">
+                                <div className="w-1 h-6 bg-steel-600 rounded-full print:h-4"></div>
                                 Peças solicitadas
                             </h3>
-                            <div className="overflow-x-auto mb-6">
-                                <table className="w-full text-sm">
+                            <div className="overflow-x-auto mb-6 print:mb-3 print:overflow-visible">
+                                <table className="w-full text-sm print:text-xs print:[&_td]:py-1 print:[&_th]:py-1">
                                     <thead>
                                         <tr className="text-left text-sm font-semibold text-steel-700 border-b-2 border-steel-200">
                                             <th className="py-2 pr-3">Peça</th>
@@ -924,11 +924,11 @@ function CalculatorSpecialCuts() {
                                 </table>
                             </div>
 
-                            <h3 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2">
-                                <div className="w-1 h-6 bg-rose-500 rounded-full"></div>
+                            <h3 className="text-lg font-semibold text-steel-900 mb-4 flex items-center gap-2 print:mb-2 print:text-sm">
+                                <div className="w-1 h-6 bg-steel-600 rounded-full print:h-4"></div>
                                 Premissas do cálculo
                             </h3>
-                            <ul className="list-disc list-inside text-sm text-steel-600 mb-6">
+                            <ul className="list-disc list-inside text-sm text-steel-600 mb-6 print:mb-3 print:text-xs">
                                 <li>
                                     Kerf/perda de corte:{' '}
                                     {formatNumber(resultForm.options.kerfMm, 1)}{' '}
@@ -965,7 +965,7 @@ function CalculatorSpecialCuts() {
                                 </li>
                             </ul>
 
-                            <div className="space-y-8">
+                            <div className="space-y-8 print:space-y-4">
                                 {result.nesting.sheets.map((plan) => (
                                     <div
                                         key={plan.sheetIndex}
