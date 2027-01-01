@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react';
+import { parseDecimalInput } from '../../../utils/parseNumberInput';
+
 interface FormInputProps {
     label: string;
     type?: 'text' | 'number' | 'select';
@@ -11,6 +14,7 @@ interface FormInputProps {
     required?: boolean;
     children?: React.ReactNode;
     disabled?: boolean;
+    inputMode?: 'decimal' | 'numeric';
 }
 
 export function FormInput({
@@ -25,7 +29,29 @@ export function FormInput({
     required,
     children,
     disabled,
+    inputMode,
 }: FormInputProps) {
+    // Numeric fields keep the typed text locally so intermediate states
+    // like "4," survive while the seller types; the parent receives the
+    // raw text and parses it with parseDecimalInput. The display syncs
+    // when the value changes from outside (history restore, reset).
+    const [text, setText] = useState(() =>
+        typeof value === 'number' && Number.isFinite(value)
+            ? String(value).replace('.', ',')
+            : String(value ?? ''),
+    );
+    useEffect(() => {
+        if (type !== 'number') return;
+        setText((previous) => {
+            if (typeof value === 'number') {
+                if (!Number.isFinite(value)) return previous;
+                return parseDecimalInput(previous) === value
+                    ? previous
+                    : String(value).replace('.', ',');
+            }
+            return value === '' ? '' : previous;
+        });
+    }, [type, value]);
     const baseInputClasses = `
         w-full px-4 py-3 rounded-lg border-2 transition-all
         bg-white disabled:bg-steel-50 disabled:cursor-not-allowed
@@ -54,9 +80,17 @@ export function FormInput({
                 </select>
             ) : (
                 <input
-                    type={type}
-                    value={value}
-                    onChange={(e) => onChange(e.target.value)}
+                    type={type === 'number' ? 'text' : type}
+                    inputMode={
+                        type === 'number'
+                            ? (inputMode ?? 'decimal')
+                            : undefined
+                    }
+                    value={type === 'number' ? text : value}
+                    onChange={(e) => {
+                        if (type === 'number') setText(e.target.value);
+                        onChange(e.target.value);
+                    }}
                     min={min}
                     step={step}
                     className={baseInputClasses}

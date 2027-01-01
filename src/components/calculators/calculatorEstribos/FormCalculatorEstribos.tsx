@@ -10,6 +10,7 @@ import { handleCalculation } from './HandleCalculation';
 import { FormData, ResultInterface } from './CalculatorEstribos';
 import { FormInput } from '../../common/forms/FormInput';
 import { Button } from '../../common/buttons/Button';
+import { parseDecimalInputOrNaN } from '../../../utils/parseNumberInput';
 
 interface FormProps {
     setResult: (result: ResultInterface) => void;
@@ -38,7 +39,7 @@ function FormCalculatorEstribos({
             const indexSide = field.split('_')[1];
             const sides = {
                 ...formData.lengthSides,
-                [indexSide]: Number(value),
+                [indexSide]: parseDecimalInputOrNaN(String(value)),
             };
             setFormData((prevState: FormData) => ({
                 ...prevState,
@@ -166,9 +167,10 @@ function FormCalculatorEstribos({
                     <FormInput
                         label="Quantidade Total de Estribos"
                         type="number"
+                        inputMode="numeric"
                         value={formData.quantityTotal}
                         onChange={(value) =>
-                            handleInputChange('quantityTotal', Number(value))
+                            handleInputChange('quantityTotal', parseDecimalInputOrNaN(value))
                         }
                         min={1}
                         error={formData.quantityTotal === 0}

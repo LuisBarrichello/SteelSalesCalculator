@@ -3,6 +3,7 @@ import { Grid3x3, Calculator } from 'lucide-react';
 import { FormInput } from '../../common/forms/FormInput';
 import { Button } from '../../common/buttons/Button';
 import { SapatasFormData } from './CalculatorSapatas';
+import { parseDecimalInputOrNaN } from '../../../utils/parseNumberInput';
 
 interface FormProps {
     formData: SapatasFormData;
@@ -50,7 +51,7 @@ function FormCalculatorSapatas({
                             type="number"
                             value={formData.width}
                             onChange={(val) =>
-                                handleInputChange('width', Number(val))
+                                handleInputChange('width', parseDecimalInputOrNaN(val))
                             }
                             min={1}
                             error={formData.width < 0}
@@ -62,7 +63,7 @@ function FormCalculatorSapatas({
                             type="number"
                             value={formData.length}
                             onChange={(val) =>
-                                handleInputChange('length', Number(val))
+                                handleInputChange('length', parseDecimalInputOrNaN(val))
                             }
                             min={1}
                             error={formData.length < 0}
@@ -74,7 +75,7 @@ function FormCalculatorSapatas({
                             type="number"
                             value={formData.height}
                             onChange={(val) =>
-                                handleInputChange('height', Number(val))
+                                handleInputChange('height', parseDecimalInputOrNaN(val))
                             }
                             min={1}
                             error={formData.height < 0}
@@ -93,11 +94,12 @@ function FormCalculatorSapatas({
                         <FormInput
                             label="Quantidade de Sapatas"
                             type="number"
+                            inputMode="numeric"
                             value={formData.quantityOfSapatas}
                             onChange={(val) =>
                                 handleInputChange(
                                     'quantityOfSapatas',
-                                    Number(val),
+                                    parseDecimalInputOrNaN(val),
                                 )
                             }
                             min={1}
@@ -108,11 +110,12 @@ function FormCalculatorSapatas({
                         <FormInput
                             label="Ferros por Sapata"
                             type="number"
+                            inputMode="numeric"
                             value={formData.ironBarsPerSapata}
                             onChange={(val) =>
                                 handleInputChange(
                                     'ironBarsPerSapata',
-                                    Number(val),
+                                    parseDecimalInputOrNaN(val),
                                 )
                             }
                             min={1}
@@ -125,7 +128,7 @@ function FormCalculatorSapatas({
                             type="select"
                             value={formData.gauge}
                             onChange={(val) =>
-                                handleInputChange('gauge', Number(val))
+                                handleInputChange('gauge', parseDecimalInputOrNaN(val))
                             }
                             required>
                             <option value="4.2">4.2 mm</option>

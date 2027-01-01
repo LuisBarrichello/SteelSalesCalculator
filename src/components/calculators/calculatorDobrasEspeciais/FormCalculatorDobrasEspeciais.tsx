@@ -8,6 +8,7 @@ import {
     THICKNESSES,
 } from './HandleCalculation';
 import { formatNumber } from '../../../utils/formatNumber';
+import { parseDecimalInputOrNaN } from '../../../utils/parseNumberInput';
 
 interface Props {
     formData: BendingFormData;
@@ -233,7 +234,7 @@ export default function FormCalculatorDobrasEspeciais({
                             label="Espessura da Chapa (mm)"
                             type="select"
                             value={formData.thickness}
-                            onChange={(v) => set('thickness', Number(v))}
+                            onChange={(v) => set('thickness', parseDecimalInputOrNaN(v))}
                             required>
                             {THICKNESSES.map((t) => (
                                 <option key={t} value={t}>
@@ -245,7 +246,7 @@ export default function FormCalculatorDobrasEspeciais({
                             label="Comprimento da Barra (m)"
                             type="number"
                             value={formData.length || ''}
-                            onChange={(v) => set('length', Number(v))}
+                            onChange={(v) => set('length', parseDecimalInputOrNaN(v))}
                             min={0.1}
                             step="0.01"
                             error={formData.length > 6}
@@ -255,8 +256,9 @@ export default function FormCalculatorDobrasEspeciais({
                         <FormInput
                             label="Quantidade de Barras"
                             type="number"
+                            inputMode="numeric"
                             value={formData.quantity || ''}
-                            onChange={(v) => set('quantity', Number(v))}
+                            onChange={(v) => set('quantity', parseDecimalInputOrNaN(v))}
                             min={1}
                             error={formData.quantity <= 0}
                             errorMessage="Deve ser maior que zero"
@@ -278,7 +280,7 @@ export default function FormCalculatorDobrasEspeciais({
                                     label="Lado 1 — L1 (mm)"
                                     type="number"
                                     value={formData.L1 || ''}
-                                    onChange={(v) => set('L1', Number(v))}
+                                    onChange={(v) => set('L1', parseDecimalInputOrNaN(v))}
                                     min={1}
                                     required
                                 />
@@ -286,7 +288,7 @@ export default function FormCalculatorDobrasEspeciais({
                                     label="Lado 2 — L2 (mm)"
                                     type="number"
                                     value={formData.L2 || ''}
-                                    onChange={(v) => set('L2', Number(v))}
+                                    onChange={(v) => set('L2', parseDecimalInputOrNaN(v))}
                                     min={1}
                                     required
                                 />
@@ -297,7 +299,7 @@ export default function FormCalculatorDobrasEspeciais({
                                     label="Base — B (mm)"
                                     type="number"
                                     value={formData.B || ''}
-                                    onChange={(v) => set('B', Number(v))}
+                                    onChange={(v) => set('B', parseDecimalInputOrNaN(v))}
                                     min={1}
                                     required
                                 />
@@ -305,7 +307,7 @@ export default function FormCalculatorDobrasEspeciais({
                                     label="Altura dos Lados — A (mm)"
                                     type="number"
                                     value={formData.A || ''}
-                                    onChange={(v) => set('A', Number(v))}
+                                    onChange={(v) => set('A', parseDecimalInputOrNaN(v))}
                                     min={1}
                                     required
                                 />
@@ -314,7 +316,7 @@ export default function FormCalculatorDobrasEspeciais({
                                         label="Flange — a (mm)"
                                         type="number"
                                         value={formData.a || ''}
-                                        onChange={(v) => set('a', Number(v))}
+                                        onChange={(v) => set('a', parseDecimalInputOrNaN(v))}
                                         min={1}
                                         required
                                     />
