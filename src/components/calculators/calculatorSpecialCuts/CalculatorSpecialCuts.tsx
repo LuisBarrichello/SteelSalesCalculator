@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
     Calculator,
     History,
@@ -17,6 +17,10 @@ import {
     useCalculationHistory,
 } from '../../../hooks/useCalculationHistory';
 import { formatNumber } from '../../../utils/formatNumber';
+import {
+    parseDecimalInput,
+    parseDecimalInputOrNaN,
+} from '../../../utils/parseNumberInput';
 import {
     calculateNesting,
     DEFAULT_NESTING_OPTIONS,
@@ -103,6 +107,19 @@ function NumberField({
     required,
     onChange,
 }: NumberFieldProps) {
+    // Keep the typed text locally so "4," survives while typing; sync
+    // when the value changes from outside (history restore, reset).
+    const [text, setText] = useState(() =>
+        Number.isFinite(value) ? String(value).replace('.', ',') : '',
+    );
+    useEffect(() => {
+        setText((previous) => {
+            if (!Number.isFinite(value)) return previous;
+            return parseDecimalInput(previous) === value
+                ? previous
+                : String(value).replace('.', ',');
+        });
+    }, [value]);
     return (
         <div>
             <label htmlFor={id} className={labelClass}>
@@ -111,13 +128,16 @@ function NumberField({
             </label>
             <input
                 id={id}
-                type="number"
-                inputMode="decimal"
+                type="text"
+                inputMode={step === '1' ? 'numeric' : 'decimal'}
                 className={inputClass}
-                value={Number.isFinite(value) ? value : ''}
+                value={text}
                 step={step ?? 'any'}
                 min={min ?? '0'}
-                onChange={(event) => onChange(event.target.valueAsNumber)}
+                onChange={(event) => {
+                    setText(event.target.value);
+                    onChange(parseDecimalInputOrNaN(event.target.value));
+                }}
             />
         </div>
     );

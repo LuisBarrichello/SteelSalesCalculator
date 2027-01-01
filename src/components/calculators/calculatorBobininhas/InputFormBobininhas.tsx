@@ -2,6 +2,7 @@ import { Package, Ruler, Scissors } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '../../common/buttons/Button';
 import { FormInput } from '../../common/forms/FormInput';
+import { parseDecimalInputOrNaN } from '../../../utils/parseNumberInput';
 
 interface FormState {
     thickness: number;
@@ -114,9 +115,10 @@ function InputFormBobininhas({
                     <FormInput
                         label="Quantidade de Bobininhas"
                         type="number"
+                        inputMode="numeric"
                         value={formState.quantityOfCoil}
                         onChange={(value) =>
-                            handleInputChange('quantityOfCoil', Number(value))
+                            handleInputChange('quantityOfCoil', parseDecimalInputOrNaN(value))
                         }
                         min={1}
                         error={formState.quantityOfCoil <= 0}
@@ -129,7 +131,7 @@ function InputFormBobininhas({
                         type="number"
                         value={formState.quantityOfMeters}
                         onChange={(value) =>
-                            handleInputChange('quantityOfMeters', value)
+                            handleInputChange('quantityOfMeters', parseDecimalInputOrNaN(value))
                         }
                         min={15}
                         error={formState.quantityOfMeters < 15}
@@ -184,11 +186,12 @@ function InputFormBobininhas({
                         <FormInput
                             label="Quantidade de Cortes"
                             type="number"
+                            inputMode="numeric"
                             value={formState.quantityOfCuts}
                             onChange={(value) =>
                                 handleInputChange(
                                     'quantityOfCuts',
-                                    Number(value),
+                                    parseDecimalInputOrNaN(value),
                                 )
                             }
                             min={2}
@@ -212,7 +215,7 @@ function InputFormBobininhas({
                                         onChange={(value) =>
                                             handleInputChange(
                                                 `cutWidth_${index}`,
-                                                Number(value),
+                                                parseDecimalInputOrNaN(value),
                                             )
                                         }
                                         min={100}

@@ -7,6 +7,18 @@ import {
     Circle,
 } from 'lucide-react';
 import { Button } from '../../common/buttons/Button';
+import {
+    INVALID_NUMBER_MESSAGE,
+    parseDecimalInputOrNaN,
+} from '../../../utils/parseNumberInput';
+
+// react-hook-form field options: accept "4,5" and "4.5", reject text
+// with a clear Portuguese message, and never turn empty into zero.
+const decimalField = {
+    setValueAs: (value: string) => parseDecimalInputOrNaN(value),
+    validate: (value: number | undefined) =>
+        Number.isFinite(value) || INVALID_NUMBER_MESSAGE,
+};
 
 interface dataColunas {
     numberOfColumns: number;
@@ -96,7 +108,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span className="text-red-500">*</span>
                             </label>
                             <input
-                                type="number"
+                                type="text"
+                                inputMode="numeric"
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                     errors.numberOfColumns
                                         ? 'border-red-300'
@@ -105,6 +118,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 {...register('numberOfColumns', {
                                     required: true,
                                     min: 1,
+                                    ...decimalField,
                                 })}
                             />
                             {errors.numberOfColumns && (
@@ -120,7 +134,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span className="text-red-500">*</span>
                             </label>
                             <input
-                                type="number"
+                                type="text"
+                                inputMode="numeric"
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                     errors.numberOfIronBars
                                         ? 'border-red-300'
@@ -129,6 +144,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 {...register('numberOfIronBars', {
                                     required: true,
                                     min: 3,
+                                    ...decimalField,
                                 })}
                             />
                             {errors.numberOfIronBars && (
@@ -144,8 +160,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span className="text-red-500">*</span>
                             </label>
                             <input
-                                type="number"
-                                step="0.01"
+                                type="text"
+                                inputMode="decimal"
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                     errors.metersOfColumns
                                         ? 'border-red-300'
@@ -154,6 +170,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 {...register('metersOfColumns', {
                                     required: true,
                                     min: 0.01,
+                                    ...decimalField,
                                 })}
                             />
                             {errors.metersOfColumns && (
@@ -169,8 +186,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span className="text-red-500">*</span>
                             </label>
                             <input
-                                type="number"
-                                step="0.01"
+                                type="text"
+                                inputMode="decimal"
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                     errors.metersHaveStirrup
                                         ? 'border-red-300'
@@ -179,6 +196,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 {...register('metersHaveStirrup', {
                                     required: true,
                                     min: 1,
+                                    ...decimalField,
                                 })}
                             />
                             {errors.metersHaveStirrup && (
@@ -219,7 +237,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span className="text-red-500">*</span>
                             </label>
                             <input
-                                type="number"
+                                type="text"
+                                inputMode="numeric"
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                     errors.stirrupSpacing
                                         ? 'border-red-300'
@@ -228,6 +247,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 {...register('stirrupSpacing', {
                                     required: true,
                                     min: 1,
+                                    ...decimalField,
                                 })}
                             />
                             {errors.stirrupSpacing && (
@@ -287,8 +307,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         <span className="text-red-500">*</span>
                                     </label>
                                     <input
-                                        type="number"
-                                        step="0.1"
+                                        type="text"
+                                        inputMode="decimal"
                                         className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                             errors.stirrupMeasurements
                                                 ?.lengthSides?.length1
@@ -300,6 +320,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                             {
                                                 required: true,
                                                 min: 1,
+                                    ...decimalField,
                                             },
                                         )}
                                     />
@@ -316,8 +337,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         <span className="text-red-500">*</span>
                                     </label>
                                     <input
-                                        type="number"
-                                        step="0.1"
+                                        type="text"
+                                        inputMode="decimal"
                                         className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                             errors.stirrupMeasurements
                                                 ?.lengthSides?.length2
@@ -329,6 +350,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                             {
                                                 required: true,
                                                 min: 1,
+                                    ...decimalField,
                                             },
                                         )}
                                     />
@@ -349,8 +371,8 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                     <span className="text-red-500">*</span>
                                 </label>
                                 <input
-                                    type="number"
-                                    step="0.1"
+                                    type="text"
+                                    inputMode="decimal"
                                     className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
                                         shapeValue === 'circular'
                                             ? errors.stirrupMeasurements
@@ -369,6 +391,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         {
                                             required: true,
                                             min: 1,
+                                    ...decimalField,
                                         },
                                     )}
                                 />
