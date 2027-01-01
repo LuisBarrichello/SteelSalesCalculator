@@ -1,5 +1,9 @@
 import rebarData from "../../../data/rebarData.json" with { type: "json" };
 import type { DataResultColunasInterface } from "./CalculatorColunas";
+import {
+  requirePositive,
+  requirePositiveInteger,
+} from "../../../utils/inputValidation.ts";
 
 type GaugeType = keyof typeof rebarData.weights &
   keyof typeof rebarData.transpasses;
@@ -30,6 +34,40 @@ const requireStirrupGauge = (
     );
   }
   return { weight, overlap };
+};
+
+export const validateColunasInput = (
+  data: DataResultColunasInterface
+): void => {
+  requirePositiveInteger(
+    data.numberOfColumns ?? NaN,
+    "A quantidade de colunas deve ser um número inteiro maior que zero."
+  );
+  requirePositiveInteger(
+    data.numberOfIronBars ?? NaN,
+    "A quantidade de ferros por coluna deve ser um número inteiro maior que zero."
+  );
+  requirePositive(
+    data.metersOfColumns ?? NaN,
+    "Os metros das colunas devem ser maiores que zero."
+  );
+  requirePositive(
+    data.metersHaveStirrup ?? NaN,
+    "Os metros com estribo devem ser maiores que zero."
+  );
+  if ((data.metersHaveStirrup ?? 0) > (data.metersOfColumns ?? 0)) {
+    throw new Error(
+      "Os metros com estribo não podem ser maiores que os metros das colunas."
+    );
+  }
+  requirePositive(
+    data.stirrupSpacing ?? NaN,
+    "O espaçamento dos estribos deve ser maior que zero."
+  );
+  requireBarGaugeWeight(data.gaugeIronBars);
+  requireStirrupGauge(data.stirrupMeasurements?.gauge);
+  // Shape and side measures are validated by
+  // calculatesTheTotalSizeOfOneStirrup, called during the calculation.
 };
 
 export const calculatesTotalNumberOfBars = (
@@ -80,14 +118,21 @@ export const calculatesTheTotalSizeOfOneStirrup = (
   const transpasse =
     requireStirrupGauge(data.stirrupMeasurements?.gauge).overlap * 2;
 
+  const sideMessage =
+    "As medidas dos lados do estribo devem ser maiores que zero.";
   if (shape === "rectangular") {
+    requirePositive(length1, sideMessage);
+    requirePositive(length2, sideMessage);
     sizeOfOneStirrup = length1 * 2 + length2 * 2 + transpasse;
   } else if (shape === "triangular") {
+    requirePositive(length1, sideMessage);
     sizeOfOneStirrup = length1 * 3 + transpasse;
   } else if (shape === "circular") {
+    requirePositive(radius, "O raio do estribo deve ser maior que zero.");
     const pi = Math.PI;
     sizeOfOneStirrup = radius * pi * 2 + transpasse;
   } else if (shape === "square") {
+    requirePositive(length1, sideMessage);
     sizeOfOneStirrup = length1 * 4 + transpasse;
   } else {
     throw new Error(

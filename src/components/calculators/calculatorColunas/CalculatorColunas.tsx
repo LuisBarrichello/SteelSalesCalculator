@@ -8,6 +8,7 @@ import {
     calculatesTotalNumberOfStirrups,
     calculatesTotalWeightOfBars,
     calculatesTotalWeightOfStirrups,
+    validateColunasInput,
 } from './HandleCalculation';
 import ResultsDisplay from './ResultsDisplay';
 import { CalculationHistoryItem, useCalculationHistory } from '../../../hooks/useCalculationHistory';
@@ -88,6 +89,7 @@ function CalculatorColunas() {
 
     const handleFormSubmit = (data: DataResultColunasInterface) => {
         try {
+        validateColunasInput(data);
         const totalNumberOfBars = calculatesTotalNumberOfBars(data);
         const totalWeightOfBars = calculatesTotalWeightOfBars(data);
         const totalNumberOfStirrups = calculatesTotalNumberOfStirrups(data);

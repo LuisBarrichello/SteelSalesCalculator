@@ -2,6 +2,10 @@ import type {
     SapatasFormData,
     SapatasResult,
 } from './CalculatorSapatas';
+import {
+    requirePositive,
+    requirePositiveInteger,
+} from '../../../utils/inputValidation.ts';
 
 const REBAR_WEIGHTS: { [key: number]: number } = {
     4.2: 0.115,
@@ -46,7 +50,7 @@ export const calculateStirrupWeight = (
 
 export const calculateSapatas = (
     formData: SapatasFormData,
-): SapatasResult | null => {
+): SapatasResult => {
     const {
         width,
         length,
@@ -56,14 +60,26 @@ export const calculateSapatas = (
         quantityOfSapatas,
     } = formData;
 
-    if (
-        width <= 0 ||
-        length <= 0 ||
-        height <= 0 ||
-        ironBarsPerSapata <= 0 ||
-        quantityOfSapatas <= 0
-    ) {
-        return null;
+    requirePositive(width, 'A largura da sapata deve ser maior que zero.');
+    requirePositive(
+        length,
+        'O comprimento da sapata deve ser maior que zero.',
+    );
+    // The second direction uses height - 2 cm, so height must exceed 2 cm
+    // for that side to exist.
+    if (!Number.isFinite(height) || height <= 2) {
+        throw new Error('A altura da sapata deve ser maior que 2 cm.');
+    }
+    requirePositiveInteger(
+        ironBarsPerSapata,
+        'A quantidade de ferros por sapata deve ser um número inteiro maior que zero.',
+    );
+    requirePositiveInteger(
+        quantityOfSapatas,
+        'A quantidade de sapatas deve ser um número inteiro maior que zero.',
+    );
+    if (REBAR_WEIGHTS[gauge] === undefined || OVERLAPS[gauge] === undefined) {
+        throw new Error('Bitola inválida. Selecione uma bitola da tabela.');
     }
 
     // Odd bar counts are valid: the bars cross between the two directions,
