@@ -33,10 +33,10 @@ export function Button({
         primary: 'bg-sky-600 text-white hover:bg-sky-700 focus:ring-4 focus:ring-sky-200 shadow-sm',
         secondary: 'bg-steel-600 text-white hover:bg-steel-700 focus:ring-4 focus:ring-steel-200 shadow-sm',
         danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-4 focus:ring-red-200 shadow-sm',
-        ghost: 'bg-transparent text-steel-600 hover:bg-steel-100',
+        ghost: 'bg-transparent text-steel-600 hover:bg-steel-100 focus:outline-none focus:ring-4 focus:ring-steel-200',
         success: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-200 shadow-sm',
-        'outline-success': 'bg-transparent text-emerald-700 border-2 border-emerald-300 hover:bg-emerald-50',
-        outline: 'bg-transparent text-steel-700 border-2 border-steel-200 hover:bg-steel-50',
+        'outline-success': 'bg-transparent text-emerald-700 border-2 border-emerald-300 hover:bg-emerald-50 focus:outline-none focus:ring-4 focus:ring-emerald-200',
+        outline: 'bg-transparent text-steel-700 border-2 border-steel-200 hover:bg-steel-50 focus:outline-none focus:ring-4 focus:ring-steel-200',
         none: '', 
     };
 
