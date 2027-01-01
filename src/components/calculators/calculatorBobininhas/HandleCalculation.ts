@@ -1,3 +1,9 @@
+import {
+    requireNonNegativeInteger,
+    requirePositive,
+    requirePositiveInteger,
+} from '../../../utils/inputValidation.ts';
+
 interface MaterialItem {
     thickness: string;
     weight: number;
@@ -51,6 +57,19 @@ export const handleCalculation = (
             cuts,
         } = formState;
 
+        requirePositive(
+            quantityOfMeters,
+            'A quantidade de metros deve ser maior que zero.',
+        );
+        requirePositiveInteger(
+            quantityOfCoil,
+            'A quantidade de bobinas deve ser um número inteiro maior que zero.',
+        );
+        requireNonNegativeInteger(
+            quantityOfCuts,
+            'A quantidade de cortes deve ser um número inteiro maior ou igual a zero.',
+        );
+
         const selectedMaterial = findSelectedMaterial(
             dataCoil,
             qualityOfMaterial,
@@ -79,9 +98,19 @@ export const handleCalculation = (
         }
 
         if (quantityOfCuts !== 0) {
-            const widthCoil =
-                cuts &&
-                Object.values(cuts).reduce((acc, cut) => acc + cut, 0);
+            const cutWidths = cuts ? Object.values(cuts) : [];
+            if (cutWidths.length !== quantityOfCuts) {
+                throw new Error(
+                    'Informe a largura de todos os cortes selecionados.',
+                );
+            }
+            cutWidths.forEach((cut) =>
+                requirePositive(
+                    cut,
+                    'A largura de cada corte deve ser maior que zero.',
+                ),
+            );
+            const widthCoil = cutWidths.reduce((acc, cut) => acc + cut, 0);
 
             if (widthCoil !== 1200) {
                 throw new Error(

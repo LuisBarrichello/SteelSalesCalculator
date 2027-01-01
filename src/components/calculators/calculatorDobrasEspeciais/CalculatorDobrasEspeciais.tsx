@@ -51,7 +51,17 @@ function CalculatorDobrasEspeciais() {
         useCalculationHistory('dobras');
 
     const handleSubmit = () => {
-        const res = handleCalculation(formData);
+        let res;
+        try {
+            res = handleCalculation(formData);
+        } catch (error) {
+            window.alert(
+                error instanceof Error
+                    ? error.message
+                    : 'Dados inválidos para o cálculo. Verifique os campos e tente novamente.',
+            );
+            return;
+        }
         setResult(res);
 
         const dimStr =

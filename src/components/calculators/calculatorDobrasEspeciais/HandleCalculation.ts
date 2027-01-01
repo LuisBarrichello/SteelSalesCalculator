@@ -1,3 +1,8 @@
+import {
+    requirePositive,
+    requirePositiveInteger,
+} from '../../../utils/inputValidation.ts';
+
 export type ProfileType = 'udc' | 'enrijecido' | 'cartola' | 'l';
 
 export interface BendingFormData {
@@ -52,6 +57,41 @@ const DISCOUNT_FACTOR: Record<ProfileType, number> = {
 export function handleCalculation(form: BendingFormData): BendingResult {
     const { profileType, thickness, length, quantity, B, A, a, L1, L2 } = form;
 
+    if (!(profileType in DISCOUNT_FACTOR)) {
+        throw new Error(
+            'Tipo de perfil inválido. Selecione UDC, Perfil Enrijecido, Cartola ou L (Cantoneira).',
+        );
+    }
+    if (!THICKNESSES.includes(thickness)) {
+        throw new Error(
+            'Espessura inválida. Selecione uma espessura da tabela.',
+        );
+    }
+    requirePositive(length, 'O comprimento deve ser maior que zero.');
+    if (length > 6) {
+        throw new Error('Comprimento máximo: 6 metros.');
+    }
+    requirePositiveInteger(
+        quantity,
+        'A quantidade deve ser um número inteiro maior que zero.',
+    );
+    if (profileType === 'l') {
+        requirePositive(L1, 'A medida L1 deve ser maior que zero.');
+        requirePositive(L2, 'A medida L2 deve ser maior que zero.');
+    } else {
+        requirePositive(B, 'A medida da base (B) deve ser maior que zero.');
+        requirePositive(
+            A,
+            'A medida dos lados (A) deve ser maior que zero.',
+        );
+        if (profileType === 'enrijecido' || profileType === 'cartola') {
+            requirePositive(
+                a,
+                'A medida da flange (a) deve ser maior que zero.',
+            );
+        }
+    }
+
     // Peso/m² de chapa de aço = espessura(mm) × 7,85 kg/m²
     const weightPerM2 = Math.ceil(thickness * 7.85);
     const discount = DISCOUNT_FACTOR[profileType] * thickness;
@@ -73,6 +113,11 @@ export function handleCalculation(form: BendingFormData): BendingResult {
     }
 
     const developedWidth = grossWidth - discount;
+    if (!(developedWidth > 0)) {
+        throw new Error(
+            'As medidas do perfil são pequenas demais para a espessura selecionada. Verifique as medidas e a espessura.',
+        );
+    }
     // Fórmula manual: (largura_mm × PESO/m² × length_m) / 1000 = kg/barra
     const unitWeight = (developedWidth * weightPerM2 * length) / 1000;
     const totalWeight = unitWeight * quantity;

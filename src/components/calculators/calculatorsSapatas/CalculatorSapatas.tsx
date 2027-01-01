@@ -60,9 +60,15 @@ function CalculatorSapatas() {
     };
 
     const handleSubmit = () => {
-        const newResult = calculateSapatas(formData);
-
-        if (!newResult) {
+        let newResult;
+        try {
+            newResult = calculateSapatas(formData);
+        } catch (error) {
+            window.alert(
+                error instanceof Error
+                    ? error.message
+                    : 'Dados inválidos para o cálculo. Verifique os campos e tente novamente.',
+            );
             return;
         }
 

@@ -97,7 +97,7 @@ test('sapatas: single footing, gauge 5 mm, 4 bars', () => {
     );
 });
 
-test('sapatas: zero or negative dimensions, bars or quantity return null', () => {
+test('sapatas: zero or negative dimensions, bars or quantity are validation errors', () => {
     const base = {
         width: 80,
         length: 80,
@@ -106,11 +106,11 @@ test('sapatas: zero or negative dimensions, bars or quantity return null', () =>
         quantityOfSapatas: 10,
         gauge: 8,
     };
-    assert.equal(calculateSapatas({ ...base, width: 0 }), null);
-    assert.equal(calculateSapatas({ ...base, length: -80 }), null);
-    assert.equal(calculateSapatas({ ...base, height: 0 }), null);
-    assert.equal(calculateSapatas({ ...base, ironBarsPerSapata: 0 }), null);
-    assert.equal(calculateSapatas({ ...base, quantityOfSapatas: 0 }), null);
+    assert.throws(() => calculateSapatas({ ...base, width: 0 }));
+    assert.throws(() => calculateSapatas({ ...base, length: -80 }));
+    assert.throws(() => calculateSapatas({ ...base, height: 0 }));
+    assert.throws(() => calculateSapatas({ ...base, ironBarsPerSapata: 0 }));
+    assert.throws(() => calculateSapatas({ ...base, quantityOfSapatas: 0 }));
 });
 
 test('sapatas: odd bar count crosses 3 + 2 for 5 bars', () => {
@@ -157,20 +157,59 @@ test('sapatas: odd bar count crosses 5 + 4 for 9 bars', () => {
     );
 });
 
-// Current behavior, documented for the future validation step: a height of
-// 2 cm or less makes the second direction use a zero/negative side, and a
-// gauge outside the table produces NaN instead of an error. These tests pin
-// today's behavior only; the validation part may change them deliberately.
+test('sapatas: gauge outside the table is a validation error, not NaN', () => {
+    assert.throws(
+        () =>
+            calculateSapatas({
+                width: 80,
+                length: 80,
+                height: 30,
+                ironBarsPerSapata: 8,
+                quantityOfSapatas: 10,
+                gauge: 7,
+            }),
+        /Bitola inválida/,
+    );
+});
 
-test('sapatas: current behavior with gauge outside the table is NaN', () => {
-    const result = calculateSapatas({
+test('sapatas: height of 2 cm or less is a validation error', () => {
+    const base = {
         width: 80,
         length: 80,
         height: 30,
         ironBarsPerSapata: 8,
         quantityOfSapatas: 10,
-        gauge: 7,
-    });
-    assert.ok(result);
-    assert.ok(Number.isNaN(result.totalWeight));
+        gauge: 8,
+    };
+    assert.throws(
+        () => calculateSapatas({ ...base, height: 2 }),
+        /altura da sapata deve ser maior que 2 cm/,
+    );
+    assert.throws(
+        () => calculateSapatas({ ...base, height: 1 }),
+        /altura da sapata deve ser maior que 2 cm/,
+    );
+});
+
+test('sapatas: fractional bars or quantity are validation errors', () => {
+    const base = {
+        width: 80,
+        length: 80,
+        height: 30,
+        ironBarsPerSapata: 8,
+        quantityOfSapatas: 10,
+        gauge: 8,
+    };
+    assert.throws(
+        () => calculateSapatas({ ...base, ironBarsPerSapata: 5.5 }),
+        /ferros por sapata/,
+    );
+    assert.throws(
+        () => calculateSapatas({ ...base, quantityOfSapatas: 2.5 }),
+        /quantidade de sapatas/,
+    );
+    assert.throws(
+        () => calculateSapatas({ ...base, width: NaN }),
+        /largura da sapata/,
+    );
 });

@@ -99,16 +99,57 @@ test('estribos: heavier gauge 12.5 mm square', () => {
     );
 });
 
-test('estribos: zero quantity weighs zero', () => {
-    assert.equal(
-        handleCalculation(rebarData, {
-            shape: 'square',
-            quantitySide: 1,
-            gauge: 5,
-            lengthSides: { 0: 20 },
-            quantityTotal: 0,
-        }),
-        '0.00',
+test('estribos: zero or fractional quantity is a validation error', () => {
+    const base = {
+        shape: 'square',
+        quantitySide: 1,
+        gauge: 5,
+        lengthSides: { 0: 20 },
+        quantityTotal: 10,
+    };
+    assert.throws(
+        () => handleCalculation(rebarData, { ...base, quantityTotal: 0 }),
+        /quantidade de estribos/,
+    );
+    assert.throws(
+        () => handleCalculation(rebarData, { ...base, quantityTotal: 2.5 }),
+        /quantidade de estribos/,
+    );
+});
+
+test('estribos: zero, negative or missing sides are validation errors', () => {
+    assert.throws(
+        () =>
+            handleCalculation(rebarData, {
+                shape: 'square',
+                quantitySide: 1,
+                gauge: 5,
+                lengthSides: { 0: 0 },
+                quantityTotal: 10,
+            }),
+        /lados do estribo/,
+    );
+    assert.throws(
+        () =>
+            handleCalculation(rebarData, {
+                shape: 'rectangular',
+                quantitySide: 2,
+                gauge: 5,
+                lengthSides: { 0: 20 },
+                quantityTotal: 10,
+            }),
+        /lados do estribo/,
+    );
+    assert.throws(
+        () =>
+            handleCalculation(rebarData, {
+                shape: 'circular',
+                quantitySide: 1,
+                gauge: 5,
+                lengthSides: { 0: -15 },
+                quantityTotal: 10,
+            }),
+        /raio do estribo/,
     );
 });
 

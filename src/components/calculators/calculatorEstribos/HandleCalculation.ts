@@ -1,4 +1,8 @@
 import type { FormData } from "./CalculatorEstribos";
+import {
+    requirePositive,
+    requirePositiveInteger,
+} from "../../../utils/inputValidation.ts";
 interface RebarData {
     weights: {
         [key: string]: number;
@@ -18,6 +22,20 @@ export const handleCalculation = (
 
     const weightGauge = weights[gauge]
     const transpasse = transpasses[gauge]
+
+    requirePositiveInteger(
+        quantityTotal,
+        'A quantidade de estribos deve ser um número inteiro maior que zero.',
+    );
+    const requiredSides = shape === 'rectangular' ? 2 : 1;
+    for (let side = 0; side < requiredSides; side++) {
+        requirePositive(
+            lengthSides[side],
+            shape === 'circular'
+                ? 'O raio do estribo deve ser maior que zero.'
+                : 'As medidas dos lados do estribo devem ser maiores que zero.',
+        );
+    }
 
     if (!weightGauge || !transpasse) {
         throw new Error(
