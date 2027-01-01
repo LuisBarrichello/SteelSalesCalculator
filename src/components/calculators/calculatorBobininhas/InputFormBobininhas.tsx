@@ -140,10 +140,13 @@ function InputFormBobininhas({
                     />
                 </div>
 
-                <div className="space-y-3">
-                    <label className="block text-sm font-medium text-steel-700">
-                        Possui cortes? <span className="text-red-500">*</span>
-                    </label>
+                <fieldset className="space-y-3">
+                    <legend className="block text-sm font-medium text-steel-700">
+                        Possui cortes?{' '}
+                        <span aria-hidden="true" className="text-red-500">
+                            *
+                        </span>
+                    </legend>
                     <div className="flex gap-4">
                         <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -172,7 +175,7 @@ function InputFormBobininhas({
                             <span className="text-steel-700">Não</span>
                         </label>
                     </div>
-                </div>
+                </fieldset>
 
                 {formState.hasCuts && (
                     <div className="bg-steel-50 rounded-xl p-6 space-y-6 border-2 border-steel-200">
@@ -195,7 +198,6 @@ function InputFormBobininhas({
                                 )
                             }
                             min={2}
-                            max={6}
                             error={
                                 formState.quantityOfCuts < 1 ||
                                 formState.quantityOfCuts > 6
@@ -219,7 +221,6 @@ function InputFormBobininhas({
                                             )
                                         }
                                         min={100}
-                                        max={1200}
                                         error={
                                             widthCoil !== 1200 &&
                                             formState.quantityOfCuts ===

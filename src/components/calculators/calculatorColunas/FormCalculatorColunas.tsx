@@ -103,9 +103,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                     </h3>
                     <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="numberOfColumns" className="block text-sm font-medium text-steel-700">
                                 Quantidade de Colunas{' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <input
                                 type="text"
@@ -115,6 +115,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="numberOfColumns"
+                                aria-required="true"
+                                aria-invalid={errors.numberOfColumns ? true : undefined}
+                                aria-describedby={errors.numberOfColumns ? 'numberOfColumns-error' : undefined}
                                 {...register('numberOfColumns', {
                                     required: true,
                                     min: 1,
@@ -122,16 +126,16 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 })}
                             />
                             {errors.numberOfColumns && (
-                                <p className="text-sm text-red-600">
+                                <p id="numberOfColumns-error" className="text-sm text-red-600">
                                     Deve ser maior que 0
                                 </p>
                             )}
                         </div>
 
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="numberOfIronBars" className="block text-sm font-medium text-steel-700">
                                 Ferros por Coluna{' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <input
                                 type="text"
@@ -141,6 +145,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="numberOfIronBars"
+                                aria-required="true"
+                                aria-invalid={errors.numberOfIronBars ? true : undefined}
+                                aria-describedby={errors.numberOfIronBars ? 'numberOfIronBars-error' : undefined}
                                 {...register('numberOfIronBars', {
                                     required: true,
                                     min: 3,
@@ -148,16 +156,16 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 })}
                             />
                             {errors.numberOfIronBars && (
-                                <p className="text-sm text-red-600">
+                                <p id="numberOfIronBars-error" className="text-sm text-red-600">
                                     Deve ser maior que 2
                                 </p>
                             )}
                         </div>
 
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="metersOfColumns" className="block text-sm font-medium text-steel-700">
                                 Tamanho das Colunas (metros){' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <input
                                 type="text"
@@ -167,6 +175,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="metersOfColumns"
+                                aria-required="true"
+                                aria-invalid={errors.metersOfColumns ? true : undefined}
+                                aria-describedby={errors.metersOfColumns ? 'metersOfColumns-error' : undefined}
                                 {...register('metersOfColumns', {
                                     required: true,
                                     min: 0.01,
@@ -174,16 +186,16 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 })}
                             />
                             {errors.metersOfColumns && (
-                                <p className="text-sm text-red-600">
+                                <p id="metersOfColumns-error" className="text-sm text-red-600">
                                     Deve ser maior que 0
                                 </p>
                             )}
                         </div>
 
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="metersHaveStirrup" className="block text-sm font-medium text-steel-700">
                                 Metragem com Estribos (metros){' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <input
                                 type="text"
@@ -193,6 +205,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="metersHaveStirrup"
+                                aria-required="true"
+                                aria-invalid={errors.metersHaveStirrup ? true : undefined}
+                                aria-describedby={errors.metersHaveStirrup ? 'metersHaveStirrup-error' : undefined}
                                 {...register('metersHaveStirrup', {
                                     required: true,
                                     min: 1,
@@ -200,16 +216,16 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 })}
                             />
                             {errors.metersHaveStirrup && (
-                                <p className="text-sm text-red-600">
+                                <p id="metersHaveStirrup-error" className="text-sm text-red-600">
                                     Deve ser maior que 0
                                 </p>
                             )}
                         </div>
 
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="gaugeIronBars" className="block text-sm font-medium text-steel-700">
                                 Bitola dos Ferros (mm){' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <select
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
@@ -217,6 +233,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="gaugeIronBars"
+                                aria-required="true"
+                                aria-invalid={errors.gaugeIronBars ? true : undefined}
                                 {...register('gaugeIronBars', {
                                     required: true,
                                 })}>
@@ -232,9 +251,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="stirrupSpacing" className="block text-sm font-medium text-steel-700">
                                 Espaçamento dos Estribos (cm){' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <input
                                 type="text"
@@ -244,6 +263,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="stirrupSpacing"
+                                aria-required="true"
+                                aria-invalid={errors.stirrupSpacing ? true : undefined}
+                                aria-describedby={errors.stirrupSpacing ? 'stirrupSpacing-error' : undefined}
                                 {...register('stirrupSpacing', {
                                     required: true,
                                     min: 1,
@@ -251,7 +274,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 })}
                             />
                             {errors.stirrupSpacing && (
-                                <p className="text-sm text-red-600">
+                                <p id="stirrupSpacing-error" className="text-sm text-red-600">
                                     O espaçamento dos estribos deve ser
                                     maior que zero
                                 </p>
@@ -266,11 +289,13 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                         Configuração dos Estribos
                     </h3>
 
-                    <div className="mb-6">
-                        <label className="block text-sm font-medium text-steel-700 mb-3">
+                    <fieldset className="mb-6">
+                        <legend className="block text-sm font-medium text-steel-700 mb-3">
                             Formato do Estribo{' '}
-                            <span className="text-red-500">*</span>
-                        </label>
+                            <span aria-hidden="true" className="text-red-500">
+                                *
+                            </span>
+                        </legend>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {shapeOptions.map(
                                 ({ value, label, icon: Icon }) => (
@@ -286,7 +311,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                             )}
                                             className="sr-only peer"
                                         />
-                                        <div className="p-4 rounded-xl border-2 transition-all peer-checked:border-emerald-500 peer-checked:bg-emerald-50 border-steel-200 hover:border-emerald-300 hover:bg-steel-50">
+                                        <div className="p-4 rounded-xl border-2 transition-all peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 border-steel-200 hover:border-emerald-300 hover:bg-steel-50">
                                             <Icon className="w-8 h-8 mx-auto mb-2 peer-checked:text-emerald-600 text-steel-400" />
                                             <span className="text-sm font-medium peer-checked:text-emerald-700 text-steel-600">
                                                 {label}
@@ -296,15 +321,15 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 ),
                             )}
                         </div>
-                    </div>
+                    </fieldset>
 
                     <div className="grid md:grid-cols-2 gap-6">
                         {shapeValue === 'rectangular' ? (
                             <>
                                 <div className="space-y-2">
-                                    <label className="block text-sm font-medium text-steel-700">
+                                    <label htmlFor="stirrup-length1" className="block text-sm font-medium text-steel-700">
                                         Lado 1 (cm){' '}
-                                        <span className="text-red-500">*</span>
+                                        <span aria-hidden="true" className="text-red-500">*</span>
                                     </label>
                                     <input
                                         type="text"
@@ -315,6 +340,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                                 ? 'border-red-300'
                                                 : 'border-steel-200'
                                         }`}
+                                        id="stirrup-length1"
+                                        aria-required="true"
+                                        aria-invalid={errors.stirrupMeasurements?.lengthSides?.length1 ? true : undefined}
+                                        aria-describedby={errors.stirrupMeasurements?.lengthSides?.length1 ? 'stirrup-length1-error' : undefined}
                                         {...register(
                                             'stirrupMeasurements.lengthSides.length1',
                                             {
@@ -326,15 +355,15 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                     />
                                     {errors.stirrupMeasurements?.lengthSides
                                         ?.length1 && (
-                                        <p className="text-sm text-red-600">
+                                        <p id="stirrup-length1-error" className="text-sm text-red-600">
                                             Deve ser maior que 0
                                         </p>
                                     )}
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="block text-sm font-medium text-steel-700">
+                                    <label htmlFor="stirrup-length2" className="block text-sm font-medium text-steel-700">
                                         Lado 2 (cm){' '}
-                                        <span className="text-red-500">*</span>
+                                        <span aria-hidden="true" className="text-red-500">*</span>
                                     </label>
                                     <input
                                         type="text"
@@ -345,6 +374,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                                 ? 'border-red-300'
                                                 : 'border-steel-200'
                                         }`}
+                                        id="stirrup-length2"
+                                        aria-required="true"
+                                        aria-invalid={errors.stirrupMeasurements?.lengthSides?.length2 ? true : undefined}
+                                        aria-describedby={errors.stirrupMeasurements?.lengthSides?.length2 ? 'stirrup-length2-error' : undefined}
                                         {...register(
                                             'stirrupMeasurements.lengthSides.length2',
                                             {
@@ -356,7 +389,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                     />
                                     {errors.stirrupMeasurements?.lengthSides
                                         ?.length2 && (
-                                        <p className="text-sm text-red-600">
+                                        <p id="stirrup-length2-error" className="text-sm text-red-600">
                                             Deve ser maior que 0
                                         </p>
                                     )}
@@ -364,11 +397,11 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             </>
                         ) : (
                             <div className="space-y-2">
-                                <label className="block text-sm font-medium text-steel-700">
+                                <label htmlFor="stirrup-side" className="block text-sm font-medium text-steel-700">
                                     {shapeValue === 'circular'
                                         ? 'Raio (cm)'
                                         : 'Tamanho dos Lados (cm)'}{' '}
-                                    <span className="text-red-500">*</span>
+                                    <span aria-hidden="true" className="text-red-500">*</span>
                                 </label>
                                 <input
                                     type="text"
@@ -384,6 +417,10 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                               ? 'border-red-300'
                                               : 'border-steel-200'
                                     }`}
+                                    id="stirrup-side"
+                                    aria-required="true"
+                                    aria-invalid={((shapeValue === 'circular' && errors.stirrupMeasurements?.lengthSides?.radius) || (shapeValue !== 'circular' && errors.stirrupMeasurements?.lengthSides?.length1)) ? true : undefined}
+                                    aria-describedby={((shapeValue === 'circular' && errors.stirrupMeasurements?.lengthSides?.radius) || (shapeValue !== 'circular' && errors.stirrupMeasurements?.lengthSides?.length1)) ? 'stirrup-side-error' : undefined}
                                     {...register(
                                         shapeValue === 'circular'
                                             ? 'stirrupMeasurements.lengthSides.radius'
@@ -401,7 +438,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                     (shapeValue !== 'circular' &&
                                         errors.stirrupMeasurements?.lengthSides
                                             ?.length1)) && (
-                                    <p className="text-sm text-red-600">
+                                    <p id="stirrup-side-error" className="text-sm text-red-600">
                                         Deve ser maior que 0
                                     </p>
                                 )}
@@ -409,9 +446,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                         )}
 
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-steel-700">
+                            <label htmlFor="stirrup-gauge" className="block text-sm font-medium text-steel-700">
                                 Bitola dos Estribos (mm){' '}
-                                <span className="text-red-500">*</span>
+                                <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <select
                                 className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
@@ -419,6 +456,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                         ? 'border-red-300'
                                         : 'border-steel-200'
                                 }`}
+                                id="stirrup-gauge"
+                                aria-required="true"
+                                aria-invalid={errors.stirrupMeasurements?.gauge ? true : undefined}
                                 {...register('stirrupMeasurements.gauge', {
                                     required: true,
                                 })}>

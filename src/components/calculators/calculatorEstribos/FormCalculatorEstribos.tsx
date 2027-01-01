@@ -113,10 +113,11 @@ function FormCalculatorEstribos({
                             <button
                                 key={shape}
                                 type="button"
+                                aria-pressed={formData.shape === shape}
                                 onClick={() =>
                                     handleInputChange('shape', shape)
                                 }
-                                className={`cursor-pointer p-4 rounded-xl border-2 transition-all ${
+                                className={`cursor-pointer p-4 rounded-xl border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
                                     formData.shape === shape
                                         ? 'border-amber-500 bg-amber-50 shadow-md'
                                         : 'border-steel-200 hover:border-amber-300 hover:bg-steel-50'

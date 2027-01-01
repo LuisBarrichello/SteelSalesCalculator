@@ -184,6 +184,7 @@ export default function FormCalculatorDobrasEspeciais({
                                     <button
                                         key={type}
                                         type="button"
+                                        aria-pressed={active}
                                         onClick={() =>
                                             setFormData((prev) => ({
                                                 ...prev,
@@ -195,7 +196,7 @@ export default function FormCalculatorDobrasEspeciais({
                                                 L2: 0,
                                             }))
                                         }
-                                        className={`cursor-pointer p-4 rounded-xl border-2 transition-all text-center ${
+                                        className={`cursor-pointer p-4 rounded-xl border-2 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
                                             active
                                                 ? 'border-indigo-500 bg-indigo-50 shadow-md'
                                                 : 'border-steel-200 hover:border-indigo-300 hover:bg-steel-50'

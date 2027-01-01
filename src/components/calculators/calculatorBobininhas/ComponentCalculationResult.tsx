@@ -176,7 +176,9 @@ function ComponentCalculationResult({ result, resetForm }: Props) {
                     Observações Importantes
                 </h3>
 
-                <div className="bg-red-50 border-l-4 border-red-500 rounded-lg p-6">
+                <div
+                    role="alert"
+                    className="bg-red-50 border-l-4 border-red-500 rounded-lg p-6">
                     <div className="flex gap-3">
                         <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" />
                         <div>
@@ -192,7 +194,9 @@ function ComponentCalculationResult({ result, resetForm }: Props) {
                     </div>
                 </div>
 
-                <div className="bg-red-50 border-l-4 border-red-500 rounded-lg p-6">
+                <div
+                    role="alert"
+                    className="bg-red-50 border-l-4 border-red-500 rounded-lg p-6">
                     <div className="flex gap-3">
                         <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" />
                         <div>

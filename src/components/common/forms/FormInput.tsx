@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { parseDecimalInput } from '../../../utils/parseNumberInput';
 
 interface FormInputProps {
@@ -7,7 +7,6 @@ interface FormInputProps {
     value: string | number;
     onChange: (value: string) => void;
     min?: number;
-    max?: number;
     step?: string;
     error?: boolean;
     errorMessage?: string;
@@ -31,6 +30,9 @@ export function FormInput({
     disabled,
     inputMode,
 }: FormInputProps) {
+    const fieldId = useId();
+    const errorId = `${fieldId}-error`;
+    const showError = Boolean(error && errorMessage);
     // Numeric fields keep the typed text locally so intermediate states
     // like "4," survive while the seller types; the parent receives the
     // raw text and parses it with parseDecimalInput. The display syncs
@@ -65,13 +67,23 @@ export function FormInput({
 
     return (
         <div className="space-y-2">
-            <label className="block text-sm font-medium text-steel-700">
+            <label
+                htmlFor={fieldId}
+                className="block text-sm font-medium text-steel-700">
                 {label}
-                {required && <span className="text-red-500 ml-1">*</span>}
+                {required && (
+                    <span aria-hidden="true" className="text-red-500 ml-1">
+                        *
+                    </span>
+                )}
             </label>
 
             {type === 'select' ? (
                 <select
+                    id={fieldId}
+                    aria-required={required || undefined}
+                    aria-invalid={showError || undefined}
+                    aria-describedby={showError ? errorId : undefined}
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     className={`${baseInputClasses} cursor-pointer`}
@@ -80,6 +92,10 @@ export function FormInput({
                 </select>
             ) : (
                 <input
+                    id={fieldId}
+                    aria-required={required || undefined}
+                    aria-invalid={showError || undefined}
+                    aria-describedby={showError ? errorId : undefined}
                     type={type === 'number' ? 'text' : type}
                     inputMode={
                         type === 'number'
@@ -98,8 +114,10 @@ export function FormInput({
                 />
             )}
 
-            {error && errorMessage && (
-                <p className="text-sm text-red-600 flex items-center gap-1">
+            {showError && (
+                <p
+                    id={errorId}
+                    className="text-sm text-red-600 flex items-center gap-1">
                     <svg
                         className="w-4 h-4"
                         fill="currentColor"
