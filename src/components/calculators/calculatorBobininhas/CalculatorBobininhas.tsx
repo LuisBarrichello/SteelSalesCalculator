@@ -77,6 +77,11 @@ function CalcBobininhas() {
             setFormState((prevState) => ({
                 ...prevState,
                 hasCuts: value === 'true',
+                // "Não" means no cuts: clear any partial cut setup so
+                // an erased quantity cannot block the plain calculation.
+                ...(value === 'true'
+                    ? {}
+                    : { quantityOfCuts: 0, cuts: {} }),
             }));
         } else if (field === 'qualityOfMaterial') {
             const newMaterial = value as string;

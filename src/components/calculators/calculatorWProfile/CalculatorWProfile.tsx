@@ -21,6 +21,8 @@ import {
     parseDecimalInput,
     parseDecimalInputOrNaN,
 } from '../../../utils/parseNumberInput';
+import { formatNumberInputValue } from '../../../utils/numberInputDisplay';
+import { useSelectAllOnFocus } from '../../../hooks/useSelectAllOnFocus';
 import {
     BarPlan,
     calculateWProfileOrder,
@@ -69,7 +71,7 @@ const STOCK_MODE_LABELS: Record<StockMode, string> = {
 
 // Same field styling as the legacy calculators' shared FormInput.
 const inputClass =
-    'w-full px-4 py-3 rounded-lg border-2 border-steel-200 hover:border-steel-300 transition-all bg-white text-steel-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent';
+    'w-full px-4 py-3 rounded-lg border-2 border-steel-200 hover:border-steel-300 transition-all bg-white text-steel-900 placeholder:text-steel-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent';
 const selectClass = `${inputClass} cursor-pointer`;
 const labelClass = 'block text-sm font-medium text-steel-700 mb-1';
 
@@ -104,15 +106,18 @@ function NumberField({
 }: NumberFieldProps) {
     // Keep the typed text locally so "4," survives while typing; sync
     // when the value changes from outside (history restore, reset).
-    const [text, setText] = useState(() =>
-        Number.isFinite(value) ? String(value).replace('.', ',') : '',
-    );
+    const [text, setText] = useState(() => formatNumberInputValue(value));
+    const selectAllOnFocus = useSelectAllOnFocus();
     useEffect(() => {
         setText((previous) => {
-            if (!Number.isFinite(value)) return previous;
+            if (!Number.isFinite(value)) {
+                // Reset/restore to an unset value clears the field,
+                // but text still being typed is left alone.
+                return parseDecimalInput(previous) === null ? previous : '';
+            }
             return parseDecimalInput(previous) === value
                 ? previous
-                : String(value).replace('.', ',');
+                : formatNumberInputValue(value);
         });
     }, [value]);
     return (
@@ -127,6 +132,8 @@ function NumberField({
                 inputMode={step === '1' ? 'numeric' : 'decimal'}
                 className={inputClass}
                 value={text}
+                placeholder="0"
+                {...selectAllOnFocus}
                 step={step ?? 'any'}
                 min={min ?? '0'}
                 max={max}

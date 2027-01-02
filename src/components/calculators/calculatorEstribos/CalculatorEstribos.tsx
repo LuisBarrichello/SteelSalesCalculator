@@ -35,7 +35,7 @@ function CalculatorEstribos() {
         shape: 'square',
         quantitySide: 1,
         gauge: 4.2,
-        lengthSides: { '0': 0 },
+        lengthSides: { '0': NaN },
         quantityTotal: 1,
     });
 
@@ -59,7 +59,7 @@ function CalculatorEstribos() {
             shape: 'square',
             quantitySide: 1,
             gauge: 4.2,
-            lengthSides: {},
+            lengthSides: { '0': NaN },
             quantityTotal: 1,
         });
 
