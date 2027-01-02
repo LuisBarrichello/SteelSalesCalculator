@@ -38,7 +38,7 @@ function InputFormBobininhas({
 
     useEffect(() => {
         const totalWidth = Object.values(formState.cuts).reduce(
-            (acc, item) => acc + item,
+            (acc, item) => acc + (Number.isFinite(item) ? item : 0),
             0,
         );
         setWidthCoil(totalWidth);
@@ -190,7 +190,7 @@ function InputFormBobininhas({
                             label="Quantidade de Cortes"
                             type="number"
                             inputMode="numeric"
-                            value={formState.quantityOfCuts}
+                            value={formState.quantityOfCuts || ''}
                             onChange={(value) =>
                                 handleInputChange(
                                     'quantityOfCuts',
@@ -207,7 +207,11 @@ function InputFormBobininhas({
                         />
 
                         <div className="space-y-4">
-                            {[...Array(formState.quantityOfCuts)].map(
+                            {[...Array(
+                                Number.isFinite(formState.quantityOfCuts)
+                                    ? formState.quantityOfCuts
+                                    : 0,
+                            )].map(
                                 (_, index) => (
                                     <FormInput
                                         key={index}

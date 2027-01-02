@@ -189,11 +189,11 @@ export default function FormCalculatorDobrasEspeciais({
                                             setFormData((prev) => ({
                                                 ...prev,
                                                 profileType: type,
-                                                B: 0,
-                                                A: 0,
-                                                a: 0,
-                                                L1: 0,
-                                                L2: 0,
+                                                B: NaN,
+                                                A: NaN,
+                                                a: NaN,
+                                                L1: NaN,
+                                                L2: NaN,
                                             }))
                                         }
                                         className={`cursor-pointer p-4 rounded-xl border-2 transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${

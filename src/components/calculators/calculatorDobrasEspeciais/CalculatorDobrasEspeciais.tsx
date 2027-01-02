@@ -22,11 +22,11 @@ const INITIAL_FORM: BendingFormData = {
     thickness: 3.0,
     length: 6,
     quantity: 1,
-    B: 0,
-    A: 0,
-    a: 0,
-    L1: 0,
-    L2: 0,
+    B: NaN,
+    A: NaN,
+    a: NaN,
+    L1: NaN,
+    L2: NaN,
 };
 
 const INITIAL_RESULT: BendingResult = {

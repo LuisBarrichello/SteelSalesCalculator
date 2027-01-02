@@ -29,12 +29,14 @@ export interface SapatasResult {
 }
 
 function CalculatorSapatas() {
+    // NaN renders as an empty field (placeholder only); the existing
+    // validation rejects it with a Portuguese message, never as zero.
     const initialFormData: SapatasFormData = {
-        width: 0,
-        length: 0,
-        height: 0,
-        ironBarsPerSapata: 0,
-        quantityOfSapatas: 0,
+        width: NaN,
+        length: NaN,
+        height: NaN,
+        ironBarsPerSapata: NaN,
+        quantityOfSapatas: NaN,
         gauge: 4.2,
     };
 
@@ -111,11 +113,11 @@ function CalculatorSapatas() {
         };
 
         setFormData({
-            width: toNumber(data.width, 0),
-            length: toNumber(data.length, 0),
-            height: toNumber(data.height, 0),
-            ironBarsPerSapata: toNumber(data.ironBarsPerSapata, 0),
-            quantityOfSapatas: toNumber(data.quantityOfSapatas, 0),
+            width: toNumber(data.width, NaN),
+            length: toNumber(data.length, NaN),
+            height: toNumber(data.height, NaN),
+            ironBarsPerSapata: toNumber(data.ironBarsPerSapata, NaN),
+            quantityOfSapatas: toNumber(data.quantityOfSapatas, NaN),
             gauge: toNumber(data.gauge, initialFormData.gauge),
         });
 

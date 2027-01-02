@@ -11,6 +11,7 @@ import {
     INVALID_NUMBER_MESSAGE,
     parseDecimalInputOrNaN,
 } from '../../../utils/parseNumberInput';
+import { useSelectAllOnFocus } from '../../../hooks/useSelectAllOnFocus';
 
 // react-hook-form field options: accept "4,5" and "4.5", reject text
 // with a clear Portuguese message, and never turn empty into zero.
@@ -59,6 +60,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
     } = useForm<dataColunas>();
 
     const shapeValue = watch('stirrupMeasurements.shape');
+    const selectAllOnFocus = useSelectAllOnFocus();
 
     const handleFormSubmit: SubmitHandler<dataColunas> = (data) => {
         onSubmit(data);
@@ -110,7 +112,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             <input
                                 type="text"
                                 inputMode="numeric"
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                placeholder="0"
+                                {...selectAllOnFocus}
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.numberOfColumns
                                         ? 'border-red-300'
                                         : 'border-steel-200'
@@ -140,7 +144,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             <input
                                 type="text"
                                 inputMode="numeric"
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                placeholder="0"
+                                {...selectAllOnFocus}
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.numberOfIronBars
                                         ? 'border-red-300'
                                         : 'border-steel-200'
@@ -170,7 +176,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             <input
                                 type="text"
                                 inputMode="decimal"
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                placeholder="0"
+                                {...selectAllOnFocus}
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.metersOfColumns
                                         ? 'border-red-300'
                                         : 'border-steel-200'
@@ -200,7 +208,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             <input
                                 type="text"
                                 inputMode="decimal"
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                placeholder="0"
+                                {...selectAllOnFocus}
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.metersHaveStirrup
                                         ? 'border-red-300'
                                         : 'border-steel-200'
@@ -228,7 +238,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <select
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.gaugeIronBars
                                         ? 'border-red-300'
                                         : 'border-steel-200'
@@ -258,7 +268,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                             <input
                                 type="text"
                                 inputMode="numeric"
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                placeholder="0"
+                                {...selectAllOnFocus}
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.stirrupSpacing
                                         ? 'border-red-300'
                                         : 'border-steel-200'
@@ -334,7 +346,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                     <input
                                         type="text"
                                         inputMode="decimal"
-                                        className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                        placeholder="0"
+                                        {...selectAllOnFocus}
+                                        className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                             errors.stirrupMeasurements
                                                 ?.lengthSides?.length1
                                                 ? 'border-red-300'
@@ -368,7 +382,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                     <input
                                         type="text"
                                         inputMode="decimal"
-                                        className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                        placeholder="0"
+                                        {...selectAllOnFocus}
+                                        className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                             errors.stirrupMeasurements
                                                 ?.lengthSides?.length2
                                                 ? 'border-red-300'
@@ -406,7 +422,9 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <input
                                     type="text"
                                     inputMode="decimal"
-                                    className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                    placeholder="0"
+                                    {...selectAllOnFocus}
+                                    className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                         shapeValue === 'circular'
                                             ? errors.stirrupMeasurements
                                                   ?.lengthSides?.radius
@@ -451,7 +469,7 @@ const FormCalculatorColunas = ({ onSubmit }: FormCalculatorColunasProps) => {
                                 <span aria-hidden="true" className="text-red-500">*</span>
                             </label>
                             <select
-                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent ${
+                                className={`w-full px-4 py-3 rounded-lg border-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-steel-300 ${
                                     errors.stirrupMeasurements?.gauge
                                         ? 'border-red-300'
                                         : 'border-steel-200'

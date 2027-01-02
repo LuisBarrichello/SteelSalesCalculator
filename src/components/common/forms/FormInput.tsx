@@ -1,5 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { parseDecimalInput } from '../../../utils/parseNumberInput';
+import { formatNumberInputValue } from '../../../utils/numberInputDisplay';
+import { useSelectAllOnFocus } from '../../../hooks/useSelectAllOnFocus';
 
 interface FormInputProps {
     label: string;
@@ -14,6 +16,7 @@ interface FormInputProps {
     children?: React.ReactNode;
     disabled?: boolean;
     inputMode?: 'decimal' | 'numeric';
+    placeholder?: string;
 }
 
 export function FormInput({
@@ -29,6 +32,7 @@ export function FormInput({
     children,
     disabled,
     inputMode,
+    placeholder,
 }: FormInputProps) {
     const fieldId = useId();
     const errorId = `${fieldId}-error`;
@@ -38,25 +42,33 @@ export function FormInput({
     // raw text and parses it with parseDecimalInput. The display syncs
     // when the value changes from outside (history restore, reset).
     const [text, setText] = useState(() =>
-        typeof value === 'number' && Number.isFinite(value)
-            ? String(value).replace('.', ',')
+        typeof value === 'number'
+            ? formatNumberInputValue(value)
             : String(value ?? ''),
     );
+    const selectAllOnFocus = useSelectAllOnFocus();
     useEffect(() => {
         if (type !== 'number') return;
         setText((previous) => {
             if (typeof value === 'number') {
-                if (!Number.isFinite(value)) return previous;
+                if (!Number.isFinite(value)) {
+                    // Reset/restore to an unset value clears the field,
+                    // but text the seller is still typing (not yet a
+                    // valid number) is left alone.
+                    return parseDecimalInput(previous) === null
+                        ? previous
+                        : '';
+                }
                 return parseDecimalInput(previous) === value
                     ? previous
-                    : String(value).replace('.', ',');
+                    : formatNumberInputValue(value);
             }
             return value === '' ? '' : previous;
         });
     }, [type, value]);
     const baseInputClasses = `
         w-full px-4 py-3 rounded-lg border-2 transition-all
-        bg-white disabled:bg-steel-50 disabled:cursor-not-allowed
+        bg-white disabled:bg-steel-50 disabled:cursor-not-allowed placeholder:text-steel-300
         focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
         ${
             error
@@ -103,6 +115,10 @@ export function FormInput({
                             : undefined
                     }
                     value={type === 'number' ? text : value}
+                    placeholder={
+                        type === 'number' ? (placeholder ?? '0') : placeholder
+                    }
+                    {...(type === 'number' ? selectAllOnFocus : {})}
                     onChange={(e) => {
                         if (type === 'number') setText(e.target.value);
                         onChange(e.target.value);
